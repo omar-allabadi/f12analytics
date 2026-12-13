@@ -9,8 +9,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 :root {
-  --bg:#0d0f12; --surface:#161920; --surface2:#1c2028;
-  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --bg:#000000; --surface:#0b0b0c; --surface2:#141415;
+  --border:rgba(255,255,255,0.09); --border2:rgba(255,255,255,0.16);
   --text:#f0f1f3; --muted:#7a7f8a; --faint:#2a2f38;
   --blue:#4f8ef7; --blue-d:rgba(79,142,247,0.15);
   --green:#3ecf8e; --green-d:rgba(62,207,142,0.12);
@@ -483,33 +483,19 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 </div>
 
 
-<div class="si-meta-bar" id="si-meta-bar">
-  <div class="si-meta-trigger" onclick="toggleSiMeta()">
-    <span class="si-meta-spark">✦</span>
-    <span class="si-meta-label">Smart Insights — General Analysis</span>
-    <button class="info-btn" onclick="showInfo('smart-insights-meta',event)" title="What is this?" style="margin-left:8px;">i</button>
-    <span class="si-meta-chevron">▾</span>
-  </div>
-  <div class="si-meta-body">
-    <div class="si-panel si-insight-panel" data-tab="meta" data-period="all"><span class="si-period-badge">All time</span><strong>Biggest Opportunity</strong><br>*   Leverage high FYP performance in evenings: Evening posts achieve 61.3% FYP, significantly higher than morning (42.3%) and afternoon (45.7%).<br>*   Capitalize on strong follower conversion: A 10.1% conversion rate from profile views to followers indicates content resonates once viewers land on the profile.<br>*   Exploit viral potential: Top posts demonstrate the ability to reach hundreds of thousands of views, with one hitting 1.2M, indicating strong audience interest.<br><br><strong>Biggest Bottleneck</strong><br>*   Low average retention: At 19.7%, retention is a key area for improvement. <strong>Action:</strong> Analyze top-performing posts for common hooks and pacing to increase watch time.<br>*   Underperforming share and comment rates: Share (0.07%) and comment (0.10%) rates are low. <strong>Action:</strong> Incorporate direct calls-to-action within videos to encourage sharing and discussion.<br>*   Inconsistent FYP amplification: Only 28 out of 95 posts were FYP-amplified. <strong>Action:</strong> Focus on replicating the content strategies of the top 3 posts, particularly those with high FYP percentages (97-98%).</div><div class="si-panel si-insight-panel" data-tab="meta" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><strong>Biggest Opportunity</strong><br>*   Leverage high FYP performance: 78.8% of views are from FYP, with top posts hitting 98%. This indicates strong algorithmic favorability.<br>*   Capitalize on follower growth drivers: The top 3 posts alone contributed over 3,300 followers, demonstrating a clear path to scaling the audience.<br>*   Exploit strong viewer interest: 1,303,915 new viewers were reached, representing 56.8% of total viewership, showing significant potential for capturing new audiences.<br><br><strong>Biggest Bottleneck</strong><br>*   Low conversion rate: Only 13.9% of profile views convert to followers. <strong>Action:</strong> Optimize profile bio and call-to-actions to be more compelling and direct.<br>*   Underperforming engagement metrics: Like rate (8.78%) and comment rate (0.17%) are modest. <strong>Action:</strong> Experiment with more interactive content formats and direct questions to encourage audience participation.<br>*   Limited posting time optimization: 78.8% of FYP views occur in the evening. <strong>Action:</strong> Test posting slightly earlier in the evening to capture peak audience attention before it potentially dips.</div>
-    <div class="si-panel-ts si-insight-ts" data-tab="meta" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="meta" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div>
-  </div>
-</div>
-
 <div class="nav">
   <div class="nav-tab active" onclick="setTab('growth')">Growth</div>
   <div class="nav-tab" onclick="setTab('reach')">Reach</div>
   <div class="nav-tab" onclick="setTab('funnel')">Funnel</div>
   <div class="nav-tab" onclick="setTab('engagement')">Engagement</div>
   <div class="nav-tab" onclick="setTab('content')">Content Quality</div>
-  <div class="nav-tab" onclick="setTab('intelligence')">Trending Topics</div>
+  <div class="nav-tab" onclick="setTab('rewards')">Rewards</div>
 </div>
 
 <div class="content">
 
   <!-- ── GROWTH ── -->
   <div class="section active" id="sec-growth">
-    <div class="si-tab-bar" id="si-growth"><div class="si-tab-trigger" onclick="toggleSiTab('si-growth')"><span class="si-tab-spark">✦</span><span class="si-tab-label">Smart Insights — Growth</span><button class="info-btn" onclick="event.stopPropagation();showInfo('smart-insights-tab',event)" title="What is this?" style="margin-left:8px;flex-shrink:0;">i</button><span class="si-tab-chevron">▾</span></div><div class="si-tab-body"><div class="si-panel si-insight-panel" data-tab="growth" data-period="all"><span class="si-period-badge">All time</span><span class="si-bullet">•</span> Focus on posting more on Fridays, as this day has seen the best follower growth, and reduce posting on Mondays when growth is lowest.<br><span class="si-bullet">•</span> Aim to increase follower conversion by posting content that generates at least 1 follower per 1,000 views, as current performance is at this benchmark.<br><span class="si-bullet">•</span> To maintain the current pace of 53.5 followers per day, aim to consistently achieve 1,000 views per video, as this is the current rate of follower acquisition.</div><div class="si-panel si-insight-panel" data-tab="growth" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><span class="si-bullet">•</span> Focus on Tuesday content: You gained 107 followers per day on average, but Tuesdays likely performed even better.<br><span class="si-bullet">•</span> Leverage high-performing videos: Your follower conversion rate is 0.955 followers per 1K views; identify and replicate the content driving this.<br><span class="si-bullet">•</span> Analyze Monday's underperformance: Understand why Mondays were your worst growth day and adjust posting strategy accordingly.</div><div class="si-panel-ts si-insight-ts" data-tab="growth" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="growth" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div></div></div>
     <div class="kpi-grid" id="kpi-growth"></div>
     <div class="chart-grid-1">
       <div class="chart-card">
@@ -557,7 +543,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 
   <!-- ── REACH ── -->
   <div class="section" id="sec-reach">
-    <div class="si-tab-bar" id="si-reach"><div class="si-tab-trigger" onclick="toggleSiTab('si-reach')"><span class="si-tab-spark">✦</span><span class="si-tab-label">Smart Insights — Reach</span><button class="info-btn" onclick="event.stopPropagation();showInfo('smart-insights-tab',event)" title="What is this?" style="margin-left:8px;flex-shrink:0;">i</button><span class="si-tab-chevron">▾</span></div><div class="si-tab-body"><div class="si-panel si-insight-panel" data-tab="reach" data-period="all"><span class="si-period-badge">All time</span><span class="si-bullet">•</span> Focus on content that drove the 8.2 million total views, as this indicates strong audience interest.<br><span class="si-bullet">•</span> Analyze the 4.2 million new viewers to understand what attracted them and replicate those elements.<br><span class="si-bullet">•</span> Leverage the 60.9% average new viewer share by creating shareable content to further expand reach.</div><div class="si-panel si-insight-panel" data-tab="reach" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><span class="si-bullet">•</span> Increase content frequency by 15% to capitalize on the 92,888 average daily views.<br><span class="si-bullet">•</span> Focus on content that attracts new viewers, aiming to boost the 56.8% new viewer share.<br><span class="si-bullet">•</span> Analyze top-performing videos to replicate successful formats and increase the 2,786,633 total views.</div><div class="si-panel-ts si-insight-ts" data-tab="reach" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="reach" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div></div></div>
     <div class="kpi-grid" id="kpi-reach"></div>
     <div class="chart-grid-1">
       <div class="chart-card">
@@ -585,7 +570,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 
   <!-- ── FUNNEL ── -->
   <div class="section" id="sec-funnel">
-    <div class="si-tab-bar" id="si-funnel"><div class="si-tab-trigger" onclick="toggleSiTab('si-funnel')"><span class="si-tab-spark">✦</span><span class="si-tab-label">Smart Insights — Funnel</span><button class="info-btn" onclick="event.stopPropagation();showInfo('smart-insights-tab',event)" title="What is this?" style="margin-left:8px;flex-shrink:0;">i</button><span class="si-tab-chevron">▾</span></div><div class="si-tab-body"><div class="si-panel si-insight-panel" data-tab="funnel" data-period="all"><span class="si-period-badge">All time</span><span class="si-bullet">•</span> Increase profile views by 20% from 54,937 to 65,924 by promoting content on external platforms.<br><span class="si-bullet">•</span> Boost profile visit rate from 1.504% to 2% by optimizing video thumbnails and titles for better click-through.<br><span class="si-bullet">•</span> Improve follow conversion rate from 10.1% to 12% by adding a clear call-to-action in video outros and profile bio.</div><div class="si-panel si-insight-panel" data-tab="funnel" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><span class="si-bullet">•</span> Increase profile views by 20% by posting 3 more videos per week, aiming for 20,000+ views.<br><span class="si-bullet">•</span> Boost profile visit rate from 0.707% to 1% by optimizing video hooks and thumbnails.<br><span class="si-bullet">•</span> Improve follow conversion from 13.9% to 16% by adding a clearer call to action in video captions and end screens.</div><div class="si-panel-ts si-insight-ts" data-tab="funnel" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="funnel" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div></div></div>
     <div class="kpi-grid" id="kpi-funnel"></div>
     <div class="chart-grid-2">
       <div class="chart-card">
@@ -623,7 +607,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 
   <!-- ── ENGAGEMENT ── -->
   <div class="section" id="sec-engagement">
-    <div class="si-tab-bar" id="si-engagement"><div class="si-tab-trigger" onclick="toggleSiTab('si-engagement')"><span class="si-tab-spark">✦</span><span class="si-tab-label">Smart Insights — Engagement</span><button class="info-btn" onclick="event.stopPropagation();showInfo('smart-insights-tab',event)" title="What is this?" style="margin-left:8px;flex-shrink:0;">i</button><span class="si-tab-chevron">▾</span></div><div class="si-tab-body"><div class="si-panel si-insight-panel" data-tab="engagement" data-period="all"><span class="si-period-badge">All time</span><span class="si-bullet">•</span> Focus on increasing comment rate from 0.10% by asking direct questions in videos, aiming for a 0.25% rate.<br><span class="si-bullet">•</span> Boost share rate from 0.07% by creating more highly relatable or informative content that viewers will want to send to friends.<br><span class="si-bullet">•</span> Leverage the high like rate of 5.92% by analyzing top-performing posts and replicating their visual or audio elements in future content.</div><div class="si-panel si-insight-panel" data-tab="engagement" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><span class="si-bullet">•</span> Focus on increasing comments by 0.17% by asking more direct questions in captions, aiming for an additional 3,223 comments.<br><span class="si-bullet">•</span> Boost shares from the current 0.12% by creating more content that viewers will want to send to friends, targeting an increase of 2,261 shares.<br><span class="si-bullet">•</span> Aim to improve the overall engagement rate from 4.271% by encouraging more likes, shares, and comments on every post.</div><div class="si-panel-ts si-insight-ts" data-tab="engagement" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="engagement" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div></div></div>
     <div class="kpi-grid" id="kpi-engagement"></div>
     <div class="rate-drilldown" id="rate-drilldown">
       <div class="drilldown-header">
@@ -672,7 +655,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 
   <!-- ── CONTENT QUALITY ── -->
   <div class="section" id="sec-content">
-    <div class="si-tab-bar" id="si-content"><div class="si-tab-trigger" onclick="toggleSiTab('si-content')"><span class="si-tab-spark">✦</span><span class="si-tab-label">Smart Insights — Content Quality</span><button class="info-btn" onclick="event.stopPropagation();showInfo('smart-insights-tab',event)" title="What is this?" style="margin-left:8px;flex-shrink:0;">i</button><span class="si-tab-chevron">▾</span></div><div class="si-tab-body"><div class="si-panel si-insight-panel" data-tab="content" data-period="all"><span class="si-period-badge">All time</span><span class="si-bullet">•</span> Focus on posting in the evening when FYP percentage is highest at 61.3%, as only 28 posts achieved high FYP amplification.<br><span class="si-bullet">•</span> Aim for retention rates above 23.7% like your top-performing post, as only 73 out of 95 posts met the 10% retention benchmark.<br><span class="si-bullet">•</span> Increase posting frequency from an average of 1 post every 1.2 days, as 70 days had zero posts.</div><div class="si-panel si-insight-panel" data-tab="content" data-period="30" style="display:none;"><span class="si-period-badge">Last 30 days</span><span class="si-bullet">•</span> Post 11 of your last 19 videos hit the FYP at 87.3% or higher; focus on replicating the hook and pacing of these videos to increase FYP reach.<br><span class="si-bullet">•</span> Your average watch time is 33.8 seconds, but your top posts have retention rates around 24-27%, suggesting you can extend viewer engagement by adding more value or intrigue in the first 10 seconds.<br><span class="si-bullet">•</span> Posting 1-2 times per day on average over the last 30 days resulted in 19 posts; consider increasing posting frequency to 3-4 times per day to capitalize on your current FYP success.</div><div class="si-panel-ts si-insight-ts" data-tab="content" data-period="all">All time · Generated Dec 12, 2026, 07:25 PM ET</div><div class="si-panel-ts si-insight-ts" data-tab="content" data-period="30" style="display:none;">Last 30 days · Generated Dec 12, 2026, 07:25 PM ET</div></div></div>
     <div class="kpi-grid" id="kpi-content"></div>
     <div class="chart-grid-2">
       <div class="chart-card">
@@ -724,152 +706,101 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
       </table>
     </div>
   </div>
-  <div class="section" id="sec-intelligence">
-    <div class="card" style="padding:20px 24px;">
-      <div class="card-title" style="margin-bottom:4px;">Trending Topics</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:16px;">Powered by API-Football · Reddit · YouTube · News · Gemini</div>
-<!-- %%CI_PANEL_START%% -->
-<div class="ci-ts">Updated Sep 14, 2026, 05:10 PM ET · API-Football · Reddit · YouTube · News RSS · Gemini</div>
-<div class="ci-brief-title">What's Trending Right Now</div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-0')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">01</div>
-          <span class="ci-heat ci-heat-hot">🔥 Hot</span>
+  <div class="section" id="sec-rewards">
+    <style>
+      .rw-asof{font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:14px;letter-spacing:0.02em;}
+      .rw-warn{font-size:11px;font-family:var(--mono);color:var(--amber);margin:-6px 0 14px;}
+      .rw-kpis{grid-template-columns:repeat(3,1fr);}
+      .rw-kpis .kpi-delta{font-size:12px;margin-top:6px;}
+      .rw-kpis .kpi-value{font-size:26px;}
+      .rw-kpis .kpi-sub b{color:var(--text);font-weight:500;}
+      .rw-month-wrap{position:relative;display:inline-flex;align-items:baseline;gap:8px;margin-bottom:4px;cursor:pointer;border-radius:8px;padding:2px 8px 2px 0;}
+      .rw-month-label{font-size:24px;font-weight:600;font-family:var(--sans);color:var(--text);letter-spacing:-0.01em;line-height:1.2;}
+      .rw-month-caret{font-size:13px;color:var(--muted);transition:color 0.15s;}
+      .rw-month-wrap:hover .rw-month-caret{color:var(--blue);}
+      .rw-month-wrap:hover .rw-month-label{color:#fff;}
+      .rw-month-wrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;}
+      .rw-month-wrap select option{color:#000;}
+      .rw-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+      .rw-title-row .ctr-toggle{margin:0 0 12px;}
+      /* The dashboard-wide period selector doesn't apply to this tab: hide it while the tab is open. */
+      body.rw-active #period-select, body.rw-active #custom-range{display:none !important;}
+      .rw-stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:11px;font-family:var(--mono);color:var(--muted);margin:-8px 0 12px;}
+      .rw-stats b{color:var(--text);font-weight:500;}
+      .rw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;font-family:var(--mono);color:var(--muted);margin:-6px 0 12px;}
+      .rw-legend span{display:inline-flex;align-items:center;gap:6px;}
+      .rw-sw{display:inline-block;width:18px;height:10px;border-radius:2px;}
+      .rw-ln{display:inline-block;width:18px;height:0;border-top:2px solid;}
+      .rw-details{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;}
+      .rw-details>summary{list-style:none;cursor:pointer;padding:14px 20px;font-size:11px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.09em;display:flex;align-items:center;gap:8px;user-select:none;}
+      .rw-details>summary::-webkit-details-marker{display:none;}
+      .rw-details>summary:hover{color:var(--text);}
+      .rw-details>summary .rw-chev{transition:transform 0.15s;display:inline-block;}
+      .rw-details[open]>summary .rw-chev{transform:rotate(90deg);}
+      .rw-details[open]>summary{border-bottom:1px solid var(--border);}
+      .rw-details-body{padding:18px 20px 20px;}
+      .rw-sub{font-size:10px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.09em;margin:18px 0 10px;}
+      .rw-sub:first-child{margin-top:0;}
+      .rw-notes{font-size:12px;line-height:1.6;color:var(--text);}
+      .rw-notes p{margin-bottom:6px;}
+      .rw-notes .rw-muted{color:var(--muted);}
+      .rw-notes ul{margin:4px 0 0 16px;color:var(--muted);}
+      .rw-notes li{margin-bottom:4px;}
+      @media(max-width:900px){.rw-kpis{grid-template-columns:1fr;}}
+    </style>
+    <div class="rw-asof" id="rw-asof"></div>
+    <div id="rw-warnings"></div>
+    <div class="kpi-grid rw-kpis" id="kpi-rewards"></div>
+    <div class="chart-grid-1">
+      <div class="chart-card">
+        <div class="rw-month-wrap" title="Choose a month">
+          <span class="rw-month-label" id="rw-month-label"></span><span class="rw-month-caret">▾</span>
+          <select id="rw-month" onchange="rwSetMonth(this.value)" aria-label="Choose month"></select>
         </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">VAR Controversy Erupts After Haaland's Goal Disallowed in Manchester Derby</div>
-          <div class="ci-story-text">VAR officials who wrongly confirmed Erling Haaland's goal in the Manchester derby have been stood down, causing significant debate. The controversy highlights ongoing issues with VAR implementation and its impact on high-profile matches.</div>
-          <div class="ci-story-expand" id="ci-expand-0" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">VARs involved in the Manchester United vs. Manchester City match have been stood down.</li><li class="ci-detail-item">There is debate over whether Haaland's disallowed goal should have stood, and a separate penalty decision.</li><li class="ci-detail-item">Chris Foy's analysis suggests the VAR made the right call on a Sunderland penalty despite the Haaland error.</li><li class="ci-detail-item">Fans are questioning when they will hear live VAR audio.</li></ul>
-            <div class="ci-source-links"><a href="https://www.theguardian.com/football/2026/sep/14/vars-erling-haaland-goal-manchester-united-stood-down-wrongly-allowed" target="_blank" class="ci-source-link">↗ The Guardian</a><a href="https://www.theguardian.com/football/2026/sep/14/var-referee-matt-donohue-erling-haaland-goal-manchester-derby" target="_blank" class="ci-source-link">↗ The Guardian</a><a href="https://www.bbc.co.uk/sport/football/articles/cz6z80qqzplo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" class="ci-source-link">↗ BBC Sport</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-news">News</span><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
+        <div class="chart-card-title"><span id="rw-chart-sub">Earnings this month &amp; projection</span> <button class="info-btn" onclick="showInfo('rw-fan',event)" title="What is this?">i</button></div>
+        <div class="rw-legend" id="rw-legend"></div>
+        <div class="chart-wrap" style="height:320px;"><canvas id="ch-rw-fan"></canvas></div>
       </div>
     </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-1')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">02</div>
-          <span class="ci-heat ci-heat-hot">🔥 Hot</span>
+    <div class="section-sep" style="margin-top:28px;">Earnings history</div>
+    <div class="chart-grid-1">
+      <div class="chart-card">
+        <div class="chart-card-title-row rw-title-row">
+          <div class="chart-card-title">Daily earnings <button class="info-btn" onclick="showInfo('rw-daily',event)" title="What is this?">i</button></div>
+          <div class="ctr-toggle" id="rw-range-daily"><button class="ctr-toggle-btn" data-range="30" onclick="rwSetRange('daily','30')">30D</button><button class="ctr-toggle-btn active" data-range="90" onclick="rwSetRange('daily','90')">90D</button><button class="ctr-toggle-btn" data-range="all" onclick="rwSetRange('daily','all')">All</button></div>
         </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Arsenal Dominates, Brighton Crushes in Premier League Blowouts</div>
-          <div class="ci-story-text">Arsenal secured a commanding 2-0 victory over Sunderland, while Brighton Hove thrashed Coventry City 5-0. These dominant performances suggest Arsenal might be solidifying their title charge, and Brighton is showing strong early form.</div>
-          <div class="ci-story-expand" id="ci-expand-1" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Arsenal defeated Sunderland 2-0.</li><li class="ci-detail-item">Brighton Hove achieved a massive 5-0 win against Coventry City.</li><li class="ci-detail-item">The BBC questions if the Premier League is already a two-team title race.</li></ul>
-            <div class="ci-source-links"><a href="https://www.bbc.co.uk/sport/football/articles/cqwyzxx96wnwo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" class="ci-source-link">↗ BBC Sport</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-src-tag ci-src-news">News</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
+        <div class="rw-stats" id="rw-daily-stats"></div>
+        <div class="chart-wrap" style="height:220px;"><canvas id="ch-rw-daily"></canvas></div>
       </div>
     </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-2')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">03</div>
-          <span class="ci-heat ci-heat-hot">🔥 Hot</span>
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title-row rw-title-row">
+          <div class="chart-card-title">RPM by video <button class="info-btn" onclick="showInfo('rw-rpm',event)" title="What is this?">i</button></div>
+          <div class="ctr-toggle" id="rw-range-rpm"><button class="ctr-toggle-btn" data-range="30" onclick="rwSetRange('rpm','30')">30D</button><button class="ctr-toggle-btn active" data-range="90" onclick="rwSetRange('rpm','90')">90D</button><button class="ctr-toggle-btn" data-range="all" onclick="rwSetRange('rpm','all')">All</button></div>
         </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Ipswich Town Continues Impressive Run with Crystal Palace Victory</div>
-          <div class="ci-story-text">Ipswich Town secured a hard-fought 3-2 win against Crystal Palace, continuing their surprising start to the season. This result places them at #10 in the Premier League, showcasing their potential to challenge established teams.</div>
-          <div class="ci-story-expand" id="ci-expand-2" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Ipswich Town beat Crystal Palace 3-2.</li><li class="ci-detail-item">The win moves Ipswich Town to 10th in the Premier League table.</li><li class="ci-detail-item">Ipswich Town is currently ranked #10 in the Premier League.</li></ul>
-            
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-expand-hint">Click to expand ▾</span></div>
+        <div class="rw-stats" id="rw-rpm-stats"></div>
+        <div class="chart-wrap" style="height:220px;"><canvas id="ch-rw-rpm"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title-row rw-title-row">
+          <div class="chart-card-title">Monthly earnings <button class="info-btn" onclick="showInfo('rw-monthly',event)" title="What is this?">i</button></div>
+          <div class="ctr-toggle" id="rw-range-monthly"><button class="ctr-toggle-btn" data-range="3" onclick="rwSetRange('monthly','3')">3M</button><button class="ctr-toggle-btn" data-range="6" onclick="rwSetRange('monthly','6')">6M</button><button class="ctr-toggle-btn active" data-range="all" onclick="rwSetRange('monthly','all')">All</button></div>
         </div>
+        <div class="rw-stats" id="rw-monthly-stats"></div>
+        <div class="chart-wrap" style="height:220px;"><canvas id="ch-rw-monthly"></canvas></div>
       </div>
     </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-3')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">04</div>
-          <span class="ci-heat ci-heat-warm">↑ Rising</span>
-        </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Valencia in Crisis as Rodri's Verdict Exposes Woes</div>
-          <div class="ci-story-text">Rodri's harsh assessment of Valencia's performance, described as 'very weak. Very bad.', highlights the club's deepening crisis. This damning verdict from a top player underscores the significant challenges facing Valencia in La Liga.</div>
-          <div class="ci-story-expand" id="ci-expand-3" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Rodri has delivered a scathing verdict on Valencia's current form.</li><li class="ci-detail-item">The commentary describes Valencia's situation as a 'crisis'.</li><li class="ci-detail-item">Valencia is currently last in La Liga (#20).</li></ul>
-            <div class="ci-source-links"><a href="https://www.theguardian.com/football/2026/sep/14/valencia-rodri-carlos-corberan-la-liga" target="_blank" class="ci-source-link">↗ The Guardian</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-news">News</span><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
+    <details class="rw-details" id="rw-details">
+      <summary><span class="rw-chev">▸</span> Details &amp; methodology</summary>
+      <div class="rw-details-body">
+        <div class="rw-sub">How the projection has moved this month <button class="info-btn" onclick="event.preventDefault();showInfo('rw-track',event)" title="What is this?">i</button></div>
+        <div class="chart-wrap" style="height:220px;"><canvas id="ch-rw-track"></canvas></div>
+        <div class="rw-notes" id="rw-notes" style="margin-top:22px;"></div>
       </div>
-    </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-4')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">05</div>
-          <span class="ci-heat ci-heat-warm">↑ Rising</span>
-        </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Liverpool's Attack Under Scrutiny After Fulham Draw</div>
-          <div class="ci-story-text">Liverpool's forwards are being urged by manager Andoni Iraola to improve their contribution following a disappointing 0-0 draw with Fulham. Iraola feels the team took a 'step backwards', indicating pressure on the attacking unit to adapt to his system.</div>
-          <div class="ci-story-expand" id="ci-expand-4" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Andoni Iraola has publicly stated Liverpool's forwards must do more.</li><li class="ci-detail-item">The manager believes the team 'took a step backwards' in the draw against Fulham.</li><li class="ci-detail-item">Liverpool drew 0-0 with Fulham.</li></ul>
-            <div class="ci-source-links"><a href="https://www.theguardian.com/football/2026/sep/14/andoni-iraola-says-liverpool-took-a-step-backwards-in-draw-against-fulham" target="_blank" class="ci-source-link">↗ The Guardian</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-news">News</span><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
-      </div>
-    </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-5')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">06</div>
-          <span class="ci-heat ci-heat-warm">↑ Rising</span>
-        </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">MLS Sees Massive Crowd for Messi and Lewandowski Clash</div>
-          <div class="ci-story-text">A staggering 63,000 fans packed the stadium to witness Lionel Messi and Robert Lewandowski in action as Chicago Fire FC faced Inter Miami CF. This massive attendance underscores the growing popularity and star power within Major League Soccer.</div>
-          <div class="ci-story-expand" id="ci-expand-5" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Over 63,000 fans attended the Chicago Fire FC vs. Inter Miami CF match.</li><li class="ci-detail-item">The game featured stars Lionel Messi and Robert Lewandowski.</li><li class="ci-detail-item">The match highlights generated significant YouTube views.</li></ul>
-            <div class="ci-source-links"><a href="https://www.youtube.com/watch?v=qj9eXliDCW4" target="_blank" class="ci-source-link">↗ YouTube</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-youtube">YouTube</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
-      </div>
-    </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-6')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">07</div>
-          <span class="ci-heat ci-heat-warm">↑ Rising</span>
-        </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Champions League Buzz: Man Utd Thrash Sabah, Goals Galore</div>
-          <div class="ci-story-text">Manchester United kicked off their Champions League campaign with a resounding 4-0 victory over Sabah, generating significant excitement. Meanwhile, UEFA released highlights of 'EVERY Champions League Goal From Matchday 1', showcasing the tournament's thrilling start.</div>
-          <div class="ci-story-expand" id="ci-expand-6" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Manchester United won their Champions League match 4-0 against Sabah.</li><li class="ci-detail-item">UEFA released a compilation of all Champions League goals from Matchday 1.</li><li class="ci-detail-item">The Manchester United highlights video has been trending on YouTube.</li></ul>
-            <div class="ci-source-links"><a href="https://www.youtube.com/watch?v=ch_4efPW8xc" target="_blank" class="ci-source-link">↗ YouTube</a><a href="https://www.youtube.com/watch?v=DLOUfAVwuXA" target="_blank" class="ci-source-link">↗ YouTube</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-youtube">YouTube</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
-      </div>
-    </div>
-<div class="ci-story ci-story-expandable" onclick="ciExpandToggle('ci-expand-7')">
-      <div class="ci-story-main">
-        <div class="ci-story-left">
-          <div class="ci-story-num">08</div>
-          <span class="ci-heat ci-heat-cool">Steady</span>
-        </div>
-        <div class="ci-story-body">
-          <div class="ci-story-headline">Premier League Title Race Heats Up: Arsenal Leads, City Close</div>
-          <div class="ci-story-text">With Arsenal sitting atop the Premier League table, the question arises if the title race is already a two-team affair between them and Manchester City. Recent results, including City's win over Manchester United, suggest a tight battle at the top.</div>
-          <div class="ci-story-expand" id="ci-expand-7" style="display:none;">
-            <ul class="ci-detail-list"><li class="ci-detail-item">Arsenal is currently first in the Premier League.</li><li class="ci-detail-item">Manchester City defeated Manchester United 1-0.</li><li class="ci-detail-item">The BBC questions if the title race is already decided between two teams.</li></ul>
-            <div class="ci-source-links"><a href="https://www.bbc.co.uk/sport/football/articles/cqwyzxx96wnwo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" class="ci-source-link">↗ BBC Sport</a></div>
-          </div>
-          <div class="ci-story-tags"><span class="ci-src-tag ci-src-news">News</span><span class="ci-src-tag ci-src-football">Fixtures</span><span class="ci-expand-hint">Click to expand ▾</span></div>
-        </div>
-      </div>
-    </div>
-<!-- %%CI_PANEL_END%% -->
-    </div>
+    </details>
   </div>
+
 
 </div>
 
@@ -899,8 +830,6 @@ const TOOLTIPS = {
   'views-chart':         { title: `Daily views over time`, body: `Total views received each day. Spikes usually correspond to a post going viral or receiving FYP amplification. A rising baseline means structural growth in distribution.`, formula: `Source: Overview export · Video Views column` },
   'viewers-chart':       { title: `New vs returning viewers`, body: `New viewers (blue) are seeing your content for the first time. Returning viewers (green) have watched before. A healthy channel has a steady flow of new viewers with a growing returning base.`, formula: `Source: Viewers export · New Viewers and Returning Viewers columns` },
   'nvshare-chart':       { title: `New viewer share (%)`, body: `The percentage of each day's viewers who were new to the page. Early-stage pages typically have 80–95% new viewers. As a page matures, the returning viewer share grows and this number naturally falls.`, formula: `New Viewers ÷ Total Viewers × 100 · daily` },
-  'smart-insights-meta': { title: 'Smart Insights — General Analysis', body: 'AI-generated analysis powered by Google Gemini that synthesizes performance signals across all five dashboard tabs into a unified creator brief. Identifies the single biggest opportunity and the single biggest bottleneck based on your data.', formula: 'Available for: All time · Last 30 days. For all other time periods, the All time analysis is shown. Refreshed automatically every time the pipeline runs.' },
-  'smart-insights-tab':  { title: 'Smart Insights — Tab Analysis', body: 'AI-generated analysis powered by Google Gemini focused on the metrics within this specific tab. Each insight references your actual numbers and is designed to be directly actionable for a TikTok creator.', formula: 'Available for: All time · Last 30 days. For all other time periods, the All time analysis is shown. Refreshed automatically every time the pipeline runs.' },
   'avg-pv-day':          { title: `Avg profile views / day`, body: `How many people visit the page profile each day on average. Profile visits are the critical middle step between watching a video and deciding to follow.`, formula: `Mean(daily Profile Views) · Overview export` },
   'total-pv':            { title: `Total profile views`, body: `The total number of profile page visits in the selected period. A high number here relative to views means your content is compelling people to find out more.`, formula: `Sum of daily Profile Views · Overview export` },
   'avg-ctr':             { title: `Avg CTR (click-through rate)`, body: `Of everyone who saw a video, what share clicked through to the profile page. A low CTR means most viewers watch but do not investigate further. CTR typically rises when content quality or CTA strength improves.`, formula: `Profile Views ÷ Video Views · daily median` },
@@ -2440,48 +2369,16 @@ function setPostTimeMetric(metric) {
 
 
 
-// ── Content Intelligence expand toggle ───────────────────────────────────────
-function ciExpandToggle(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const isOpen = el.style.display !== 'none';
-  el.style.display = isOpen ? 'none' : '';
-  // Update hint text — find within same ci-story-body parent
-  const hint = el.closest('.ci-story-body')?.querySelector('.ci-expand-hint');
-  if (hint) hint.textContent = isOpen ? 'Click to expand ▾' : 'Click to collapse ▴';
-}
-
-
-// ── Smart Insights toggles ────────────────────────────────────────────────────
-function toggleSiMeta() {
-  document.getElementById('si-meta-bar').classList.toggle('open');
-}
-function toggleSiTab(id) {
-  document.getElementById(id).classList.toggle('open');
-}
-
-
-// ── Smart Insights period swap ────────────────────────────────────────────────
-function syncInsightPeriod() {
-  // Determine which insight period to show
-  const p = period; // global period variable
-  const showPeriod = (p === '30') ? '30' : 'all';
-  // 7d, 60d, 90d, custom, all → show all-time insights
-
-  document.querySelectorAll('.si-insight-panel, .si-insight-ts').forEach(el => {
-    el.style.display = el.dataset.period === showPeriod ? '' : 'none';
-  });
-}
 
 
 function renderActive() {
   closeRateDrilldown();
-  syncInsightPeriod();
   if(activeTab==='growth')     renderGrowth();
   else if(activeTab==='reach') renderReach();
   else if(activeTab==='funnel') renderFunnel();
   else if(activeTab==='engagement') renderEngagement();
   else if(activeTab==='content')    renderContent();
+  else if(activeTab==='rewards')    renderRewards();
 }
 
 function setTab(tab) {
@@ -2523,6 +2420,744 @@ function setPeriod(val) {
 // Init
 renderGrowth();
 document.getElementById('header-followers').textContent = fmt(DAILY[DAILY.length-1].followers);
+</script>
+<script>
+/* ── Creator Rewards forecast module (inlined by publish-rewards.js — do not edit here) ── */
+/* %%RF_MODULE_START%% */
+/*
+ * rewards-forecast.js — monthly TikTok Creator Rewards forecast (F12 Plus)
+ * ─────────────────────────────────────────────────────────────────────────
+ * Moving-block bootstrap: simulates the rest of the month by resampling real
+ * runs of consecutive days (default 4) from the last N days (default 90) of
+ * TikTok's own account-level daily rewards, many times over (default 20,000),
+ * and reports percentiles of the month total and of the running total by day.
+ *
+ * Pure module: no chart, DOM or file code. Works in Node (require) and in the
+ * browser (window.RewardsForecast). No dependencies.
+ *
+ * Input rows (as written to rewards_daily.json by scrape-rewards.js):
+ *   { date: 'YYYY-MM-DD' (UTC), est_rewards_usd: number|null,
+ *     provisional: bool, source: 'account'|'video_sum', pulled_at: ISO }
+ * Shorter keys are accepted too: { date, rewards, provisional, source, pulled }.
+ *
+ * Rules (see the feature spec and CREATOR-REWARDS-FINDINGS.md):
+ *  - Dates and month boundaries are UTC calendar dates, handled as strings.
+ *  - Only `source = account` rows enter the sampling pool (configurable).
+ *  - Provisional days count in month-to-date ("known") but are left out of the
+ *    sampling pool (configurable).
+ *  - Blank values stay blank, never 0. A blank day inside the month is
+ *    simulated, and reported in `gapDates`.
+ *  - A $0 provisional day at the very end of the data is TikTok's
+ *    "not posted yet" placeholder: it is treated as blank (configurable).
+ *  - Deterministic: the seed comes from the latest data date + the month, so a
+ *    page refresh gives the same numbers; only new data changes them.
+ *
+ * Interface kept generic so another forecaster (e.g. a driver-based model)
+ * can sit beside this one: every forecaster exposes
+ *   forecast(rows, config, options) → result in the shape documented below.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RewardsForecast = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const DEFAULTS = Object.freeze({
+    windowDays: 90,          // rolling trailing window for the sampling pool
+    poolRange: null,         // optional fixed window {from, to} (overrides windowDays)
+    blockLen: 4,             // L: consecutive days per resampled block
+    nSims: 20000,            // N: simulations
+    sources: ['account'],    // sources allowed in the pool
+    excludeProvisionalFromPool: true,
+    trailingZeroProvisionalAsMissing: true,
+    recencyHalfLifeDays: null, // e.g. 30 → newer blocks picked more often; null = off
+    seed: null,              // null = derive from latest date + month; or a number
+    minPoolWarn: 30,         // warn below this many pool days
+    staleWarnDays: 3,        // warn if latest data is this many days before `today`
+    percentiles: [10, 25, 50, 75, 90],
+  });
+
+  // ── UTC date helpers (dates are 'YYYY-MM-DD' strings throughout) ───────────
+  const DAY = 86400000;
+  const toMs = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+  const fromMs = ms => new Date(ms).toISOString().slice(0, 10);
+  const addDays = (d, n) => fromMs(toMs(d) + n * DAY);
+  const daysBetween = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY); // b - a
+  const monthKey = d => d.slice(0, 7);
+  const monthStart = m => m + '-01';
+  const daysInMonth = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)).getUTCDate();
+  const monthEnd = m => m + '-' + String(daysInMonth(m)).padStart(2, '0');
+  const prevMonth = m => monthKey(addDays(monthStart(m), -1));
+  const isDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+
+  // ── Seeded PRNG ───────────────────────────────────────────────────────────
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hashString(s) { // FNV-1a, 32-bit
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  }
+
+  // ── Input normalisation ───────────────────────────────────────────────────
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const n = typeof v === 'number' ? v : Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+  function normalizeRows(rows) {
+    const byDate = new Map();
+    const warnings = [];
+    for (const r of rows || []) {
+      if (!r || !isDate(r.date)) continue;
+      const value = num(r.est_rewards_usd !== undefined ? r.est_rewards_usd : r.rewards);
+      const row = {
+        date: r.date,
+        value, // null = blank (never turned into 0)
+        provisional: r.provisional === true || r.provisional === 'Yes',
+        source: r.source || 'account',
+        pulled: r.pulled_at || r.pulled || null,
+      };
+      if (byDate.has(r.date)) warnings.push(`Duplicate date ${r.date}: last row kept.`);
+      byDate.set(r.date, row);
+    }
+    const out = [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
+    return { rows: out, warnings };
+  }
+
+  function quantile(sorted, p) { // linear interpolation, p in [0,100]
+    if (!sorted.length) return null;
+    const idx = (p / 100) * (sorted.length - 1);
+    const lo = Math.floor(idx), hi = Math.ceil(idx);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+  }
+  const round2 = x => (x === null || x === undefined ? x : Math.round(x * 100) / 100);
+  const pKey = p => 'p' + p;
+
+  /**
+   * Prepare the data as it would have looked on `asOf` (or as it is now).
+   * Returns the rows to use, the latest date with a value, and notes.
+   */
+  function prepare(rows, cfg, opts) {
+    const norm = normalizeRows(rows);
+    let list = norm.rows;
+    const notes = [...norm.warnings];
+    if (opts.asOf) {
+      list = list.filter(r => r.date <= opts.asOf).map(r => ({ ...r }));
+      // Reconstruction: the last N days before asOf would have been provisional.
+      if (opts.reprovisionalDays > 0) {
+        const cut = addDays(opts.asOf, -(opts.reprovisionalDays - 1));
+        list.forEach(r => { r.provisional = r.date >= cut; });
+      }
+    }
+    const excludedTrailing = [];
+    if (cfg.trailingZeroProvisionalAsMissing) {
+      for (let i = list.length - 1; i >= 0; i--) {
+        const r = list[i];
+        if (r.value === null) continue;
+        if (r.provisional && r.value === 0) { excludedTrailing.push(r.date); r.value = null; continue; }
+        break;
+      }
+      if (excludedTrailing.length) {
+        notes.push(`Treated ${excludedTrailing.sort().join(', ')} as not yet reported ($0 provisional at the end of the data).`);
+      }
+    }
+    const withValue = list.filter(r => r.value !== null);
+    const latest = withValue.length ? withValue[withValue.length - 1] : null;
+    return { list, latest, notes, excludedTrailing };
+  }
+
+  /**
+   * Run the forecast.
+   * @param rows    rewards_daily rows
+   * @param config  overrides of DEFAULTS
+   * @param options { month?: 'YYYY-MM' target month (default: month of the day
+   *                  after the latest data date), asOf?: 'YYYY-MM-DD' use only
+   *                  data up to this date, reprovisionalDays?: mark the last N
+   *                  days before asOf provisional (reconstruction), today?:
+   *                  'YYYY-MM-DD' for the staleness warning, keepPaths?: bool }
+   */
+  function forecast(rows, config, options) {
+    const cfg = Object.assign({}, DEFAULTS, config || {});
+    const opts = options || {};
+    const warnings = [];
+    const prep = prepare(rows, cfg, opts);
+    warnings.push(...prep.notes);
+    const latest = prep.latest;
+    if (!latest) return { ok: false, reason: 'No rewards data with values.', warnings, config: cfg };
+
+    const latestDate = latest.date;
+    const month = opts.month || monthKey(addDays(latestDate, 1));
+    const mStart = monthStart(month), mEnd = monthEnd(month), dim = daysInMonth(month);
+    const byDate = new Map(prep.list.map(r => [r.date, r]));
+    const pulledAt = prep.list.reduce((m, r) => (r.pulled && (!m || r.pulled > m) ? r.pulled : m), null);
+
+    if (opts.today && daysBetween(latestDate, opts.today) > cfg.staleWarnDays) {
+      warnings.push(`Data is ${daysBetween(latestDate, opts.today)} days old (latest ${latestDate}).`);
+    }
+
+    // ── Month to date ──
+    const actual = [];
+    const gapDates = [];
+    let known = 0, knownProvisional = 0, cum = 0;
+    const lastKnownDay = latestDate < mStart ? null : (latestDate > mEnd ? mEnd : latestDate);
+    if (lastKnownDay) {
+      for (let d = mStart; d <= lastKnownDay; d = addDays(d, 1)) {
+        const r = byDate.get(d);
+        const v = r ? r.value : null;
+        if (v === null) { gapDates.push(d); actual.push({ date: d, day: +d.slice(8), value: null, cumulative: null, provisional: !!(r && r.provisional) }); continue; }
+        known += v; cum += v;
+        if (r.provisional) knownProvisional += v;
+        actual.push({ date: d, day: +d.slice(8), value: round2(v), cumulative: round2(cum), provisional: r.provisional, source: r.source });
+      }
+    }
+    if (gapDates.length) warnings.push(`Missing day(s) in the month: ${gapDates.join(', ')} (simulated, not counted as $0).`);
+
+    // Days to simulate after the latest data date.
+    const firstFuture = lastKnownDay ? addDays(lastKnownDay, 1) : mStart;
+    const H = firstFuture > mEnd ? 0 : daysBetween(firstFuture, mEnd) + 1;
+    const futureDates = [];
+    for (let i = 0; i < H; i++) futureDates.push(addDays(firstFuture, i));
+    const nSimDays = H + gapDates.length;
+
+    const base = {
+      ok: true, method: 'block-bootstrap', month, monthStart: mStart, monthEnd: mEnd, daysInMonth: dim,
+      latestDate, pulledAt, known: round2(known), knownProvisional: round2(knownProvisional),
+      H, gapDates, excludedTrailing: prep.excludedTrailing, actual, warnings, config: cfg,
+      elapsedDays: lastKnownDay ? daysBetween(mStart, lastKnownDay) + 1 : 0,
+    };
+
+    if (nSimDays === 0) { // month complete
+      const pct = {}; cfg.percentiles.forEach(p => { pct[pKey(p)] = round2(known); });
+      return Object.assign(base, { complete: true, total: round2(known), percentiles: pct, mean: round2(known), fan: [], pool: null });
+    }
+
+    // ── Sampling pool ──
+    let from, to;
+    if (cfg.poolRange) { from = cfg.poolRange.from; to = cfg.poolRange.to; }
+    else { to = latestDate; from = addDays(latestDate, -(cfg.windowDays - 1)); }
+    const poolRows = prep.list.filter(r => r.date >= from && r.date <= to && r.value !== null &&
+      cfg.sources.includes(r.source) && !(cfg.excludeProvisionalFromPool && r.provisional));
+    const pool = poolRows.map(r => r.value);
+    const poolInfo = {
+      n: pool.length, from: poolRows.length ? poolRows[0].date : null, to: poolRows.length ? poolRows[poolRows.length - 1].date : null,
+      windowFrom: from, windowTo: to,
+      mean: pool.length ? round2(pool.reduce((a, b) => a + b, 0) / pool.length) : null,
+      median: pool.length ? round2(quantile([...pool].sort((a, b) => a - b), 50)) : null,
+    };
+    if (!pool.length) {
+      return Object.assign(base, { ok: false, reason: 'Sampling pool is empty.', pool: poolInfo });
+    }
+    if (pool.length < cfg.minPoolWarn) warnings.push(`Only ${pool.length} days in the sampling pool (under ${cfg.minPoolWarn}); the range is less reliable.`);
+    const skippedInWindow = daysBetween(from, to) + 1 - pool.length;
+    if (skippedInWindow > 0 && !cfg.poolRange) {
+      // informational only: days outside the source filter, provisional, or blank
+      poolInfo.daysLeftOut = skippedInWindow;
+    }
+
+    const L = Math.max(1, Math.min(cfg.blockLen, pool.length));
+    if (L < cfg.blockLen) warnings.push(`Block length reduced to ${L} (pool too small).`);
+    const nStarts = pool.length - L + 1;
+
+    // Block-start sampler (uniform, or weighted toward recent blocks).
+    let pickStart;
+    if (cfg.recencyHalfLifeDays) {
+      const w = new Float64Array(nStarts);
+      let total = 0;
+      for (let i = 0; i < nStarts; i++) {
+        const age = daysBetween(poolRows[i + L - 1].date, to); // age of the block's last day
+        w[i] = Math.pow(0.5, age / cfg.recencyHalfLifeDays); total += w[i];
+      }
+      const cdf = new Float64Array(nStarts);
+      let acc = 0; for (let i = 0; i < nStarts; i++) { acc += w[i] / total; cdf[i] = acc; }
+      pickStart = rnd => {
+        const u = rnd(); let lo = 0, hi = nStarts - 1;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] < u) lo = mid + 1; else hi = mid; }
+        return lo;
+      };
+    } else {
+      pickStart = rnd => Math.floor(rnd() * nStarts);
+    }
+
+    const seed = cfg.seed !== null && cfg.seed !== undefined ? (cfg.seed >>> 0) : hashString(`${latestDate}|${month}`);
+    const rnd = mulberry32(seed);
+    const N = cfg.nSims;
+    // cumulative[d * N + s] = running total at the end of simulated future day d
+    const cumulative = new Float64Array(Math.max(H, 1) * N);
+    const totals = new Float64Array(N);
+    const path = new Float64Array(nSimDays + L);
+    for (let s = 0; s < N; s++) {
+      let filled = 0;
+      while (filled < nSimDays) {
+        const st = pickStart(rnd);
+        for (let k = 0; k < L; k++) path[filled++] = pool[st + k];
+      }
+      // Gap days (blank days inside the month) come first; they are already in the past.
+      let run = known;
+      for (let g = 0; g < gapDates.length; g++) run += path[g];
+      for (let d = 0; d < H; d++) { run += path[gapDates.length + d]; cumulative[d * N + s] = run; }
+      totals[s] = run;
+    }
+
+    const sortedTotals = Array.from(totals).sort((a, b) => a - b);
+    const percentiles = {};
+    cfg.percentiles.forEach(p => { percentiles[pKey(p)] = round2(quantile(sortedTotals, p)); });
+    const mean = round2(sortedTotals.reduce((a, b) => a + b, 0) / N);
+
+    const fan = [];
+    const col = new Float64Array(N);
+    for (let d = 0; d < H; d++) {
+      for (let s = 0; s < N; s++) col[s] = cumulative[d * N + s];
+      col.sort();
+      const row = { date: futureDates[d], day: +futureDates[d].slice(8) };
+      cfg.percentiles.forEach(p => { row[pKey(p)] = round2(quantile(col, p)); });
+      fan.push(row);
+    }
+
+    return Object.assign(base, {
+      complete: false, seed, blockLen: L, nSims: N, percentiles, mean, fan, pool: poolInfo,
+      sharePercentEarned: percentiles.p50 ? round2((known / percentiles.p50) * 100) : null,
+    });
+  }
+
+  /**
+   * Forecast tracking line: the month-end projection as it stood on each day
+   * of the target month, recomputed from data up to that day (cheap and
+   * deterministic). Provisional flags are reconstructed (last `reprovisionalDays`
+   * days before each date); amounts are today's values, which may have been
+   * revised since, so this is a reconstruction.
+   */
+  function track(rows, config, options) {
+    const opts = options || {};
+    const now = forecast(rows, config, opts);
+    if (!now.ok) return { ok: false, reason: now.reason, points: [] };
+    const month = now.month;
+    const points = [];
+    const end = now.latestDate < now.monthEnd ? now.latestDate : now.monthEnd;
+    for (let d = addDays(now.monthStart, -1); d <= end; d = addDays(d, 1)) {
+      const isLatest = d === now.latestDate;
+      const f = isLatest ? now : forecast(rows, config, { month, asOf: d, reprovisionalDays: opts.reprovisionalDays ?? 3 });
+      if (!f.ok) continue;
+      points.push({ asOf: d, day: d < now.monthStart ? 0 : +d.slice(8), p10: f.percentiles.p10, p50: f.percentiles.p50, p90: f.percentiles.p90, known: f.known });
+    }
+    return { ok: true, month, points };
+  }
+
+  /** Cumulative daily totals for a month (e.g. last month's reference line). */
+  function monthCumulative(rows, month) {
+    const { rows: list } = normalizeRows(rows);
+    const out = []; let cum = 0, complete = true;
+    for (let d = monthStart(month); d <= monthEnd(month); d = addDays(d, 1)) {
+      const r = list.find(x => x.date === d);
+      if (!r || r.value === null) { complete = false; out.push({ date: d, day: +d.slice(8), cumulative: null }); continue; }
+      cum += r.value; out.push({ date: d, day: +d.slice(8), cumulative: round2(cum) });
+    }
+    return { month, points: out, total: round2(cum), complete };
+  }
+
+  return {
+    DEFAULTS, forecast, track, monthCumulative, quantile,
+    _util: { addDays, daysBetween, monthKey, monthEnd, daysInMonth, prevMonth, mulberry32, hashString, normalizeRows },
+  };
+}));
+/* %%RF_MODULE_END%% */
+</script>
+<script>
+/* ── Creator Rewards data (written by publish-rewards.js — do not edit here) ── */
+/* %%RF_DATA_START%% */
+const REWARDS_DAILY = [{"date":"2026-06-16","rewards":2.71,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-17","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-18","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-19","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-20","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-21","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-22","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-23","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-24","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-25","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-26","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-27","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-28","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-29","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-06-30","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-01","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-02","rewards":0,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-03","rewards":1.87,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-04","rewards":10.72,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-05","rewards":9.67,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-06","rewards":19.55,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-07","rewards":4.35,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-08","rewards":4.78,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-09","rewards":6.83,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-10","rewards":7.57,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-11","rewards":12.53,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-12","rewards":0.58,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-13","rewards":13.22,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-14","rewards":27.34,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-15","rewards":12.94,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-16","rewards":0.59,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-17","rewards":22.52,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-18","rewards":20.63,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-19","rewards":14.41,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-20","rewards":28.62,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-21","rewards":20.31,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-22","rewards":13.76,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-23","rewards":8.69,"provisional":false,"source":"video_sum","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-07-24","rewards":7.76,"provisional":false,"source":"account","pulled":"2026-11-21T23:36:43.277Z"},{"date":"2026-07-25","rewards":4.62,"provisional":false,"source":"account","pulled":"2026-11-21T23:36:43.277Z"},{"date":"2026-07-26","rewards":2.76,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-07-27","rewards":2.07,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-07-28","rewards":1.58,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-07-29","rewards":0.97,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-07-30","rewards":1.15,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-07-31","rewards":1.17,"provisional":false,"source":"account","pulled":"2026-11-23T16:35:10.078Z"},{"date":"2026-08-01","rewards":1.16,"provisional":false,"source":"account","pulled":"2026-11-29T18:05:25.825Z"},{"date":"2026-08-02","rewards":1.11,"provisional":false,"source":"account","pulled":"2026-11-29T18:05:25.825Z"},{"date":"2026-08-03","rewards":1.04,"provisional":false,"source":"account","pulled":"2026-12-01T16:23:32.230Z"},{"date":"2026-08-04","rewards":0.64,"provisional":false,"source":"account","pulled":"2026-12-02T16:49:59.941Z"},{"date":"2026-08-05","rewards":0.63,"provisional":false,"source":"account","pulled":"2026-12-02T16:49:59.941Z"},{"date":"2026-08-06","rewards":1.31,"provisional":false,"source":"account","pulled":"2026-12-04T16:08:45.942Z"},{"date":"2026-08-07","rewards":3.29,"provisional":false,"source":"account","pulled":"2026-12-04T16:08:45.942Z"},{"date":"2026-08-08","rewards":2.43,"provisional":false,"source":"account","pulled":"2026-12-04T16:08:45.942Z"},{"date":"2026-08-09","rewards":1.8,"provisional":false,"source":"account","pulled":"2026-12-04T16:08:45.942Z"},{"date":"2026-08-10","rewards":1.07,"provisional":false,"source":"account","pulled":"2026-12-04T16:08:45.942Z"},{"date":"2026-08-11","rewards":0.78,"provisional":false,"source":"account","pulled":"2026-12-09T15:57:23.314Z"},{"date":"2026-08-12","rewards":0.69,"provisional":false,"source":"account","pulled":"2026-12-09T15:57:23.314Z"},{"date":"2026-08-13","rewards":0.82,"provisional":false,"source":"account","pulled":"2026-12-09T15:57:23.314Z"},{"date":"2026-08-14","rewards":1.19,"provisional":false,"source":"account","pulled":"2026-12-09T15:57:23.314Z"},{"date":"2026-08-15","rewards":1.05,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-16","rewards":0.74,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-17","rewards":1.55,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-18","rewards":2.15,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-19","rewards":1.82,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-20","rewards":2.94,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-21","rewards":1.44,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-22","rewards":1.2,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-23","rewards":0.87,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-24","rewards":0.48,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-25","rewards":0.85,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-26","rewards":0.95,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-27","rewards":0.72,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-28","rewards":0.6,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-29","rewards":0.53,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-30","rewards":0.7,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-08-31","rewards":0.72,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-01","rewards":1.02,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-02","rewards":1,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-03","rewards":1,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-04","rewards":0.78,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-05","rewards":0.15,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-06","rewards":0.19,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-07","rewards":0.48,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-08","rewards":0.43,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-09","rewards":31.25,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-10","rewards":80.85,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-11","rewards":121.42,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-12","rewards":28.61,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-13","rewards":13.23,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-14","rewards":1.77,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-15","rewards":1.52,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-16","rewards":187.95,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-17","rewards":83.12,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-18","rewards":66.21,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-19","rewards":31.79,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-20","rewards":9.94,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-21","rewards":11.99,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-22","rewards":139.91,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-23","rewards":71.99,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-24","rewards":64.32,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-25","rewards":72.43,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-26","rewards":46.03,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-27","rewards":32.13,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-28","rewards":11.86,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-29","rewards":28.62,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-09-30","rewards":116.88,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-01","rewards":29.99,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-02","rewards":152.39,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-03","rewards":42.65,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-04","rewards":18.13,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-05","rewards":9.84,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-06","rewards":14.52,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-07","rewards":12.3,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-08","rewards":12.59,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-09","rewards":222.36,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-10","rewards":48.71,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-11","rewards":11.49,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-12","rewards":11.6,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-13","rewards":32.33,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-14","rewards":23.89,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-15","rewards":56.51,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-16","rewards":43.08,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-17","rewards":28.44,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-18","rewards":12.74,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-19","rewards":9.46,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-20","rewards":7.3,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-21","rewards":10.99,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-22","rewards":13.9,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-23","rewards":29.46,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-24","rewards":22.75,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-25","rewards":108.67,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-26","rewards":12.4,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-27","rewards":15.85,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-28","rewards":13.22,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-29","rewards":8.61,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-30","rewards":14.74,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-10-31","rewards":29.55,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-01","rewards":33.21,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-02","rewards":33.14,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-03","rewards":21.81,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-04","rewards":53.62,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-05","rewards":152.97,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-06","rewards":298.5,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-07","rewards":260.84,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-08","rewards":204.73,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-09","rewards":69.19,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-10","rewards":43.59,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-11","rewards":47.95,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-12","rewards":111.24,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-13","rewards":114.48,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-14","rewards":280.09,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-15","rewards":64.45,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-16","rewards":39.82,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-17","rewards":41.01,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-18","rewards":66.52,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-19","rewards":39.61,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-20","rewards":32.72,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-21","rewards":26.22,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-22","rewards":16.63,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-23","rewards":17.02,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-24","rewards":12.47,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-25","rewards":16.03,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-26","rewards":68.79,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-27","rewards":21.42,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-28","rewards":113.92,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-29","rewards":25.61,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-11-30","rewards":14.01,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-01","rewards":10.01,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-02","rewards":274.78,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-03","rewards":100.31,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-04","rewards":128.6,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-05","rewards":37.44,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-06","rewards":29.39,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-07","rewards":28.31,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-08","rewards":69.79,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-09","rewards":113.6,"provisional":false,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-10","rewards":50.96,"provisional":true,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-11","rewards":72.88,"provisional":true,"source":"account","pulled":"2026-12-13T00:25:47.819Z"},{"date":"2026-12-12","rewards":0,"provisional":true,"source":"account","pulled":"2026-12-13T00:25:47.819Z"}];
+const REWARDS_POSTS = [{"id":"7718216997690936589","title":"International Spin The Wheel Draft⚽️🔥🌎 #Mbappe #Worldcup #Futbol #Footy #Soccer","date":"2026-12-12","rewards":0,"rpm":null,"qv":null,"provisional":true},{"id":"7718212986594135309","title":"3 WAY FOOTY DRAFT⚽️🔥😂 #Worldcup #Futbol #LamineYamal #Barcelona","date":"2026-12-12","rewards":0,"rpm":null,"qv":null,"provisional":true},{"id":"7717851360317771021","title":"Jersey Color Draft🤣🔥⚽️ #HarryKane #Ronaldo #Zidane #Worldcup #Maradona","date":"2026-12-11","rewards":1.59,"rpm":0.32,"qv":4969,"provisional":true},{"id":"7717849693144829198","title":"ALL TIME DRAFT😂🔥⚽️ #Neymar #Ronaldo #Worldcup #Pele #Futbol","date":"2026-12-11","rewards":49.11,"rpm":2.32,"qv":21168,"provisional":true},{"id":"7717457196035919117","title":"🇧🇷🇫🇷🇪🇸ALL TIME🔥⚽️🥇 #Brasil #France #Spain #Worldcup #Neymar","date":"2026-12-10","rewards":10.91,"rpm":2.95,"qv":3698,"provisional":true},{"id":"7717455907973532941","title":"Guess The Moment Pt 2😂⚽️ #Messi #Zidane #Championsleague #Barcelona #RealMadrid","date":"2026-12-10","rewards":3.31,"rpm":1.92,"qv":1724,"provisional":true},{"id":"7717117103232388365","title":"3 ICONIC Clubs🔥⚽️ #Realmadrid #Barcelona #Messi #Ronaldo #Neymar","date":"2026-12-09","rewards":122.63,"rpm":2.36,"qv":51962,"provisional":true},{"id":"7717099875132787982","title":"Guess the Moment😂⚽️🔥 #Mbappe #GarethBale #Maradona #Worldcup #Championsleague","date":"2026-12-09","rewards":2.1,"rpm":1.97,"qv":1066,"provisional":true},{"id":"7716742270539631885","title":"Wednesday🔥⚽️ #RealMadrid #Mbappe #Arsenal #Championsleague #UCL","date":"2026-12-08","rewards":23.88,"rpm":3.94,"qv":6061,"provisional":false},{"id":"7716724224651513102","title":"Declan Rice 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Jude Bellingham 🏴󠁧󠁢󠁥󠁮󠁧󠁿 #JudeBellingham #Arsenal #Rea","date":"2026-12-08","rewards":40.84,"rpm":3.48,"qv":11736,"provisional":false},{"id":"7715922120299105549","title":"TUESDAY🔥⚽️ #Barcelona #ManCity #UCL #Championsleague","date":"2026-12-07","rewards":6.72,"rpm":1.34,"qv":5015,"provisional":false},{"id":"7715920986561891597","title":"Closest to 1000 Clean Sheets🧤🔥⚽️ #PetrCech #Casillas #Buffon #ChampionsLeague #Worldcup","date":"2026-12-06","rewards":4.27,"rpm":1.81,"qv":2359,"provisional":false},{"id":"7715637849625758990","title":"Boys were paranoid after last round🤣🤣🤣 #KDB #Zidane #Iniesta #Pedri #Worldcup","date":"2026-12-05","rewards":4.65,"rpm":1.65,"qv":2818,"provisional":false},{"id":"7715633504570117389","title":"CHERKI 🇫🇷 vs FERMIN LOPEZ🇪🇸 #Fermin #Cherki #Barcelona #ManCity #Chmapionsleague","date":"2026-12-05","rewards":1.44,"rpm":1.04,"qv":1385,"provisional":false},{"id":"7715207169255263519","title":"ALL TIME PREM MYSTERY DRAFT🔥⚽️ #PremierLeague #Arsenal #Manchester #EPL #Prem","date":"2026-12-04","rewards":17.16,"rpm":2,"qv":8580,"provisional":false},{"id":"7715206892439489805","title":"Pep’s Barca vs Pep’s Man City🔥⚽️ #Barcelona #ManCity #PepGuardiola #Messi #Championsleagu","date":"2026-12-04","rewards":87.23,"rpm":3.77,"qv":23138,"provisional":false},{"id":"7714811480226516254","title":"Closest to 1000 Career Goals😂🔥⚽️ #Neymar #Mbappe #Lewandowski #Footy #Futbol","date":"2026-12-03","rewards":9.6,"rpm":1.74,"qv":5517,"provisional":false},{"id":"7714812222786047245","title":"Current Players Mystery Draft 🤣🔥⚽️ #JudeBellingham #Dembele #Hakimi #Rodri #Pedri","date":"2026-12-03","rewards":25.53,"rpm":2.13,"qv":11986,"provisional":false},{"id":"7714505623894789389","title":"Imagine all 11 on one team🔥⚽️ #LamineYamal #Mbappe #JudeBellingham #RealMadrid #Barcelona","date":"2026-12-02","rewards":435.62,"rpm":4.19,"qv":103967,"provisional":false},{"id":"7714051489085394207","title":"SPIN THE WHEEL🔥⚽️ #Messi #CR7 #Ronaldo #Worldcup #Futbol","date":"2026-12-01","rewards":1.22,"rpm":1.49,"qv":819,"provisional":false},{"id":"7713309285756833037","title":"SPIN THE WHEEL😂🔥⚽️ #Messi #Worldcup #⚽️ #Futbol #PremierLeague","date":"2026-11-29","rewards":0.95,"rpm":1.32,"qv":720,"provisional":false},{"id":"7713047143468109069","title":"SPIN THE WHEEL⚽️🔥 #Messi #Ronaldo #Lamine #Zidane #Ronaldinho","date":"2026-11-28","rewards":52.4,"rpm":2.42,"qv":21653,"provisional":false},{"id":"7713003226009799950","title":"ALL TIME 11 PT2 🔥⚽️‼️ #SerieA #PremierLeague #LaLiga #Ronaldo #CR7","date":"2026-11-28","rewards":39.86,"rpm":3.63,"qv":10981,"provisional":false},{"id":"7713002398460972302","title":"BLIND AUCTION🔥⚽️💵 #Realmadrid #Barcelona #Mbappe #HarryKane #Worldcup","date":"2026-11-28","rewards":41.34,"rpm":2.21,"qv":18706,"provisional":false},{"id":"7712636498230709517","title":"Manchester City vs Arsenal Combined 11🔥⚽️🏴󠁧󠁢󠁥󠁮󠁧󠁿 #Arsenal #Manchester #Haaland #Pr","date":"2026-11-27","rewards":5.76,"rpm":3.55,"qv":1623,"provisional":false},{"id":"7712635686322490654","title":"ALL TIME WOMENS FOOTY DRAFT ⚽️🔥 #Worldcup #AlexMorgan #Alexia #Bonmati #Brasil","date":"2026-11-27","rewards":4.12,"rpm":1.99,"qv":2070,"provisional":false},{"id":"7712265205815840014","title":"LEGENDS MYSTERY DRAFT🔥⚽️🐐 #Messi #Ronaldo #Zidane #Worldcup #maradona","date":"2026-11-26","rewards":79.44,"rpm":2.53,"qv":31399,"provisional":false},{"id":"7712262614021115149","title":"Erling Haaland 🇳🇴 vs Thierry Henry 🇫🇷 #Haaland #Erlinghaaland #ThierryHenry #France #N","date":"2026-11-26","rewards":0.73,"rpm":2.26,"qv":323,"provisional":false},{"id":"7711884887539600654","title":"Kylian Mbappe🇫🇷 vs Thierry Henry🇫🇷 #Mbappe #Henry #France #RealMadrid #Arsenal","date":"2026-11-25","rewards":0.26,"rpm":0.19,"qv":1368,"provisional":false},{"id":"7711883623921749262","title":"PRIME R9 vs THE WORLD⚽️🔥🇧🇷 #Ronaldo #R9 #Brasil #RonaldoNazario #CR7","date":"2026-11-25","rewards":15.32,"rpm":1.75,"qv":8754,"provisional":false},{"id":"7710799427178450190","title":"Build Your Best Player Draft⚽️🔥 #Messi #Ronaldo #Neymar #Lamine #Zidane","date":"2026-11-22","rewards":4.69,"rpm":2.07,"qv":2266,"provisional":false},{"id":"7710400812068900110","title":"ALL TIME PREM 7 A SIDE🏴󠁧󠁢󠁥󠁮󠁧󠁿⚽️🔥 #Henry #Ronaldo #PremierLeague #EPL #Prem","date":"2026-11-21","rewards":13.55,"rpm":2.11,"qv":6422,"provisional":false},{"id":"7710400862006430990","title":"ALL TIME 7 A SIDE🔥⚽️ #Messi #Ronaldo #Neymar #Zidane #Worldcup","date":"2026-11-21","rewards":5.76,"rpm":2.01,"qv":2866,"provisional":false},{"id":"7710049217116523789","title":"Who got the best Team?? #Messi #Mbappe #Lamine #Olise #judebellingham","date":"2026-11-20","rewards":22.88,"rpm":2.33,"qv":9820,"provisional":false},{"id":"7709677729561595149","title":"EL CLÁSICO DRAFT🔥🇪🇸 #Ronaldo #Messi #RealMadrid #Barcelona #ElClasico","date":"2026-11-19","rewards":17.64,"rpm":1.92,"qv":9188,"provisional":false},{"id":"7709652154700631327","title":"LIVERPOOL VS UNITED🔥⚽️🏴󠁧󠁢󠁥󠁮󠁧󠁿 #Liverpool #ManUnited #United #Premierleague #EPL","date":"2026-11-19","rewards":1.32,"rpm":1.53,"qv":863,"provisional":false},{"id":"7709309645864570125","title":"BERTO FINALLY WINS??⚽️🔥 #Messi #Ronaldo #Fifa #fifaultimateteam #⚽️","date":"2026-11-18","rewards":23.04,"rpm":0.19,"qv":121263,"provisional":false},{"id":"7709309082825444622","title":"United CR7🐐 vs Mo Salah🇪🇬 #Ronaldo #CR7 #Liverpool #MoSalah #Salah","date":"2026-11-18","rewards":22.86,"rpm":1.79,"qv":12771,"provisional":false},{"id":"7707820343850765598","title":"How does this happen every time😭😭😭😭. #RealMadrid #Barcelona #Messi #Ronaldo #ElClasico","date":"2026-11-14","rewards":263.13,"rpm":2.27,"qv":115916,"provisional":false},{"id":"7707822051708374285","title":"FIRST TO 10 WINS 🧠⚽️ #Premierleague #Worldcup #Championsleague #Barcelona #RealMadrid","date":"2026-11-14","rewards":10.64,"rpm":1.8,"qv":5911,"provisional":false},{"id":"7707450469873945870","title":"World Cup Mystery Draft😂⚽️ #Worldcup #Messi #Zidane #⚽️ ##bellingham","date":"2026-11-13","rewards":35.39,"rpm":0.22,"qv":160864,"provisional":false},{"id":"7707448853708000526","title":"First to 10 wins😂🔥⚽️ #ronaldo #CR7 #worldcup #madrid #chelsea","date":"2026-11-13","rewards":7.51,"rpm":1.98,"qv":3793,"provisional":false},{"id":"7707094446738771213","title":"CHAMPIONS LEAGUE MYSTERY DRAFT 😂🔥⚽️#Ronaldo #Drogba #UCL #Championsleague","date":"2026-11-12","rewards":153.93,"rpm":2.6,"qv":59204,"provisional":false},{"id":"7707049158691130655","title":"First to 10 Wins😂⚽️🔥 #Brasil #Madrid #RealMadrid #bayernmunich","date":"2026-11-12","rewards":6.74,"rpm":2.01,"qv":3353,"provisional":false},{"id":"7706726513235873037","title":"First to 10 Wins🔥⚽️ ib: @CandidConvos #Brasil #Maldini #Messi #Worldcup","date":"2026-11-11","rewards":13.94,"rpm":2.21,"qv":6308,"provisional":false},{"id":"7706708864397298957","title":"Will Rodri Retire Greater Than These Midfielders?? #Rodri #Barcelona #España #Xavi #RealMa","date":"2026-11-11","rewards":25.1,"rpm":4.4,"qv":5705,"provisional":false},{"id":"7706361960543063310","title":"Will Mbappe Retire a Greater Striker Than These Players? #Mbappe #R9 #Pele #Madrid #RealMa","date":"2026-11-10","rewards":28.19,"rpm":3.35,"qv":8415,"provisional":false},{"id":"7705543243433315598","title":"SPIN THE WHEEL😂⚽️🔥 #Messi #Ronaldo #Lamine #Ronaldinho #Worldcup","date":"2026-11-08","rewards":119.52,"rpm":2.49,"qv":48000,"provisional":false},{"id":"7705252389212802318","title":"SPIN THE WHEEL⚽️🔥 #Messi #Zidane #Worldcup #Lamine","date":"2026-11-07","rewards":347.17,"rpm":4.86,"qv":71434,"provisional":false},{"id":"7705227293957819661","title":"BUILD A CLUB😂 #Barcelona #Manchester #Nike #CampNou #pepguardiola","date":"2026-11-07","rewards":100.37,"rpm":5.72,"qv":17547,"provisional":false},{"id":"7704880698448039182","title":"😂😂😂😂😂😂 #Manchester #ManUTD #Premierleague #ManUnited #United","date":"2026-11-06","rewards":1.92,"rpm":1.46,"qv":1315,"provisional":false},{"id":"7704865636886793486","title":"$2 for the Hand of God??? #Messi #Ronaldo #Premierleague #Championsleague #Worldcup","date":"2026-11-06","rewards":2.39,"rpm":2.05,"qv":1166,"provisional":false},{"id":"7704837235467685134","title":"THE ULTIMATE COMBINED 11 ⚽️🔥 #Messi #Ronaldo #Zidane #R9 #Worldcup","date":"2026-11-06","rewards":416.82,"rpm":3.58,"qv":116430,"provisional":false},{"id":"7704512259258699022","title":"ICONIC ⚽️ MOMENTS #MESSI #CR7 #Ronaldo #Worldcup #Championsleague","date":"2026-11-05","rewards":10.93,"rpm":1.98,"qv":5520,"provisional":false},{"id":"7704478687755783438","title":"Will These Players Win a Ballon D Or before their Careers end?? #Mbappe #Lamine #Olise #Ha","date":"2026-11-05","rewards":148.73,"rpm":4.97,"qv":29926,"provisional":false},{"id":"7704477757996092685","title":"Will Harry Kane Retire a Greater Striker than these Players?? #BallonDOr #HarryKane #Bayer","date":"2026-11-05","rewards":15.46,"rpm":3.92,"qv":3944,"provisional":false},{"id":"7704131254660238605","title":"MESSI VS RONALDO THE ULTIMATE A v A 🇦🇷🔥🇵🇹. #Ronaldo #Messi #CR7 #GOAT #LeoMessi","date":"2026-11-04","rewards":53.8,"rpm":2.38,"qv":22605,"provisional":false},{"id":"7704109174858190093","title":"Vicky Lopez🇪🇸 vs Lily Yohannes🇺🇸 #VickyLopez #Barcelona #USWNT #España","date":"2026-11-04","rewards":0,"rpm":null,"qv":null,"provisional":false},{"id":"7702579539624348942","title":"⚽️MYSTERY DRAFT⚽️ #Neymar #Olise #Worldcup #Championsleague #⚽️","date":"2026-10-30","rewards":18.27,"rpm":0.15,"qv":121800,"provisional":false},{"id":"7702182571966254349","title":"Sunday👀🔥 #Arsenal #Liverpool #Premierleague #EPL #Combined11","date":"2026-10-30","rewards":3.47,"rpm":1.99,"qv":1744,"provisional":false},{"id":"7702182045987949837","title":"All Time Chelsea United Draft👀⚽️🔥 #Chelsea #Manchester #ManUTD #Premierleague #United","date":"2026-10-30","rewards":4.1,"rpm":2,"qv":2050,"provisional":false},{"id":"7702182358622981390","title":"Milán vs Inter 🇮🇹🔥 #Milan #AcMilan #InterMilan #Italy #SerieA","date":"2026-10-29","rewards":3.72,"rpm":3.6,"qv":1033,"provisional":false},{"id":"7701853552091647246","title":"Chelsea v Man United 🔥⚽️ #Chelsea #Manchester #ManUTD #United #Premierleague","date":"2026-10-29","rewards":1.9,"rpm":2.42,"qv":785,"provisional":false},{"id":"7701510628262907150","title":"ALL TIME CHELSEA VS UNITED🍿#Chelsea #Manchester #ManUTD #Rooney #Premierleague","date":"2026-10-28","rewards":0.24,"rpm":0.11,"qv":2182,"provisional":false},{"id":"7701510184300072206","title":"ALL TIME SERIE A DRAFT #Italy #SerieA #Italia #Zidane #Ronaldo","date":"2026-10-28","rewards":6.04,"rpm":2.23,"qv":2709,"provisional":false},{"id":"7701146224581184781","title":"Olise vs Robben🌟⚽️🔥 #Olise #Robben #Bayern #France #Ballondor","date":"2026-10-27","rewards":3.99,"rpm":1.81,"qv":2204,"provisional":false},{"id":"7701124644656401678","title":"Harry Kane 🏴󠁧󠁢󠁥󠁮󠁧󠁿 vs Lewandowski 🇵🇱 #HarryKane #Kane #BallonDOr #Lewandowski #ba","date":"2026-10-26","rewards":5.03,"rpm":2.38,"qv":2113,"provisional":false},{"id":"7700113062979702029","title":"2 Legends🌟 #Bale #Hazard #GarethBale #Chelsea #Tottenham","date":"2026-10-25","rewards":0.76,"rpm":1,"qv":760,"provisional":false},{"id":"7700112028056243469","title":"Does Lamine Start on These Iconic Clásico Teams? #Lamine #LamineYamal #Barcelona #Realmadr","date":"2026-10-24","rewards":121.66,"rpm":3.63,"qv":33515,"provisional":false},{"id":"7699946722327317774","title":"Does Neymar start for these iconic Clásico Teams?? #RealMadrid #Barcelona #Neymar #ElClasi","date":"2026-10-24","rewards":17.93,"rpm":1.99,"qv":9010,"provisional":false},{"id":"7699946562432044301","title":"Lamine vs Prime Bale👀🔥⚽️ #LamineYamal #Bale #GarethBale #RealMadrid #Barcelona","date":"2026-10-24","rewards":11.53,"rpm":0.26,"qv":44346,"provisional":false},{"id":"7699558690990361870","title":"😂😂😂😂😂😂😂 #Barcelona #Madrid #Messi #Ronaldo #Neymar","date":"2026-10-23","rewards":26.84,"rpm":2.55,"qv":10525,"provisional":false},{"id":"7699344614540594445","title":"CANT WAIT🍿⚽️🔥 #RealMadrid #Barcelona #LamineYamal #Mbappe #ElClasico","date":"2026-10-23","rewards":10.05,"rpm":4.81,"qv":2089,"provisional":false},{"id":"7699343333490953486","title":"Neymar 🇧🇷 vs Ronaldo 🇵🇹 #Neymar #Ronaldo #CR7 #Brasil #RealMadrid","date":"2026-10-22","rewards":4.63,"rpm":0.14,"qv":33071,"provisional":false},{"id":"7699220276722027790","title":"CURRENT FORM** Should’ve clarified sorry 😁 #Raphinha #Brasil #Barcelona #LaLiga #lamineya","date":"2026-10-22","rewards":1.61,"rpm":0.2,"qv":8050,"provisional":false},{"id":"7699187567081671949","title":"Mbappe⭐️ vs Ronaldo🌟 #Ronaldo #Mbappe #RealMadrid #Madrid #LaLiga","date":"2026-10-22","rewards":9.27,"rpm":0.2,"qv":46350,"provisional":false},{"id":"7699188071673122061","title":"Miss the Galácticos Aura #RealMadrid #Madrid #Barcelona #ElClasico #Messi","date":"2026-10-21","rewards":0.48,"rpm":0.13,"qv":3692,"provisional":false},{"id":"7698867880955317517","title":"Nico Paz 🇦🇷 vs Bruno Fernandes 🇵🇹 #NicoPaz #Argentina #BrunoFernandes #Portugal #Champ","date":"2026-10-21","rewards":2.46,"rpm":1.75,"qv":1406,"provisional":false},{"id":"7698867716177906958","title":"Lamine🇪🇸 vs Doue🇫🇷 #Lamine #Doue #PSG #Barcelona #LamineYamal","date":"2026-10-21","rewards":10.7,"rpm":1.89,"qv":5661,"provisional":false},{"id":"7697296154073124109","title":"Endrick and Ferran and he still might’ve won👀 #Haaland #HarryKane #Dembele #Mbappe","date":"2026-10-17","rewards":9.45,"rpm":2.35,"qv":4021,"provisional":false},{"id":"7697292721928637709","title":"How does this always happen to Berto😂😂😂 #Messi #Ronaldo #Neymar #Olise #Lamine","date":"2026-10-17","rewards":49.04,"rpm":2.63,"qv":18646,"provisional":false},{"id":"7697295195305544974","title":"Build your best Midfielder👀 #KDB #Lampard #Xavi  #Gerrard #Iniesta","date":"2026-10-16","rewards":1.89,"rpm":1.9,"qv":995,"provisional":false},{"id":"7697014659823537421","title":"😂😂😂😂😂 #Barcelona #Manchester #Liverpool #Chelsea #Arsenal","date":"2026-10-16","rewards":28.8,"rpm":2.59,"qv":11120,"provisional":false},{"id":"7697009717121404173","title":"Close one👀🔥 #Ronaldo #Messi #Zidane #Brasil #balondeoro","date":"2026-10-15","rewards":12.15,"rpm":2.38,"qv":5105,"provisional":false},{"id":"7696622987897867534","title":"Who Should Win Balón D’Or this year?? #Lamine #Olise #Mbappe #HarryKane #Balondor","date":"2026-10-15","rewards":23.63,"rpm":2.25,"qv":10502,"provisional":false},{"id":"7696621108950207757","title":"Team Messi vs Team Ronaldo🔥 #Messi #Ronaldo #CR7 #Goat #ElClasico","date":"2026-10-14","rewards":43.39,"rpm":2.44,"qv":17783,"provisional":false},{"id":"7696208224105565454","title":"Wasn’t even close😂 #Madrid #RealMadrid #United #Manchester #Ronaldo","date":"2026-10-14","rewards":8.43,"rpm":1.73,"qv":4873,"provisional":false},{"id":"7696207825697000717","title":"Best Duo ITW? #Barcelona #Lamine #raphinha #Yamal #LaLiga","date":"2026-10-13","rewards":37.62,"rpm":2.35,"qv":16009,"provisional":false},{"id":"7695938713888541966","title":"Cant Wait🍿🔥⚽️ #PSG #ManCity #Manchester #UCL #Championsleague","date":"2026-10-13","rewards":15.86,"rpm":2.2,"qv":7209,"provisional":false},{"id":"7695921982268853518","title":"Haaland vs Dembele🔥⚽️ #haaland #erling #championsleague #dembele #PSG","date":"2026-10-12","rewards":14.69,"rpm":3.9,"qv":3767,"provisional":false},{"id":"7694736292776512782","title":"Manchester United Fans how we feel?? #Manchester #Premierleague #ManUTD #EPL","date":"2026-10-10","rewards":0,"rpm":null,"qv":null,"provisional":false},{"id":"7694735041171033357","title":"Is Pep Guardiola the GOAT? #PepGuardiola #ManCity #Manchester #ManUTD #Premierleague","date":"2026-10-10","rewards":5.99,"rpm":1.92,"qv":3120,"provisional":false},{"id":"7694734141505424653","title":"Battle of the Ponytails🔥⚽️. #Zlatan #Erlinghaaland #Haaland #ManCity #ibrahimovic","date":"2026-10-09","rewards":3.19,"rpm":1.63,"qv":1957,"provisional":false},{"id":"7694406543650901262","title":"Who wins this weekend?? #Liverpool #ManCity #Premierleague #pepguardiola #EPL","date":"2026-10-09","rewards":8.83,"rpm":3.68,"qv":2399,"provisional":false},{"id":"7694406078221569293","title":"Young one still has some work to do👀 #Lamine #Neymar #Barcelona #Brasil #españa","date":"2026-10-09","rewards":248.95,"rpm":3.71,"qv":67102,"provisional":false},{"id":"7694405707386391822","title":"2 of the best in the world🔥⚽️ #Barcelona #Putellas #alexiaputellas #aitanabonmati #españa","date":"2026-10-08","rewards":0.6,"rpm":0.74,"qv":811,"provisional":false},{"id":"7694054742615510286","title":"The Relagation Cup 😂#United #Tottenham #Manchester #PremierLeague #EPL","date":"2026-10-08","rewards":2.39,"rpm":1.78,"qv":1343,"provisional":false},{"id":"7694056102551473422","title":"Cavan Sullivan to the moon?? #CavanSullivan #USMNT #ManCity #Manchester","date":"2026-10-07","rewards":2.39,"rpm":1.49,"qv":1604,"provisional":false},{"id":"7693682912012684558","title":"2 Powerhouses🔥 #España #USWNT #womensfootball #trinityrodman #bonmati","date":"2026-10-07","rewards":8.25,"rpm":2.22,"qv":3716,"provisional":false},{"id":"7693682286042123534","title":"Trying something new show some love🫶🏽 #TrinityRodman #Barcelona #ClaudiaPina #Nwsl #uswn","date":"2026-10-06","rewards":2.97,"rpm":1.51,"qv":1967,"provisional":false},{"id":"7693278607950515469","title":"Such a legendary season🔥 #ManCity #Liverpool #pepguardiola #klopp #pep","date":"2026-10-05","rewards":3.46,"rpm":3.08,"qv":1123,"provisional":false},{"id":"7693278881012305165","title":"2 of our favorites 🫡 #Cherki #szoboszlai #liverpool #mancity #premierleague","date":"2026-10-05","rewards":8.53,"rpm":1.51,"qv":5649,"provisional":false},{"id":"7692201798043553038","title":"Africa vs South America🍿⚽️ #Africa #Messi #Afcon #CopaAmerica #Worldcup","date":"2026-10-03","rewards":2.11,"rpm":3.03,"qv":696,"provisional":false},{"id":"7692201231124647182","title":"LETS GO INDIA🇮🇳🇮🇳🇮🇳 #India #brasil🇧🇷 #worldcup #raphinha","date":"2026-10-02","rewards":15.91,"rpm":2.01,"qv":7915,"provisional":false},{"id":"7691721594007293198","title":"ITALY FRANCE ALL TIME 11  👀🇮🇹🇫🇷 #France #Italy #Worldcup #Mbappe #Italia","date":"2026-10-02","rewards":9.5,"rpm":1.85,"qv":5135,"provisional":false},{"id":"7691723974530600205","title":"Hopefully this is a long term rivalry🇲🇽🔥🇺🇸 #Mexico #USA #Mora #CavanSullivan #Worldcu","date":"2026-10-01","rewards":157.95,"rpm":2.12,"qv":74505,"provisional":false},{"id":"7691398238431104269","title":"Hmmmmm🤔🤔 #Mbappe #France #RealMadrid #Barcelona #Worldcup","date":"2026-10-01","rewards":1.66,"rpm":0.12,"qv":13833,"provisional":false},{"id":"7691397375088200973","title":"Africa vs Europe⚽️🔥. #Europe #Africa #Worldcup #Euros #Afcon","date":"2026-09-30","rewards":5.53,"rpm":4.12,"qv":1342,"provisional":false},{"id":"7691078112049646861","title":"SOUTH AMERICA VS EUROPE🔥. #Worldcup #Messi #Ronaldo #Europe","date":"2026-09-30","rewards":27.51,"rpm":1.95,"qv":14108,"provisional":false},{"id":"7691077462255537422","title":"Does Olise Start on Any Of These Teams?? #Olise #France #Bayern #Worldcup #MichaelOlise","date":"2026-09-29","rewards":103.01,"rpm":4.6,"qv":22393,"provisional":false},{"id":"7690709553989700877","title":"Is Mbappe the French GOAT?? #Mbappe #Zidane #France #RealMadrid #Worldcup","date":"2026-09-29","rewards":34.71,"rpm":2.27,"qv":15291,"provisional":false},{"id":"7689562974498868494","title":"😂😂😂😂😂😂😂 #Seriea #Italy #France #Ligue1 #Worldcup","date":"2026-09-26","rewards":2.94,"rpm":1.9,"qv":1547,"provisional":false},{"id":"7689561770389703949","title":"Berto at the end😂😂😂😂😂 #Premierleague #Prem #EPL #Draft","date":"2026-09-26","rewards":1.89,"rpm":2.04,"qv":926,"provisional":false},{"id":"7689561081668259086","title":"Spain vs England Draft👀#Spain #England #Jude #Worldcup #⚽️","date":"2026-09-25","rewards":4.66,"rpm":2.25,"qv":2071,"provisional":false},{"id":"7689200515011415310","title":"The Goats finally on opposing teams 😂. #Messi #Ronaldo #Barcelona #RealMadrid #LaLiga","date":"2026-09-25","rewards":56.72,"rpm":5.14,"qv":11035,"provisional":false},{"id":"7689200224887147790","title":"How did it happen AGAIN😭 Swear this isn’t scripted😂. #Barcelona #ManUtd #Messi #Ronaldo ","date":"2026-09-25","rewards":88.7,"rpm":2.34,"qv":37906,"provisional":false},{"id":"7689199732769508621","title":"2010 Spain was so dominant🔥. #Spain #England #UK #Jude #Worldcup","date":"2026-09-24","rewards":5.47,"rpm":2.07,"qv":2643,"provisional":false},{"id":"7688815756552752398","title":"INTERNATIONAL ONLY😁. #Jude #Bellingham #England #Worldcup #UK","date":"2026-09-24","rewards":1.84,"rpm":1.25,"qv":1472,"provisional":false},{"id":"7688814479152352525","title":"England vs Spain🍿🍿🍿#Spain #England #España #Worldcup","date":"2026-09-24","rewards":1.67,"rpm":1.54,"qv":1084,"provisional":false},{"id":"7688814947870018829","title":"Pele or R9? Neymar or Ronaldinho?? #Brasil #Neymar #Ronaldinho #Worldcup #Pele","date":"2026-09-23","rewards":2.31,"rpm":1.52,"qv":1520,"provisional":false},{"id":"7688462346968206606","title":"INTERNATIONAL SUCCESS ONLY👀. Iniesta was taken over Sir Bobby sorry TikTok historians. #S","date":"2026-09-23","rewards":9.61,"rpm":4.36,"qv":2204,"provisional":false},{"id":"7688466597815635213","title":"Young Toni Kroos (not prime) btw before you guys start crying😁. #JudeBellingham #Bellingh","date":"2026-09-22","rewards":15.06,"rpm":2.27,"qv":6634,"provisional":false},{"id":"7688080169260616974","title":"Would Lamine Start on these Legenday Teams? #Lamine #RealMadrid #Barcelona #Liverpool #bal","date":"2026-09-22","rewards":191.76,"rpm":2.21,"qv":86769,"provisional":false},{"id":"7688079004850539789","title":"🐐Goat vs The Viking🪓. #Halaand #Ronaldo #CR7 #Norway #Portugal","date":"2026-09-21","rewards":88.04,"rpm":2.08,"qv":42327,"provisional":false},{"id":"7686941518346587405","title":"Prime Toni Kroos was legendary. #ToniKroos #Kroos #RealMadrid #Madrid #LaLiga","date":"2026-09-19","rewards":19.05,"rpm":1.82,"qv":10467,"provisional":false},{"id":"7686938596074409229","title":"Real Madrid just too dominant🔥 #Madrid #Realmadrid #LaLiga #Ronaldo #AtleticoMadrid","date":"2026-09-18","rewards":12.48,"rpm":4.46,"qv":2798,"provisional":false},{"id":"7686587829027179789","title":"Who Wins Sunday? Real Madrid vs Athletico Madrid Combined 11 #Madrid #RealMadrid #Atletico","date":"2026-09-18","rewards":8.41,"rpm":4.68,"qv":1797,"provisional":false},{"id":"7686588978283154702","title":"Luka Modric vs The World🌏 #LukaModric #Modric #RealMadrid #Madrid #LaLiga","date":"2026-09-17","rewards":9.64,"rpm":1.53,"qv":6301,"provisional":false},{"id":"7686258357639925005","title":"Who built the better Striker?? #LaLiga #EPL #PremierLeague #Championsleague #Ronaldo","date":"2026-09-17","rewards":5.91,"rpm":2.2,"qv":2686,"provisional":false},{"id":"7686259020050500878","title":"Who Built the Best Winger?? #PremierLeague #EPL #LaLiga #Championsleague #Messi","date":"2026-09-16","rewards":22.25,"rpm":2.63,"qv":8460,"provisional":false},{"id":"7685913849022745870","title":"Who Built the Best Player?? Draft #LaLiga #EPL #PremierLeague #soccer #Football","date":"2026-09-16","rewards":9.04,"rpm":5.4,"qv":1674,"provisional":false},{"id":"7685883056762244366","title":"Berto got smoked😭😭😭😭.  #Madrid #RealMadrid #Barcelona #Messi #Ronaldo","date":"2026-09-16","rewards":600.28,"rpm":2.33,"qv":257631,"provisional":false},{"id":"7685883624951991566","title":"Madrid Derby This Weekend👀 draft #MadridDerby #Madrid #LaLiga #RealMadrid #Spain","date":"2026-09-15","rewards":9.15,"rpm":2.54,"qv":3602,"provisional":false},{"id":"7684718954241182989","title":"First try at this💰. More to come! #draft #ManchesterDerby #ManUtd #ManCity #PremierLeague","date":"2026-09-13","rewards":5.94,"rpm":2.53,"qv":2348,"provisional":false},{"id":"7684390474664119565","title":"Bruno already a United Legend? #brunofernandes #manchester #manunited #manutd #united","date":"2026-09-12","rewards":5.94,"rpm":2.74,"qv":2168,"provisional":false},{"id":"7684374745004936461","title":"🍿🍿🍿🍿 #Manchester #ManchesterDerby #ManCity #ManUnited #PremierLeague","date":"2026-09-12","rewards":15.89,"rpm":3.35,"qv":4743,"provisional":false},{"id":"7683978701683313934","title":"Who wins this weekend?? #Manchester #ManUnited #ManCity #ManchesterDerby #PremierLeague","date":"2026-09-11","rewards":50.6,"rpm":2.95,"qv":17153,"provisional":false},{"id":"7683642756333341966","title":"KDB vs The World🌎🔥 #KevinDeBruyne #KDB #ManCity #Manchester #PremierLeague","date":"2026-09-10","rewards":12.93,"rpm":2.59,"qv":4992,"provisional":false},{"id":"7683641907389533453","title":"Two Legendary Clubs🔥 #ManchesterDerby #Manchester #ManUnited #ManCity #PremierLeague","date":"2026-09-10","rewards":4.25,"rpm":2.47,"qv":1721,"provisional":false},{"id":"7683641456199814414","title":"Young GOAT🔥 #CR7 #Ronaldo #Cristiano #ManUnited #PremierLeague","date":"2026-09-09","rewards":89.7,"rpm":3.67,"qv":24441,"provisional":false},{"id":"7683327269313531149","title":"Bruno Fernandes vs KDB👀🔥 #ManCity #ManUnited #KDB #BrunoFernandes #premierleague","date":"2026-09-09","rewards":108.76,"rpm":3.53,"qv":30810,"provisional":false},{"id":"7664023494312594702","title":"Young Superstar🌟 #Cubarsi #Spain #Worldcup","date":"2026-07-19","rewards":14.8,"rpm":1.86,"qv":7957,"provisional":false},{"id":"7664022326597405965","title":"Rodri best ITW? #Rodri #Spain #Worldcup","date":"2026-07-19","rewards":89.71,"rpm":3.62,"qv":24782,"provisional":false},{"id":"7664020749891489038","title":"Lamine vs The World🌎 #Lamine #Spain #Worldcup #Messi #Barcelona","date":"2026-07-19","rewards":4.99,"rpm":2.75,"qv":1815,"provisional":false},{"id":"7663890741940260110","title":"2010 Spain vs 2026 Spain🇪🇸. #spain #worldcup #lamine #xavi #iniesta","date":"2026-07-18","rewards":45.14,"rpm":2.69,"qv":16781,"provisional":false},{"id":"7663637041405611277","title":"Can’t WAIT🔥🔥🔥 #Spain #Argentina #Messi #Lamine #Worldcup","date":"2026-07-18","rewards":3.83,"rpm":1.89,"qv":2026,"provisional":false},{"id":"7663636519663570190","title":"That Spain Squad sheesh🔥 #Spain #Argentina #Worldcup #Messi","date":"2026-07-18","rewards":3.71,"rpm":1.81,"qv":2050,"provisional":false},{"id":"7663652264938097933","title":"Comments on this one should be fun 🍿. #Maradona #Messi #Argentina #Worldcup #Ronaldo","date":"2026-07-18","rewards":2.04,"rpm":1.64,"qv":1244,"provisional":false},{"id":"7663635876127247630","title":"“The Original and The Upgrade” 🔥 #Messi #Maradona #Argentina #Worldcup","date":"2026-07-17","rewards":0.35,"rpm":1.17,"qv":299,"provisional":false},{"id":"7663269871509048590","title":"🇪🇸All Time Spain vs All Time Argentina 🇦🇷. Jerseys in Bio! #Messi #Maradona #Argentina","date":"2026-07-17","rewards":27.73,"rpm":2.07,"qv":13396,"provisional":false},{"id":"7662573093965090062","title":"Can’t WAIT. 🇦🇷 or 🏴󠁧󠁢󠁥󠁮󠁧󠁿? Jerseys in Bio! #Argentina #England #Worldcup #Messi #","date":"2026-07-15","rewards":9.32,"rpm":1.62,"qv":5753,"provisional":false},{"id":"7662551874968554766","title":"Harry Kane Best ITW?? England Jersey in Bio! #Kane #England #HarryKane #Worldcup","date":"2026-07-15","rewards":4.05,"rpm":3.59,"qv":1128,"provisional":false},{"id":"7662176720576957710","title":"🇪🇸Spain or France🇫🇷?? #Lamine #Mbappe #Spain #France #Worldcup","date":"2026-07-14","rewards":24.37,"rpm":1.96,"qv":12434,"provisional":false},{"id":"7661823076631432462","title":"Jude Bellingham - Best In The World? 🌎 #Jude #Bellingham #England #Worldcup #Madrid","date":"2026-07-13","rewards":21.83,"rpm":1.82,"qv":11995,"provisional":false},{"id":"7661341952905940238","title":"🇳🇴Haaland vs The World🌎. Who’d we get wrong?? #Haaland #Norway #Worldcup #England #Erli","date":"2026-07-11","rewards":6.28,"rpm":1.59,"qv":3950,"provisional":false},{"id":"7661048381451685134","title":"Who’s Wins??🇳🇴 or 🏴󠁧󠁢󠁥󠁮󠁧󠁿?? Jerseys in Bio! #England #Norway #Haaland #bellingham","date":"2026-07-11","rewards":6.7,"rpm":3.96,"qv":1692,"provisional":false},{"id":"7660658858032925966","title":"Does Belgium Have a Chance? #Spain #Lamine #Belgium #Worldcup #Fifa","date":"2026-07-10","rewards":8.37,"rpm":1.9,"qv":4405,"provisional":false},{"id":"7660341634176945422","title":"Who Wins?? 🇫🇷 or 🇲🇦? #France #Morocco #Worldcup #Olise #Mbappe","date":"2026-07-09","rewards":6.73,"rpm":1.8,"qv":3739,"provisional":false},{"id":"7659978976781290765","title":"Messi over EVERYBODY? Jerseys in Bio! #Messi #Goat #Argentina #Worldcup #Mbappe","date":"2026-07-08","rewards":4.84,"rpm":1.66,"qv":2916,"provisional":false},{"id":"7659580189587819789","title":"KEYWORD: CURRENT. Jerseys in Bio! #Ronaldo #CR7 #Portugal #Worldcup #Fifa","date":"2026-07-07","rewards":4.87,"rpm":1.51,"qv":3225,"provisional":false},{"id":"7659244001085672717","title":"Who Wins?? 🇪🇸 or 🇵🇹? #Portugal #Spain #Worldcup #Fifa #WC","date":"2026-07-06","rewards":4.28,"rpm":1.8,"qv":2378,"provisional":false},{"id":"7659212966050417933","title":"Who Wins?? 🇺🇸 or 🇧🇪? #USA #Belgium #Worldcup #Fifa #WC","date":"2026-07-06","rewards":14.72,"rpm":2.18,"qv":6752,"provisional":false},{"id":"7658827148731387150","title":"Who Wins?? 🏴󠁧󠁢󠁥󠁮󠁧󠁿 or 🇲🇽? Jerseys in Bio! #Mexico #England #Worldcup #Fifa #WC","date":"2026-07-05","rewards":5.61,"rpm":1.6,"qv":3506,"provisional":false},{"id":"7658753085178776845","title":"Who Wins??🇲🇽 or 🏴󠁧󠁢󠁥󠁮󠁧󠁿? JERSEYS IN BIO! #Mexico #England #Worldcup #Fifa #WC","date":"2026-07-05","rewards":1.99,"rpm":1.37,"qv":1453,"provisional":false},{"id":"7658482464838470926","title":"Haaland vs The World😂. Jerseys in Bio! #Brasil #Norway #Worldcup #Fifa #WC","date":"2026-07-04","rewards":10.53,"rpm":1.61,"qv":6540,"provisional":false},{"id":"7658464920350051598","title":"🇺🇸USA vs Mexico🇲🇽. Jerseys in Bio👀 #Mexico #USA #Worldcup #Fifa #WC","date":"2026-07-04","rewards":3.75,"rpm":1.87,"qv":2005,"provisional":false},{"id":"7658105414302584078","title":"SPAIN vs PORTUGAL R16🍿🍿 #Lamine #Cristiano #Worldcup #Spain #Portugal","date":"2026-07-03","rewards":1.93,"rpm":1.44,"qv":1340,"provisional":false},{"id":"7651777935443070222","title":"WC TRIVIA - how many did you get right? #worldcup #brasil #spain #WC #messi","date":"2026-06-16","rewards":2.71,"rpm":1.67,"qv":1623,"provisional":false}];
+/* %%RF_DATA_END%% */
+
+// ─────────────────────────────────────────
+// REWARDS (Creator Rewards month forecast)
+// ─────────────────────────────────────────
+Object.assign(TOOLTIPS, {
+  'rw-projected': { title: `Projected month total`, body: `The middle of 20,000 simulated outcomes for the month (the median): half ended above it, half below. The coloured line compares this projection with last month's full actual total (e.g. $2,057 projected vs. $2,342 in November = −12%); it can change as the month goes on. "Likely" is the middle half of outcomes (P25–P75); the wider 80% range is under Details.` },
+  'rw-lifetime':  { title: `Lifetime earnings`, body: `All Creator Rewards to date: every day from the first rewards day through the latest day in the data (UTC), including provisional days. Days before Jul 24 2026 were rebuilt by adding up per-video rewards (TikTok's own daily figures only go back 120 days); they matched TikTok's account totals to the cent where the two overlapped. Always the full total to date, whichever month is picked.` },
+  'rw-known':     { title: `Earned so far`, body: `Sum of TikTok's daily estimated Creator Rewards from the 1st of the month (UTC) through the latest day in the data, and what share of the projected total that already is. Includes provisional days (usually the last ~3), whose amounts TikTok can still revise.` },
+  'rw-actual':    { title: `Actual month total`, body: `The sum of TikTok's daily estimated Creator Rewards for every day of the month (UTC). The coloured line compares it with the previous month's actual total.` },
+  'rw-initial':   { title: `Initial projection`, body: `The projection made the day before the month started, using only the data available then: no days of the month known yet. It shows how far off a start-of-month forecast was, and whether the actual total landed inside its 80% range.` },
+  'rw-fan':       { title: `Earnings & projection`, body: `Running total of the month's rewards. Current month: the white line is actual earnings (amber dashed with hollow dots = provisional days), and from the latest day on the blue line is the projection, the shaded band the likely range (the middle half of simulated outcomes, P25–P75). The wider 80% range is under Details. Past months: the band is the projection made before the month began, and the white line is what actually happened. The faint dotted line is the previous month's running total.` },
+  'rw-daily':     { title: `Daily earnings`, body: `TikTok's estimated Creator Rewards for each day (UTC), with a 7-day average line. Amber outlined bars are provisional (TikTok can still revise them). Grey bars, before Jul 24 2026, were rebuilt by adding up per-video rewards because TikTok's own daily figures only go back 120 days.` },
+  'rw-rpm':       { title: `RPM by video`, body: `RPM = estimated rewards per 1,000 qualified views. Each dot is a video (60 s or longer), placed on the day it was posted, with its lifetime RPM as TikTok reports it. The line is the median of the last 10 videos. "Avg RPM" weights each video by its qualified views (total rewards ÷ total qualified views × 1,000). Videos posted in the last few days are left out until TikTok's numbers settle. Click a dot to open the video.` },
+  'rw-monthly':   { title: `Monthly earnings`, body: `Total Creator Rewards per calendar month (UTC), for the last 3 or 6 months or all months. For the current month, the solid part is earned so far and the lighter part is the rest of the projected total. June and July include days rebuilt from per-video rewards (see Daily earnings).` },
+  'rw-track':     { title: `How the projection moved`, body: `For each day of the month, where the month-end projection and its 80% range stood using only the data available that day. A jump up shows a big day or run of days pulling the forecast up. Recomputed from today's data, so it can differ slightly from what was shown on the day if TikTok revised earlier estimates.` },
+});
+
+const RW = { month: null, cache: {} };
+const rwMoney = (v, d = 0) => (v == null || isNaN(v)) ? '—' : '$' + (+v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const rwMonthName = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 1)).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+const rwMonthYear = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1, 1)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const rwShort = d => new Date(d + 'T00:00:00Z').toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const rwLong = d => new Date(d + 'T00:00:00Z').toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const rwPulled = iso => iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }) + ' UTC' : 'unknown';
+const rwPct = (v, d = 0) => (v == null || !isFinite(v)) ? '—' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
+const RW_BLUE = '79,142,247';
+
+// The current month's forecast (as of the latest data).
+function rwCurrent() {
+  if (RW.cache.current) return RW.cache.current;
+  if (typeof RewardsForecast === 'undefined' || !REWARDS_DAILY.length) return (RW.cache.current = { ok: false, reason: 'No Creator Rewards data has been published to the dashboard yet.' });
+  return (RW.cache.current = RewardsForecast.forecast(REWARDS_DAILY, {}, { today: new Date().toISOString().slice(0, 10) }));
+}
+
+// Months the viewer can pick: the current month, plus every complete past month
+// whose start-of-month projection had a usable sampling pool (≥ 30 TikTok account days).
+function rwMonthOptions() {
+  if (RW.cache.options) return RW.cache.options;
+  const cur = rwCurrent();
+  if (!cur.ok) return (RW.cache.options = []);
+  const U = RewardsForecast._util, opts = [{ month: cur.month, current: !cur.complete }];
+  for (let m = U.prevMonth(cur.month); m >= REWARDS_DAILY[0].date.slice(0, 7); m = U.prevMonth(m)) {
+    if (!RewardsForecast.monthCumulative(REWARDS_DAILY, m).complete) continue;
+    const init = RewardsForecast.forecast(REWARDS_DAILY, {}, { month: m, asOf: U.addDays(m + '-01', -1), reprovisionalDays: 3 });
+    if (!init.ok || !init.pool || init.pool.n < init.config.minPoolWarn) break;
+    opts.push({ month: m, current: false });
+  }
+  return (RW.cache.options = opts);
+}
+
+// Everything the tab needs for one month.
+function rwView(month) {
+  if (RW.cache[month]) return RW.cache[month];
+  const U = RewardsForecast._util, cur = rwCurrent();
+  const isCurrent = month === cur.month;
+  const asOfStart = U.addDays(month + '-01', -1);
+  const v = { month, isCurrent, track: null, prev: RewardsForecast.monthCumulative(REWARDS_DAILY, U.prevMonth(month)) };
+  if (isCurrent) {
+    v.f = cur; v.shown = cur;  // bands = projection as of the latest data
+  } else {
+    v.f = RewardsForecast.forecast(REWARDS_DAILY, {}, { month });                                     // actual (complete month)
+    v.shown = RewardsForecast.forecast(REWARDS_DAILY, {}, { month, asOf: asOfStart, reprovisionalDays: 3 }); // initial projection
+  }
+  return (RW.cache[month] = v);
+}
+
+// How the projection moved: one forecast per day from the previous month-end on.
+// Computed only when the Details panel is opened (about 30 forecasts per month).
+function rwTrack(v) {
+  if (v.track) return v.track;
+  const U = RewardsForecast._util, cur = rwCurrent(), month = v.month;
+  const out = [];
+  const end = v.isCurrent ? cur.latestDate : U.addDays(U.monthEnd(month), -1);
+  for (let d = U.addDays(month + '-01', -1); d <= end; d = U.addDays(d, 1)) {
+    const t = (v.isCurrent && d === cur.latestDate) ? cur : RewardsForecast.forecast(REWARDS_DAILY, { nSims: 10000 }, { month, asOf: d, reprovisionalDays: 3 });
+    if (t.ok && t.percentiles) out.push({ asOf: d, day: d < month + '-01' ? 0 : +d.slice(8), p10: t.percentiles.p10, p50: t.percentiles.p50, p90: t.percentiles.p90, known: t.known });
+  }
+  return (v.track = out);
+}
+
+function rwSetMonth(m) { RW.month = m; renderRewards(); }
+
+function renderRewards() {
+  const cur = rwCurrent();
+  if (!cur.ok) {
+    document.getElementById('rw-asof').textContent = '';
+    document.getElementById('kpi-rewards').innerHTML = `<div class="kpi"><div class="kpi-sub">${cur.reason || 'Forecast unavailable.'}</div></div>`;
+    return;
+  }
+  const options = rwMonthOptions();
+  if (!RW.month || !options.some(o => o.month === RW.month)) RW.month = options[0].month;
+  const v = rwView(RW.month), f = v.f, s = v.shown;
+  const M = rwMonthName(v.month), PM = rwMonthName(v.prev.month);
+
+  document.getElementById('rw-asof').innerHTML = `Data as of ${rwLong(cur.latestDate)} · pulled ${rwPulled(cur.pulledAt)}`;
+  const surface = v.isCurrent ? cur.warnings.filter(w => /days old|sampling pool|Missing day/.test(w)) : [];
+  document.getElementById('rw-warnings').innerHTML = surface.map(w => `<div class="rw-warn">⚠ ${w}</div>`).join('');
+
+  // ── Month picker (chart title) ──
+  const sel = document.getElementById('rw-month');
+  sel.innerHTML = options.map(o => `<option value="${o.month}"${o.month === v.month ? ' selected' : ''}>${rwMonthYear(o.month)}</option>`).join('');
+  document.getElementById('rw-month-label').textContent = rwMonthYear(v.month);
+  document.getElementById('rw-chart-sub').innerHTML = v.isCurrent && !f.complete
+    ? `Earnings this month &amp; projection`
+    : `Actual earnings vs. projection made ${rwShort(s.latestDate)}`;
+
+  // ── Headline numbers ──
+  // Card markup: label, big value, coloured change vs. the previous month, then a detail line.
+  const card = (label, value, deltaPct, deltaText, sub) => `<div class="kpi">
+    <div class="kpi-label">${label}</div>
+    <div class="kpi-value">${value}</div>
+    ${deltaPct != null && isFinite(deltaPct) ? `<div class="kpi-delta ${deltaPct >= 0 ? 'up' : 'down'}">${rwPct(deltaPct)} <span style="color:var(--muted)">${deltaText}</span></div>` : ''}
+    <div class="kpi-sub">${sub}</div></div>`;
+  const life = rwHistRows();
+  const lifeTotal = life.reduce((a, r) => a + r.rewards, 0);
+  const lifeProv = life.filter(r => r.provisional).reduce((a, r) => a + r.rewards, 0);
+  const lifeCard = card('Lifetime earnings' + infoBtn('rw-lifetime'), rwMoney(lifeTotal), null, '',
+    `since ${rwLong(life[0].date)}${lifeProv ? ` · incl. ${rwMoney(lifeProv)} provisional` : ''}`);
+  const sp = s.percentiles || {};
+  const prevTotal = v.prev.complete ? v.prev.total : null;
+  const prevText = prevTotal ? `vs ${PM} (${rwMoney(prevTotal)})` : '';
+  if (v.isCurrent && !f.complete) {
+    const dPrev = prevTotal ? (sp.p50 / prevTotal - 1) * 100 : null;
+    const earnedPct = sp.p50 ? f.known / sp.p50 * 100 : null;
+    document.getElementById('kpi-rewards').innerHTML = lifeCard +
+      card(`Projected ${M}` + infoBtn('rw-projected'), rwMoney(sp.p50), dPrev, prevText, `likely <b>${rwMoney(sp.p25)}–${rwMoney(sp.p75)}</b>`) +
+      card('Earned so far' + infoBtn('rw-known'), rwMoney(f.known), null, '', `through ${rwShort(f.latestDate)} · ${earnedPct == null ? '—' : earnedPct.toFixed(0) + '%'} of projection`);
+  } else {
+    const total = f.total;
+    const dInit = sp.p50 ? (total / sp.p50 - 1) * 100 : null;
+    const inside = total >= sp.p10 && total <= sp.p90;
+    const where = total > sp.p90 ? 'above its 80% range' : total < sp.p10 ? 'below its 80% range' : 'inside its 80% range';
+    const dPrev = prevTotal ? (total / prevTotal - 1) * 100 : null;
+    document.getElementById('kpi-rewards').innerHTML = lifeCard +
+      card(`${M} total` + infoBtn('rw-actual'), rwMoney(total), dPrev, prevText, 'actual') +
+      card('Initial projection' + infoBtn('rw-initial'), rwMoney(sp.p50), null, '', `actual was <b${inside ? '' : ' style="color:var(--amber)"'}>${rwPct(dInit)}</b> vs. projection · ${where}`);
+  }
+
+  // ── Main chart ──
+  const dim = f.daysInMonth;
+  const labels = Array.from({ length: dim }, (_, i) => String(i + 1));
+  const arr = () => new Array(dim).fill(null);
+  const actual = arr(), prov = new Array(dim).fill(false);
+  f.actual.forEach(a => { actual[a.day - 1] = a.cumulative; prov[a.day - 1] = a.provisional; });
+  const band = { p10: arr(), p25: arr(), p50: arr(), p75: arr(), p90: arr() };
+  if (s.fan && s.fan.length) {
+    const startDay = s.fan[0].day - 1;
+    if (startDay >= 1) Object.keys(band).forEach(k => { band[k][startDay - 1] = s.known; });
+    s.fan.forEach(r => Object.keys(band).forEach(k => { band[k][r.day - 1] = r[k]; }));
+  }
+  const prevLine = arr();
+  v.prev.points.forEach(pt => { if (pt.day <= dim) prevLine[pt.day - 1] = pt.cumulative; });
+  const projLabel = v.isCurrent ? 'Projection' : 'Initial projection';
+  mkChart('ch-rw-fan', {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'Likely (high)', data: band.p75, borderWidth: 0, pointRadius: 0, fill: 1, backgroundColor: `rgba(${RW_BLUE},0.24)` },
+      { label: 'Likely (low)', data: band.p25, borderWidth: 0, pointRadius: 0, fill: false },
+      { label: projLabel, data: band.p50, borderColor: `rgb(${RW_BLUE})`, borderWidth: 2, pointRadius: 0, fill: false },
+      { label: 'Actual', data: actual, borderColor: '#f0f1f3', borderWidth: 2.5, fill: false,
+        pointRadius: actual.map((x, i) => prov[i] && x != null ? 3.5 : 0), pointHoverRadius: 4,
+        pointBackgroundColor: actual.map((x, i) => prov[i] ? getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#000' : '#f0f1f3'),
+        pointBorderColor: actual.map((x, i) => prov[i] ? '#f5a623' : '#f0f1f3'), pointBorderWidth: 1.5,
+        segment: { borderDash: c => prov[c.p1DataIndex] ? [5, 4] : undefined, borderColor: c => prov[c.p1DataIndex] ? '#f5a623' : undefined } },
+      { label: PM, data: prevLine, borderColor: 'rgba(255,255,255,0.25)', borderWidth: 1.5, borderDash: [2, 3], pointRadius: 0, fill: false },
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          filter: i => i.parsed.y != null,
+          itemSort: (a, b) => b.parsed.y - a.parsed.y,
+          callbacks: {
+            title: items => items.length ? `${M} ${items[0].label}${prov[items[0].dataIndex] && actual[items[0].dataIndex] != null ? ' (provisional)' : ''}` : '',
+            label: c => `${c.dataset.label}: ${rwMoney(c.parsed.y)}`,
+          },
+        },
+      },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { callback: x => rwMoney(x) } } },
+    },
+  });
+  document.getElementById('rw-legend').innerHTML =
+    `<span><i class="rw-ln" style="border-color:#f0f1f3"></i>Actual</span>` +
+    (f.knownProvisional ? `<span><i class="rw-ln" style="border-color:#f5a623;border-top-style:dashed"></i>Provisional</span>` : '') +
+    (s.fan && s.fan.length ?
+      `<span><i class="rw-ln" style="border-color:rgb(${RW_BLUE})"></i>${projLabel}</span>` +
+      `<span><i class="rw-sw" style="background:rgba(${RW_BLUE},0.24)"></i>Likely range</span>` : '') +
+    `<span><i class="rw-ln" style="border-color:rgba(255,255,255,0.35);border-top-style:dotted"></i>${PM}</span>`;
+
+  rwRenderHistory();
+
+  // ── Details panel (collapsed by default; chart drawn when opened) ──
+  rwRenderNotes(v);
+  const det = document.getElementById('rw-details');
+  if (!det.dataset.bound) { det.addEventListener('toggle', () => { if (det.open) rwRenderTrack(rwView(RW.month)); }); det.dataset.bound = '1'; }
+  if (det.open) rwRenderTrack(v);
+}
+
+(function () {
+  const baseSetTab = setTab;
+  window.setTab = function (tab) {
+    baseSetTab(tab);
+    document.body.classList.toggle('rw-active', tab === 'rewards');
+  };
+})();
+
+// ── Earnings history ─────────────────────────────────────────────
+// Each history chart has its own range toggle.
+RW.ranges = { daily: '90', rpm: '90', monthly: 'all' };
+function rwSetRange(key, r) {
+  RW.ranges[key] = r;
+  document.querySelectorAll(`#rw-range-${key} .ctr-toggle-btn`).forEach(b => b.classList.toggle('active', b.dataset.range === r));
+  ({ daily: rwRenderDaily, rpm: rwRenderRpm, monthly: rwRenderMonthly })[key]();
+}
+
+// Rows with a value, without the trailing "not yet reported" $0 day.
+function rwHistRows() {
+  const cur = rwCurrent();
+  return REWARDS_DAILY.filter(r => r.rewards !== null && !(cur.excludedTrailing || []).includes(r.date));
+}
+function rwFrom(rows, range) {
+  const lastDate = rows[rows.length - 1].date;
+  return range === 'all' ? rows[0].date : RewardsForecast._util.addDays(lastDate, -(+range - 1));
+}
+
+function rwRenderHistory() {
+  if (!rwCurrent().ok || !rwHistRows().length) return;
+  rwRenderDaily(); rwRenderRpm(); rwRenderMonthly();
+}
+
+function rwRenderDaily() {
+  const rows = rwHistRows();
+  const from = rwFrom(rows, RW.ranges.daily);
+  const sel = rows.filter(r => r.date >= from);
+
+  // Daily earnings: bars + 7-day average (computed over the full series, then cut to the range).
+  const avg7 = {};
+  rows.forEach((r, i) => { const w = rows.slice(Math.max(0, i - 6), i + 1); if (w.length === 7) avg7[r.date] = w.reduce((a, x) => a + x.rewards, 0) / 7; });
+  const total = sel.reduce((a, r) => a + r.rewards, 0);
+  const best = sel.reduce((m, r) => (!m || r.rewards > m.rewards ? r : m), null);
+  const prov = sel.filter(r => r.provisional).reduce((a, r) => a + r.rewards, 0);
+  document.getElementById('rw-daily-stats').innerHTML =
+    `<span>Total: <b>${rwMoney(total)}</b></span><span>Avg/day: <b>${rwMoney(sel.length ? total / sel.length : null)}</b></span>` +
+    (best ? `<span>Best day: <b>${rwShort(best.date)} (${rwMoney(best.rewards)})</b></span>` : '') +
+    (prov ? `<span>Incl. provisional: ${rwMoney(prov)}</span>` : '');
+  mkChart('ch-rw-daily', {
+    type: 'bar',
+    data: { labels: sel.map(r => rwShort(r.date)), datasets: [
+      { type: 'line', label: '7-day average', data: sel.map(r => avg7[r.date] ?? null), borderColor: 'rgba(240,241,243,0.75)', borderWidth: 1.5, pointRadius: 0, tension: 0.25, order: 0 },
+      { label: 'Earnings', data: sel.map(r => r.rewards), order: 1, borderRadius: 2,
+        backgroundColor: sel.map(r => r.provisional ? 'rgba(245,166,35,0.10)' : r.source === 'video_sum' ? 'rgba(122,127,138,0.55)' : `rgba(${RW_BLUE},0.7)`),
+        borderColor: sel.map(r => r.provisional ? '#f5a623' : 'transparent'), borderWidth: sel.map(r => r.provisional ? 1 : 0) },
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: {
+        title: items => { const r = sel[items[0].dataIndex]; return rwLong(r.date) + (r.provisional ? ' (provisional)' : r.source === 'video_sum' ? ' (rebuilt from per-video rewards)' : ''); },
+        label: c => `${c.dataset.label}: ${rwMoney(c.parsed.y, 2)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10, maxRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: x => rwMoney(x) } } } },
+  });
+
+}
+
+function rwRenderRpm() {
+  const U = RewardsForecast._util, rows = rwHistRows();
+  const lastDate = rows[rows.length - 1].date, from = rwFrom(rows, RW.ranges.rpm);
+  // Lifetime RPM per video, by publish date. Provisional videos left out.
+  const vids = REWARDS_POSTS.filter(p => p.rpm != null && !p.provisional && p.date >= from).sort((a, b) => a.date < b.date ? -1 : 1);
+  const x0 = from;
+  const pts = vids.map(p => ({ x: U.daysBetween(x0, p.date), y: p.rpm, p }));
+  const roll = pts.map((pt, i) => { const w = pts.slice(Math.max(0, i - 9), i + 1).map(q => q.y).sort((a, b) => a - b); return { x: pt.x, y: w.length >= 3 ? RewardsForecast.quantile(w, 50) : null }; });
+  const qv = vids.reduce((a, p) => a + (p.qv || 0), 0), rew = vids.reduce((a, p) => a + (p.qv ? p.rewards : 0), 0);
+  const medRpm = vids.length ? RewardsForecast.quantile(vids.map(p => p.rpm).sort((a, b) => a - b), 50) : null;
+  document.getElementById('rw-rpm-stats').innerHTML = vids.length
+    ? `<span>Avg RPM: <b>${rwMoney(qv ? rew / qv * 1000 : null, 2)}</b></span><span>Median: <b>${rwMoney(medRpm, 2)}</b></span><span>Videos: ${vids.length}</span>`
+    : `<span>No videos with RPM in this range.</span>`;
+  mkChart('ch-rw-rpm', {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Median of last 10 videos', type: 'line', data: roll, borderColor: 'rgba(240,241,243,0.75)', borderWidth: 1.5, pointRadius: 0, tension: 0.25, spanGaps: true, order: 0 },
+      { label: 'Video', data: pts, backgroundColor: `rgba(${RW_BLUE},0.65)`, pointRadius: 3.5, pointHoverRadius: 5, order: 1 },
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      onClick: (e, els) => { const el = els.find(x => x.datasetIndex === 1); if (el) window.open(`https://www.tiktok.com/@f12plus/video/${pts[el.index].p.id}`, '_blank'); },
+      plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 1, callbacks: {
+        title: items => { const p = pts[items[0].dataIndex].p; return (p.title || '').slice(0, 48) + ((p.title || '').length > 48 ? '…' : ''); },
+        label: c => { const p = pts[c.dataIndex].p; return [`Posted ${rwShort(p.date)} · RPM ${rwMoney(p.rpm, 2)}`, `Rewards ${rwMoney(p.rewards, 2)}${p.qv ? ` · ~${Math.round(p.qv).toLocaleString('en-US')} qualified views` : ''}`]; } } } },
+      scales: { x: { type: 'linear', min: 0, max: U.daysBetween(x0, lastDate), grid: { display: false }, ticks: { maxTicksLimit: 7, callback: d => rwShort(U.addDays(x0, Math.round(d))) } },
+        y: { beginAtZero: true, ticks: { callback: x => rwMoney(x, 2) } } } },
+  });
+
+}
+
+function rwRenderMonthly() {
+  const cur = rwCurrent(), rows = rwHistRows();
+  let months = [...new Set(rows.map(r => r.date.slice(0, 7)))];
+  if (RW.ranges.monthly !== 'all') months = months.slice(-(+RW.ranges.monthly));
+  const earned = months.map(m => rows.filter(r => r.date.startsWith(m)).reduce((a, r) => a + r.rewards, 0));
+  const rest = months.map(m => (m === cur.month && !cur.complete && cur.percentiles) ? Math.max(0, cur.percentiles.p50 - cur.known) : 0);
+  const hasRebuilt = m => rows.some(r => r.date.startsWith(m) && r.source === 'video_sum');
+  const lastFull = months.filter(m => m !== cur.month || cur.complete).slice(-1)[0];
+  document.getElementById('rw-monthly-stats').innerHTML = lastFull
+    ? `<span>Best month: <b>${rwMonthName(months[earned.indexOf(Math.max(...earned))])} (${rwMoney(Math.max(...earned))})</b></span>` + (cur.ok && !cur.complete ? `<span>This month projected: <b>${rwMoney(cur.percentiles.p50)}</b></span>` : '')
+    : '';
+  mkChart('ch-rw-monthly', {
+    type: 'bar',
+    data: { labels: months.map(m => rwMonthName(m).slice(0, 3)), datasets: [
+      { label: 'Earned', data: earned, backgroundColor: months.map(m => hasRebuilt(m) ? 'rgba(122,127,138,0.55)' : `rgba(${RW_BLUE},0.7)`), borderRadius: 2, stack: 's' },
+      { label: 'Projected rest of month', data: rest, backgroundColor: `rgba(${RW_BLUE},0.22)`, borderColor: `rgba(${RW_BLUE},0.6)`, borderWidth: rest.map(x => x ? 1 : 0), borderRadius: 2, stack: 's' },
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { filter: i => i.parsed.y > 0, callbacks: {
+        title: items => { const m = months[items[0].dataIndex]; return rwMonthYear(m) + (hasRebuilt(m) ? ' (partly rebuilt)' : ''); },
+        label: c => `${c.dataset.label}: ${rwMoney(c.parsed.y)}`,
+        footer: items => { const i = items[0].dataIndex; return rest[i] ? `Projected total: ${rwMoney(earned[i] + rest[i])}` : ''; } } } },
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { callback: x => rwMoney(x) } } } },
+  });
+}
+
+function rwRenderTrack(v) {
+  const M = rwMonthName(v.month), tp = rwTrack(v);
+  const actualTotal = v.isCurrent ? null : v.f.total;
+  const refTotal = v.isCurrent ? (v.prev.complete ? v.prev.total : null) : actualTotal;
+  const refLabel = v.isCurrent ? `${rwMonthName(v.prev.month)} total` : `${M} actual total`;
+  mkChart('ch-rw-track', {
+    type: 'line',
+    data: {
+      labels: tp.map(t => t.day === 0 ? rwShort(t.asOf) : String(t.day)),
+      datasets: [
+        { label: '80% range (high)', data: tp.map(t => t.p90), borderWidth: 0, pointRadius: 0, fill: 1, backgroundColor: `rgba(${RW_BLUE},0.15)` },
+        { label: '80% range (low)', data: tp.map(t => t.p10), borderWidth: 0, pointRadius: 0, fill: false },
+        { label: 'Projected total', data: tp.map(t => t.p50), borderColor: `rgb(${RW_BLUE})`, borderWidth: 2, pointRadius: 2.5, pointBackgroundColor: `rgb(${RW_BLUE})`, fill: false },
+        { label: 'Earned so far', data: tp.map(t => t.known), borderColor: 'rgba(240,241,243,0.55)', borderWidth: 1.5, pointRadius: 0, fill: false },
+        ...(refTotal != null ? [{ label: refLabel, data: tp.map(() => refTotal), borderColor: v.isCurrent ? 'rgba(255,255,255,0.25)' : '#f5a623', borderWidth: v.isCurrent ? 1 : 1.5, borderDash: [4, 3], pointRadius: 0, fill: false }] : []),
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { filter: i => !/80% range/.test(i.text), boxWidth: 10, boxHeight: 2 } },
+        tooltip: { itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: {
+          title: items => items.length ? `Projection with data through ${rwShort(tp[items[0].dataIndex].asOf)}` : '',
+          label: c => `${c.dataset.label}: ${rwMoney(c.parsed.y)}` } },
+      },
+      scales: {
+        x: { title: { display: true, text: `data through day … of ${M}` }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { callback: x => rwMoney(x) } },
+      },
+    },
+  });
+}
+
+function rwRenderNotes(v) {
+  const s = v.shown, c = s.config, pool = s.pool, p = s.percentiles || {}, M = rwMonthName(v.month);
+  const cur = rwCurrent();
+  const notes = v.isCurrent ? cur.warnings.filter(w => !/days old|sampling pool|Missing day/.test(w)) : [];
+  const rangeText = v.isCurrent
+    ? (cur.complete ? `${M} is complete.` : `80% range (8 in 10 simulated outcomes): <b>${rwMoney(p.p10)}–${rwMoney(p.p90)}</b>. Likely range (middle half): ${rwMoney(p.p25)}–${rwMoney(p.p75)}. Average of all simulations: ${rwMoney(s.mean)}.`)
+    : `Projection made with data through ${rwLong(s.latestDate)}: <b>${rwMoney(p.p50)}</b>, likely ${rwMoney(p.p25)}–${rwMoney(p.p75)}, 80% range ${rwMoney(p.p10)}–${rwMoney(p.p90)}. Actual total: <b>${rwMoney(v.f.total, 2)}</b>.`;
+  document.getElementById('rw-notes').innerHTML = `
+    <div class="rw-sub">${v.isCurrent ? 'Range detail' : 'Initial projection vs. actual'}</div>
+    <p>${rangeText}</p>
+    ${v.isCurrent && !cur.complete ? `<p class="rw-muted">Month progress: ${(cur.elapsedDays / cur.daysInMonth * 100).toFixed(0)}% of ${M} has data (${cur.elapsedDays} of ${cur.daysInMonth} days).</p>` : ''}
+    <div class="rw-sub">Method</div>
+    <p>Simulates the rest of the month by resampling real ${c.blockLen}-day stretches from the last ${c.windowDays} days (${c.nSims.toLocaleString('en-US')} simulations). Keeping days together preserves hot streaks and spike days.</p>
+    ${pool ? `<p class="rw-muted">Sampling pool${v.isCurrent ? '' : ' for this projection'}: ${pool.n} days (${rwShort(pool.from)} – ${rwShort(pool.to)}) · median day ${rwMoney(pool.median, 2)} · average day ${rwMoney(pool.mean, 2)}. TikTok's account-level figures only; provisional days left out.</p>` : ''}
+    <div class="rw-sub">Data notes</div>
+    <ul>
+      <li>UTC dates. Provisional days (usually the last ~3) count toward "earned so far" but may still change${v.isCurrent && cur.knownProvisional ? ` — currently ${rwMoney(cur.knownProvisional, 2)}` : ''}.</li>
+      ${v.isCurrent ? '' : `<li>Past projections are recomputed from today's data (the last 3 days before each date treated as provisional, as they would have been). TikTok sometimes revises old estimates, so they can differ slightly from what was shown at the time.</li>`}
+      ${notes.map(n => `<li>${n}</li>`).join('')}
+    </ul>
+    <div class="rw-sub">Known limitations</div>
+    <ul>
+      <li>It doesn't know your posting plans: a week off or a posting push only shows up after the earnings land.</li>
+      <li>Spike-driven: one big day can move the forecast noticeably. That's intended.</li>
+      <li>Early in the month the range is wide.</li>
+      <li>While earnings are growing, it tends to run low. Backtest on Sep–Nov 2026: every miss was above the range, never below.</li>
+    </ul>`;
+}
 </script>
 <div class="chart-modal-overlay" id="chart-modal-overlay" onclick="closeChartModal(event)">
   <div class="chart-modal" id="chart-modal">
