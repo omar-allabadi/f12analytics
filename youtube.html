@@ -485,6 +485,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 body.rw-active #period-select, body.rw-active #custom-range{display:none !important;}
 @media(max-width:900px){.yt-banner{margin:0 16px;}}
 </style>
+<!-- %%MOBILE_HEAD_START%% (iPhone home-screen icon + early phone/theme check; no effect on desktop) -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="F12 Plus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');if(localStorage.getItem('f12-theme')==='light')h.classList.add('m-light');window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
+<!-- %%MOBILE_HEAD_END%% -->
 </head>
 <body>
 
@@ -2042,5 +2048,1151 @@ function rwRenderNotes(v) {
     <div class="chart-modal-body" id="chart-modal-body"></div>
   </div>
 </div>
+<!-- %%MOBILE_START%% (mobile layer: phones only; source tiktok-scraper/mobile/) -->
+<script id="f12-mobile-data">window.F12_THUMB_BASE="thumbs/youtube/";window.F12_CAPTIONS={};</script>
+<style id="f12-mobile-css">
+/* ══════════════════════════════════════════════════════════════════════
+   F12 Plus — MOBILE LAYER (phones only: ≤768px wide, or a touchscreen
+   ≤500px tall, i.e. a phone held sideways).
+   Every rule is inside this media query AND scoped to html.m, which the
+   mobile script sets only on phone-width screens. Desktop never matches.
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px), (max-height: 500px) and (pointer: coarse) {
+
+/* Font (mobile only): DM Sans everywhere, with equal-width digits so numbers line up. */
+html.m { --mono: 'DM Sans', sans-serif; }
+html.m body { font-variant-numeric: tabular-nums; }
+html.m .kpi-value, html.m .m-hero-v, html.m .m-pcard-v, html.m .m-m-v { letter-spacing: -0.01em; }
+
+html.m { --m-bar-h: 58px; --m-safe-b: env(safe-area-inset-bottom, 0px); --m-safe-t: env(safe-area-inset-top, 0px); }
+html.m body { padding-bottom: calc(var(--m-bar-h) + var(--m-safe-b)); }
+
+/* ── Top bar ─────────────────────────────────────────────────────────── */
+html.m .header {
+  position: sticky; top: 0; z-index: 60;
+  padding: calc(var(--m-safe-t) + 10px) 14px 10px;
+  background: rgba(0,0,0,0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  flex-wrap: nowrap; gap: 10px;
+}
+html.m .header-left { gap: 10px; min-width: 0; }
+html.m .brand-logo { height: 30px; }
+html.m .header-left > div { display: none; }
+html.m .header-right { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+html.m .header-stat { display: none; }
+html.m .platform-switch a { padding: 0; width: 44px; height: 34px; display: flex; align-items: center; justify-content: center; }
+html.m .platform-switch img { display: block; }
+html.m .platform-switch .m-plat-tt { height: 19px; width: auto; }
+html.m .platform-switch .m-plat-yt { width: 22px; height: auto; }
+html.m .platform-switch a:not(.active) img { opacity: 0.4; filter: grayscale(0.7); }
+html.m .period-select { height: 36px; }
+html.m .period-select { font-size: 12px; padding: 7px 10px; min-height: 0; border-radius: 9px; }
+html.m .custom-range.visible { order: 9; width: 100%; justify-content: flex-end; gap: 6px; }
+html.m .custom-range .date-input { font-size: 12px; padding: 6px 6px; }
+html.m .nav { display: none; }
+html.m .content { padding: 14px 14px 24px; }
+html.m .section { display: none !important; }
+
+/* ── Screens ─────────────────────────────────────────────────────────── */
+html.m .m-screen { display: none; }
+html.m .m-screen.on { display: block; animation: mFade .18s ease-out; }
+@keyframes mFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+html.m .m-h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 2px 0 2px; }
+html.m .m-sub { font-size: 11px; font-family: var(--mono); color: var(--muted); letter-spacing: 0.02em; margin-bottom: 14px; }
+html.m .m-label { font-size: 10px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 22px 2px 10px; display: flex; align-items: center; justify-content: space-between; }
+html.m .m-label a { color: var(--blue); text-decoration: none; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12px; }
+html.m .section-sep { margin: 22px 0 12px; }
+
+/* ── Bottom bar ──────────────────────────────────────────────────────── */
+html.m .m-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  height: calc(var(--m-bar-h) + var(--m-safe-b)); padding-bottom: var(--m-safe-b);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: rgba(10,10,11,0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+}
+html.m .m-bar button {
+  background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; letter-spacing: 0.01em;
+}
+html.m .m-bar svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.m .m-bar button.on { color: var(--text); }
+html.m .m-bar button.on svg { stroke-width: 2.2; }
+
+/* ── KPI cards become a swipeable strip ──────────────────────────────── */
+html.m .kpi-grid {
+  display: flex !important; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 -14px 14px; padding: 0 14px 2px; scroll-padding: 0 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+html.m .kpi-grid::-webkit-scrollbar { display: none; }
+html.m .kpi-grid > .kpi { flex: 0 0 auto; min-width: 148px; max-width: 220px; scroll-snap-align: start; padding: 12px 13px; }
+html.m .kpi-value { font-size: 20px; }
+html.m .kpi-label { font-size: 10px; }
+html.m .rw-kpis > .kpi { min-width: 220px; max-width: 280px; }
+html.m .rw-kpis .kpi-value { font-size: 24px; }
+
+/* ── Charts: full width, consistent heights ──────────────────────────── */
+html.m .chart-grid-1, html.m .chart-grid-2 { display: block; margin: 0; }
+html.m .chart-card { padding: 14px 14px 12px; border-radius: 14px; margin-bottom: 12px; }
+html.m .chart-card-title { font-size: 10.5px; margin-bottom: 10px; gap: 6px; }
+html.m .chart-wrap { height: 210px !important; }
+html.m .m-tall .chart-wrap { height: 260px !important; }
+html.m .chart-card-title-row { flex-wrap: wrap; gap: 6px; }
+html.m .chart-card-title-row .ctr-toggle { margin: 0 0 8px; }
+html.m .ctr-toggle-btn { font-size: 11px; padding: 5px 9px; }
+html.m .chart-expand-btn { width: 30px; height: 30px; font-size: 13px; border-radius: 8px; }
+html.m .info-btn { min-width: 20px; min-height: 20px; }
+
+/* ── Chip switcher (one chart at a time) ─────────────────────────────── */
+html.m .m-chips {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px 10px; padding: 0 14px;
+  -webkit-overflow-scrolling: touch;
+}
+html.m .m-chips::-webkit-scrollbar { display: none; }
+html.m .m-chip {
+  flex: 0 0 auto; background: var(--surface); border: 1px solid var(--border2); color: var(--muted);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500; padding: 7px 13px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; touch-action: manipulation;
+}
+html.m .m-chip.on { background: var(--text); color: #000; border-color: var(--text); }
+html.m .m-sw-item { display: none; }
+html.m .m-sw-item.on { display: block; }
+
+/* Segmented control (Insights) */
+html.m .m-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 3px; margin: 4px 0 16px; position: sticky; top: calc(var(--m-safe-t) + 54px); z-index: 20; }
+html.m .m-seg button { background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 8px 4px; border-radius: 8px; cursor: pointer; }
+html.m .m-seg button.on { background: var(--surface2); color: var(--text); box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset; }
+html.m .m-pane { display: none; }
+html.m .m-pane.on { display: block; }
+
+/* ── Home ────────────────────────────────────────────────────────────── */
+html.m .m-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+html.m .m-hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 11px; cursor: pointer; min-width: 0; }
+html.m .m-hero-l { font-size: 10px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.m .m-hero-v { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-top: 4px; white-space: nowrap; }
+html.m .m-hero-d { font-size: 11px; font-family: var(--mono); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.m .m-up { color: var(--green); } html.m .m-down { color: var(--coral); } html.m .m-flat { color: var(--muted); }
+
+html.m .m-sig { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; align-items: flex-start; }
+html.m .m-sig-dot { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; }
+html.m .m-sig-t { font-size: 14px; font-weight: 500; line-height: 1.35; }
+html.m .m-sig-b { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+html.m .m-sig-chev { margin-left: auto; color: var(--faint); font-size: 18px; align-self: center; }
+
+html.m .m-pulse { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html.m .m-pcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 12px 8px; cursor: pointer; min-width: 0; }
+html.m .m-pcard-l { font-size: 10px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+html.m .m-pcard-v { font-size: 18px; font-weight: 600; margin-top: 2px; letter-spacing: -0.01em; }
+html.m .m-pcard-s { font-size: 10.5px; font-family: var(--mono); color: var(--muted); }
+html.m .m-pcard canvas { width: 100%; height: 44px; display: block; margin-top: 6px; }
+
+/* ── Post cards (Home top posts + Content list) ──────────────────────── */
+html.m .m-post { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px 10px 10px; margin-bottom: 8px; cursor: pointer; align-items: flex-start; }
+html.m .m-thumb { flex: 0 0 60px; width: 60px; height: 80px; border-radius: 9px; overflow: hidden; background: var(--surface2); position: relative; }
+html.m .m-thumb::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--faint); }
+html.m .m-thumb img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
+html.m .m-thumb-lg { flex-basis: 78px; width: 78px; height: 104px; border-radius: 11px; }
+html.m .m-post-main { flex: 1; min-width: 0; }
+html.m .m-post-top { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; }
+html.m .m-post-t { font-size: 13.5px; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+html.m .m-post-d { font-size: 10.5px; font-family: var(--mono); color: var(--muted); margin-top: 3px; }
+html.m .m-post-v { text-align: right; flex: 0 0 auto; line-height: 1.2; }
+html.m .m-post-v b { display: block; font-size: 16px; font-weight: 600; }
+html.m .m-post-v span { font-size: 10px; font-family: var(--mono); color: var(--muted); }
+html.m .m-sheet-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+html.m .m-sheet-head h3 { margin-top: 2px; }
+html.m .m-sheet-head .m-sheet-meta { margin-bottom: 0; line-height: 1.7; }
+html.m .m-post-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+html.m .m-tag { font-size: 10.5px; font-family: var(--mono); padding: 2px 7px; border-radius: 6px; background: var(--surface2); color: var(--muted); white-space: nowrap; }
+html.m .m-tag.g { color: var(--green); background: var(--green-d); }
+html.m .m-tag.r { color: var(--coral); background: var(--coral-d); }
+html.m .m-tag.b { color: var(--blue); background: var(--blue-d); }
+html.m .m-more { width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text); border-radius: 12px; padding: 12px; font-family: var(--sans); font-size: 13px; font-weight: 500; margin: 4px 0 8px; cursor: pointer; }
+html.m details.m-fold { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin: 14px 0 12px; }
+html.m details.m-fold > summary { list-style: none; cursor: pointer; padding: 13px 14px; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
+html.m details.m-fold > summary::-webkit-details-marker { display: none; }
+html.m details.m-fold > summary::after { content: '▾'; color: var(--muted); transition: transform .15s; }
+html.m details.m-fold[open] > summary::after { transform: rotate(180deg); }
+html.m details.m-fold > .m-fold-b { padding: 0 14px 4px; }
+html.m details.m-fold .chart-card { background: transparent; border: 0; padding: 4px 0 8px; }
+
+/* ── Bottom sheet (post detail) ──────────────────────────────────────── */
+html.m .m-sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9000; opacity: 0; pointer-events: none; transition: opacity .2s; }
+html.m .m-sheet-bg.on { opacity: 1; pointer-events: auto; }
+html.m .m-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9001; max-height: 88vh; overflow-y: auto;
+  background: var(--surface); border-top: 1px solid var(--border2); border-radius: 18px 18px 0 0;
+  padding: 8px 16px calc(20px + var(--m-safe-b)); transform: translateY(105%); transition: transform .25s cubic-bezier(.2,.8,.2,1);
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+html.m .m-sheet { visibility: hidden; }
+html.m .m-sheet.on { transform: none; visibility: visible; }
+html.m .m-grab { width: 38px; height: 4px; border-radius: 2px; background: var(--border2); margin: 2px auto 12px; }
+html.m .m-sheet h3 { font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
+html.m .m-sheet .m-sheet-meta { font-size: 11px; font-family: var(--mono); color: var(--muted); margin-bottom: 12px; }
+html.m .m-sheet .m-sheet-meta a { color: var(--blue); text-decoration: none; }
+html.m .m-why { background: var(--surface2); border-radius: 12px; padding: 11px 12px; font-size: 12.5px; line-height: 1.55; margin-bottom: 12px; }
+html.m .m-why b { font-weight: 600; }
+html.m .m-mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+html.m .m-m { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+html.m .m-m-l { font-size: 9.5px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+html.m .m-m-v { font-size: 16px; font-weight: 600; margin-top: 1px; }
+html.m .m-m-c { font-size: 10px; font-family: var(--mono); color: var(--muted); }
+html.m .m-bar-pct { height: 3px; background: var(--faint); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+html.m .m-bar-pct i { display: block; height: 100%; background: var(--blue); border-radius: 2px; }
+html.m .m-sheet-sec { font-size: 10px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 14px 2px 8px; }
+
+/* Post panel: rank card, strongest/weakest, profile bars, mini tiles, split bars */
+html.m .m-rank { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 10px; margin-bottom: 8px; }
+html.m .m-rank-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+html.m .m-rank-n { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+html.m .m-rank-n span { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+html.m .m-rank-l { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.4; }
+html.m .m-rank-strip { display: block; width: 100%; height: 52px; }
+html.m .m-rank-strip rect { fill: rgba(255,255,255,0.16); }
+html.m .m-rank-strip rect.me { fill: var(--blue); }
+html.m .m-rank-strip line.med { stroke: var(--amber); stroke-width: 0.6; stroke-dasharray: 1.6 1.2; vector-effect: non-scaling-stroke; }
+html.m .m-rank-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 5px; }
+html.m .m-rank-key i { display: inline-block; width: 12px; border-top: 1.5px dashed var(--amber); vertical-align: middle; margin-right: 5px; }
+html.m .m-bw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+html.m .m-bw { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; border-top: 3px solid var(--green); }
+html.m .m-bw-worst { border-top-color: var(--coral); }
+html.m .m-bw-k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+html.m .m-bw-m { font-size: 13px; font-weight: 500; margin-top: 4px; }
+html.m .m-bw-v { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+html.m .m-bw-p { font-size: 11px; font-weight: 500; }
+html.m .m-sheet .g { color: var(--green); } html.m .m-sheet .r { color: var(--coral); } html.m .m-sheet .b { color: var(--blue); }
+html.m .m-sheet-sec span { text-transform: none; letter-spacing: 0; margin-left: 4px; }
+html.m .m-prof { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px 8px; }
+html.m .m-prof-row { display: grid; grid-template-columns: 96px 1fr 74px; gap: 10px; align-items: center; padding: 6px 0; }
+html.m .m-prof-row + .m-prof-row { border-top: 1px solid rgba(255,255,255,0.04); }
+html.m .m-prof-l { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
+html.m .m-prof-track { position: relative; height: 8px; background: var(--surface2); border-radius: 4px; }
+html.m .m-prof-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+html.m .m-prof-fill.g { background: var(--green); } html.m .m-prof-fill.b { background: var(--blue); } html.m .m-prof-fill.r { background: var(--coral); }
+html.m .m-prof-med { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1.5px; background: var(--amber); }
+html.m .m-prof-v { text-align: right; font-size: 13px; font-weight: 600; line-height: 1.2; }
+html.m .m-prof-v span { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
+html.m .m-prof-axis { display: grid; grid-template-columns: 96px 1fr 74px; gap: 10px; font-size: 9.5px; color: var(--muted); margin-top: 4px; }
+html.m .m-prof-axis-c { position: relative; display: flex; justify-content: space-between; }
+html.m .m-prof-axis-c .mid { position: absolute; left: 50%; transform: translateX(-50%); color: var(--amber); }
+html.m .m-mini4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+html.m .m-mini3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+html.m .m-mini { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 9px 8px; min-width: 0; }
+html.m .m-mini-l { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.m .m-mini-v { font-size: 16px; font-weight: 600; margin-top: 1px; }
+html.m .m-mini-c { font-size: 10px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.m .m-split { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
+html.m .m-split-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
+html.m .m-split-bar i { display: block; height: 100%; }
+html.m .m-split-l { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 7px; }
+html.m .m-split-l b { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; position: relative; top: -1px; }
+
+/* Earn: average RPM card */
+html.m .m-rpm { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px 12px; margin-bottom: 14px; }
+html.m .m-rpm-top { display: flex; justify-content: space-between; align-items: center; }
+html.m .m-rpm-l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+html.m .m-rpm-chips { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+html.m .m-rpm-chip { background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 7px; cursor: pointer; }
+html.m .m-rpm-chip.on { background: var(--surface2); color: var(--text); }
+html.m .m-rpm-v { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; line-height: 1.15; }
+html.m .m-rpm-v span { display: block; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+html.m .m-rpm-d { font-size: 12px; font-weight: 500; margin-top: 6px; }
+html.m .m-rpm-d span { color: var(--muted); font-weight: 400; }
+html.m .m-rpm-s { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+html.m .m-rpm-s b { color: var(--text); font-weight: 600; }
+html.m .m-rpm-n { font-size: 10px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+/* ── Info "i" popups become bottom sheets ────────────────────────────── */
+html.m .info-bubble {
+  left: 0 !important; right: 0; top: auto !important; bottom: 0; max-width: none; min-width: 0;
+  border-radius: 18px 18px 0 0; padding: 18px 18px calc(22px + var(--m-safe-b)); font-size: 13px;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,0.55);
+}
+html.m .info-bubble-title { font-size: 15px; margin-bottom: 8px; }
+html.m .info-bubble-body { font-size: 13px; }
+
+/* ── Expanded chart = full screen ────────────────────────────────────── */
+html.m .chart-modal-overlay { padding: 0; z-index: 10000; }
+html.m .chart-modal { max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; padding: calc(var(--m-safe-t) + 12px) 12px calc(var(--m-safe-b) + 12px); }
+html.m .chart-modal-canvas-wrap { min-height: 60vh; }
+html.m .chart-modal-close { font-size: 22px; padding: 8px 12px; }
+
+html.m #dow-seasonality { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+html.m #m-scr-earn [data-msub] { display: none; }
+/* ── Earn ────────────────────────────────────────────────────────────── */
+html.m .rw-month-label { font-size: 20px; }
+html.m .rw-legend { gap: 4px 12px; font-size: 10px; }
+html.m .rw-stats { gap: 2px 12px; font-size: 10.5px; }
+html.m .rw-details > summary { padding: 13px 14px; }
+html.m .rw-details-body { padding: 14px; }
+html.m #m-scr-earn .rw-fan-card .chart-wrap { height: 280px !important; }
+
+/* ── Expand button: landscape only ───────────────────────────────────── */
+/* In portrait an expanded chart is tall and narrow, so the button is hidden.
+   Turn the phone sideways and it appears; expanding then fills the wide screen. */
+@media (orientation: portrait) { html.m .chart-expand-btn { display: none !important; } }
+
+/* ── Landscape: keep clear of the notch / rounded corners ────────────── */
+@media (orientation: landscape) {
+  html.m .header { padding-left: calc(14px + env(safe-area-inset-left, 0px)); padding-right: calc(14px + env(safe-area-inset-right, 0px)); }
+  html.m .content { padding-left: calc(14px + env(safe-area-inset-left, 0px)); padding-right: calc(14px + env(safe-area-inset-right, 0px)); }
+  html.m .m-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  html.m .chart-modal { padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(var(--m-safe-b) + 8px) calc(14px + env(safe-area-inset-left, 0px)); }
+  html.m .chart-modal-header { margin-bottom: 8px; }
+  html.m .chart-modal-canvas-wrap { min-height: 0; height: calc(100vh - 70px); }
+  html.m .m-sheet { max-height: 92vh; }
+  /* Short screen: the top bar scrolls away, the bottom bar becomes one slim row. */
+  html.m { --m-bar-h: 44px; }
+  html.m .header { position: static; padding-top: 8px; padding-bottom: 8px; }
+  html.m .m-seg { top: 0; }
+  html.m .m-bar button { flex-direction: row; gap: 7px; font-size: 12px; }
+  html.m .m-bar svg { width: 20px; height: 20px; }
+}
+
+/* ── Theme button ─────────────────────────────────────────────────────── */
+html.m .m-theme { width: 36px; height: 36px; flex: 0 0 36px; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border2); border-radius: 9px; color: var(--text); cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+html.m .m-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* One TikTok icon per theme. Selectors include the img so they outrank ".platform-switch img". */
+html.m .platform-switch img.m-on-light { display: none; }
+html.m.m-light .platform-switch img.m-on-light { display: block; }
+html.m.m-light .platform-switch img.m-on-dark { display: none; }
+
+/* ── Light mode (phones only) ─────────────────────────────────────────── */
+html.m.m-light {
+  --bg: #ffffff; --surface: #f6f7f9; --surface2: #eceef2;
+  --border: rgba(17,19,24,0.09); --border2: rgba(17,19,24,0.16);
+  --text: #111318; --muted: #636975; --faint: #d3d7de;
+  --blue: #2f6fe0; --blue-d: rgba(47,111,224,0.12);
+  --green: #0e9f62; --green-d: rgba(14,159,98,0.12);
+  --amber: #c07a06; --amber-d: rgba(192,122,6,0.12);
+  --coral: #dc4b37; --coral-d: rgba(220,75,55,0.11);
+  --purple: #7653df; --purple-d: rgba(118,83,223,0.12);
+  --teal: #0c9a8a; --teal-d: rgba(12,154,138,0.12);
+  color-scheme: light;
+}
+html.m.m-light .header { background: rgba(255,255,255,0.86); }
+html.m.m-light .m-bar { background: rgba(250,250,251,0.92); }
+html.m.m-light .brand-logo { filter: invert(1); }
+html.m.m-light .m-chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+html.m.m-light .m-rank-strip rect { fill: rgba(17,19,24,0.14); }
+html.m.m-light .m-rank-strip rect.me { fill: var(--blue); }
+html.m.m-light .m-prof-row + .m-prof-row { border-top-color: rgba(17,19,24,0.05); }
+html.m.m-light .m-seg button.on { background: #fff; box-shadow: 0 1px 2px rgba(17,19,24,0.12); }
+html.m.m-light .m-rpm-chips, html.m.m-light .m-rpm-chip.on { background: #fff; }
+html.m.m-light .m-rpm-chips { background: var(--surface2); }
+html.m.m-light .platform-switch a.active { background: #fff; }
+html.m.m-light .info-btn, html.m.m-light .chart-expand-btn { background: rgba(17,19,24,0.05); border-color: rgba(17,19,24,0.14); color: var(--muted); }
+html.m.m-light .rw-month-wrap:hover .rw-month-label { color: var(--text); }
+html.m.m-light .rw-legend .rw-ln[style*="#f0f1f3"] { border-color: #16181d !important; }
+html.m.m-light .rw-legend .rw-ln[style*="255,255,255"] { border-color: rgba(17,19,24,0.4) !important; }
+html.m.m-light .info-bubble { box-shadow: 0 0 0 100vmax rgba(17,19,24,0.35); }
+html.m.m-light .m-sheet-bg { background: rgba(17,19,24,0.35); }
+html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
+/* Home-screen app: the iPhone clock and battery stay white, so keep a dark band behind them. */
+@media (display-mode: standalone) {
+  html.m.m-light .header { box-shadow: inset 0 calc(var(--m-safe-t)) 0 #000; }
+}
+}
+</style>
+<script id="f12-mobile-js">
+/* ══════════════════════════════════════════════════════════════════════
+   F12 Plus — MOBILE LAYER (phones only: ≤768px wide, or a touchscreen ≤500px tall = phone held sideways)
+   Runs only when the screen is phone-width when the page loads. On desktop
+   it returns immediately and changes nothing. Crossing the breakpoint
+   (e.g. resizing a desktop window) reloads the page so each layout starts
+   clean. It reuses the dashboard's own render functions and data; it adds
+   no data and calls nothing outside the page.
+   ══════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  const MQ = window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)');
+  const startedMobile = MQ.matches;
+  const onBreakpoint = () => { if (MQ.matches !== startedMobile) location.reload(); };
+  if (MQ.addEventListener) MQ.addEventListener('change', onBreakpoint); else MQ.addListener(onBreakpoint);
+  if (!startedMobile) return;
+
+  document.documentElement.classList.add('m');
+  const M = window.F12M = { cur: 'home', pane: 'funnel', sort: 'date', shown: 20, rpmRange: '30' };
+
+  // ── Small helpers ────────────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const cardOf = id => { const n = $(id); return n ? n.closest('.chart-card') : null; };
+  const num = v => (v == null || isNaN(v)) ? null : +v;
+  const median = a => { const v = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+  const mean = a => { const v = a.filter(x => x != null && !isNaN(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  const total = a => a.filter(x => x != null && !isNaN(x)).reduce((s, x) => s + x, 0);
+  const pctRank = (v, arr) => { const a = arr.filter(x => x != null && !isNaN(x)); if (v == null || !a.length) return null; return a.filter(x => x <= v).length / a.length; };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const K = n => { if (n == null || isNaN(n)) return '—'; const a = Math.abs(n);
+    if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 1 : 2) + 'M';
+    if (a >= 1e3) return (n / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'K';
+    return Math.round(n).toLocaleString('en-US'); };
+  const money = (v, d) => (v == null || isNaN(v)) ? '—' : '$' + (+v).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const signPct = p => (p >= 0 ? '+' : '−') + Math.abs(Math.round(p)) + '%';
+  const cls = p => p == null ? 'm-flat' : (p > 0.5 ? 'm-up' : (p < -0.5 ? 'm-down' : 'm-flat'));
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dShort = d => new Date(d + 'T00:00:00Z').toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const addDaysISO = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const time12 = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+  const dur = s => s == null ? '' : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+  // ── Platform adapter: the TikTok page (DAILY/POSTS/REWARDS_*) and the YouTube page
+  // (YT.daily/YT.shorts/YT_REV_*) are turned into one shape, so everything below is shared.
+  const IS_YT = typeof YT !== 'undefined' && YT && Array.isArray(YT.daily);
+  const W = IS_YT
+    ? { fol: 'Subscribers', fol1: 'subscribers', folShort: 'subs', ret: 'Avg view %', retWord: 'average view %', retShort: 'viewed',
+        money: 'Revenue', open: 'Open on YouTube ↗', revSec: 'Revenue', post: 'Short', posts: 'Shorts', perViews: 'per 1,000 views', nonFol: ['Non-subscribers', 'Subscribers'] }
+    : { fol: 'Followers', fol1: 'followers', folShort: 'fol', ret: 'Avg retention', retWord: 'retention', retShort: 'ret',
+        money: 'Rewards', open: 'Open on TikTok ↗', revSec: 'Creator Rewards', post: 'post', posts: 'posts', perViews: 'per 1,000 qualified views', nonFol: ['Non-followers', 'Followers'] };
+  const REV_DAILY = IS_YT ? (typeof YT_REV_DAILY !== 'undefined' ? YT_REV_DAILY : []) : (typeof REWARDS_DAILY !== 'undefined' ? REWARDS_DAILY : []);
+  const REV_POSTS = IS_YT ? (typeof YT_REV_POSTS !== 'undefined' ? YT_REV_POSTS : []) : (typeof REWARDS_POSTS !== 'undefined' ? REWARDS_POSTS : []);
+  // Daily rows: { date, views, likes, comments, shares, followerChange, followers (running total or null) }
+  const ytSubs = {};
+  if (IS_YT) { try { const ss = subsSeries(); if (ss && ss.absolute) YT.daily.forEach((r, i) => { ytSubs[r.date] = ss.values[i]; }); } catch (e) {} }
+  const ytDay = r => ({ date: r.date, views: r.views, likes: r.likes, comments: r.comments, shares: r.shares,
+    followerChange: (r.gained || 0) - (r.lost || 0), followers: ytSubs[r.date] != null ? ytSubs[r.date] : null });
+  const ALL_DAILY = IS_YT ? YT.daily.map(ytDay) : DAILY;
+  const periodDaily = () => IS_YT ? getDaily().map(ytDay) : getDaily();
+  // Posts: TikTok field names; YouTube Shorts mapped onto them (avg view % → avgRetention, etc.)
+  const ytPost = x => ({ videoId: x.id, date: x.date, postTime: null, duration: x.dur, views: x.views,
+    likes: x.likes, comments: x.comments, shares: x.shares, saves: null, followersGained: x.gained,
+    avgRetention: x.avp, avgWatchTime: x.avd, fypPct: null, saveRate: null, newViewersPct: null,
+    engagementRate: x.views ? ((x.likes || 0) + (x.comments || 0) + (x.shares || 0)) / x.views : null,
+    nonFollowersPct: x.subPct != null ? 1 - x.subPct : null,
+    engagedShare: x.views && x.engaged != null ? x.engaged / x.views : null,
+    url: 'https://www.youtube.com/shorts/' + x.id, ytTitle: x.title });
+  const ALL_POSTS = IS_YT ? YT.shorts.filter(x => x.views != null).map(ytPost) : POSTS;
+  const periodPosts = () => IS_YT ? getShorts().map(ytPost) : getPosts();
+  const hasRewards = !!REV_DAILY.length && typeof rwCurrent === 'function';
+  // YouTube revenue data starts on the first day with revenue. A Short posted before that has
+  // revenue for only part of its life but views for all of it, so its revenue/RPM would mislead:
+  // on YouTube, per-Short revenue and RPM are used only for Shorts posted on or after that day.
+  const REV_START = IS_YT && REV_DAILY.length ? REV_DAILY.map(r => r.date).sort()[0] : null;
+  const preRevenue = p => !!(REV_START && p.date < REV_START);
+  const LAST = ALL_DAILY.length ? ALL_DAILY[ALL_DAILY.length - 1].date : new Date().toISOString().slice(0, 10);
+  const moneyR = v => money(v, v != null && Math.abs(v) < 1 ? 3 : 2);   // small YouTube RPMs need 3 decimals
+  // Thumbnails: <THUMB_BASE><videoId>.jpg (saved once per post by fetch-thumbnails.js).
+  // Captions: { videoId: caption } embedded by apply-mobile.js; falls back to the Rewards title.
+  const THUMB_BASE = (typeof window.F12_THUMB_BASE === 'string') ? window.F12_THUMB_BASE : (IS_YT ? 'thumbs/youtube/' : 'thumbs/tiktok/');
+  const CAPTIONS = window.F12_CAPTIONS || {};
+
+  // ── Charts: tune every chart for a phone (fewer ticks, smaller legend) ─
+  const BaseChart = window.Chart;
+  // ── Light / dark theme (phones only; choice remembered on this phone) ─
+  const THEME_KEY = 'f12-theme';
+  const isLight = () => document.documentElement.classList.contains('m-light');
+  // In light mode, swap the page's few hard-coded "white on black" chart colours for dark ones.
+  const LIGHT_INK = '#16181d';
+  const toLight = c => {
+    if (typeof c !== 'string') return c;
+    const m = c.replace(/\s+/g, '').match(/^rgba\(255,255,255,([0-9.]+)\)$/i);
+    if (m) return `rgba(17,19,24,${Math.min(1, (+m[1]) * 1.6).toFixed(3)})`;
+    if (/^(#fff|#ffffff|white|#f0f1f3)$/i.test(c.trim())) return LIGHT_INK;
+    return c;
+  };
+  const lightColors = v => Array.isArray(v) ? v.map(toLight) : toLight(v);
+  function recolorForLight(cfg) {
+    const o = cfg.options || {};
+    Object.keys(o.scales || {}).forEach(k => { const g = o.scales[k] && o.scales[k].grid; if (g && g.color) g.color = lightColors(g.color); });
+    ((cfg.data && cfg.data.datasets) || []).forEach(ds => ['borderColor', 'backgroundColor', 'pointBackgroundColor', 'pointBorderColor'].forEach(p => { if (ds[p] != null) ds[p] = lightColors(ds[p]); }));
+  }
+
+  function tune(cfg) {
+    try {
+      if (isLight()) recolorForLight(cfg);
+      const o = cfg.options = cfg.options || {};
+      const sc = o.scales || {};
+      Object.keys(sc).forEach(k => {
+        const ax = sc[k]; if (!ax || typeof ax !== 'object') return;
+        ax.ticks = ax.ticks || {};
+        const isX = k === 'x' || ax.axis === 'x' || /^x/.test(k);
+        if (isX) { ax.ticks.maxTicksLimit = Math.min(ax.ticks.maxTicksLimit || 5, 5); ax.ticks.maxRotation = 0; ax.ticks.autoSkipPadding = 10; }
+        else ax.ticks.maxTicksLimit = Math.min(ax.ticks.maxTicksLimit || 4, 4);
+        ax.ticks.font = Object.assign({}, ax.ticks.font, { size: 10 });
+        if (ax.title && ax.title.display) ax.title.font = Object.assign({}, ax.title.font, { size: 10 });
+      });
+      o.plugins = o.plugins || {};
+      const L = o.plugins.legend;
+      if (L && L.display !== false) L.labels = Object.assign({}, L.labels, { boxWidth: 8, boxHeight: 8, padding: 8, font: { size: 10 } });
+    } catch (e) { /* never block a chart */ }
+    return cfg;
+  }
+  // Pulse-card look for full line charts (phones only): a fading fill under single-line charts,
+  // no vertical gridlines, slightly thinner lines. Values, horizontal gridlines, tooltips and the
+  // dashed average line all stay. Bar/scatter/bubble charts and the Earn charts are left alone.
+  const rgbOf = c => {
+    if (typeof c !== 'string') return null;
+    let m = c.match(/^#([0-9a-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+    m = c.match(/^#([0-9a-f]{3})$/i); if (m) return [...m[1]].map(h => parseInt(h + h, 16));
+    m = c.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i); return m ? [+m[1], +m[2], +m[3]] : null;
+  };
+  function sleekLines(cfg, id) {
+    if (!cfg || cfg.type !== 'line' || /^ch-rw-/.test(id || '')) return;
+    const o = cfg.options = cfg.options || {}, sc = o.scales = o.scales || {};
+    sc.x = sc.x || {}; sc.x.grid = Object.assign({}, sc.x.grid, { display: false });      // no vertical gridlines
+    const ds = (cfg.data && cfg.data.datasets) || [];
+    ds.forEach(d => { if (!d.borderDash && (d.borderWidth == null || d.borderWidth >= 2)) d.borderWidth = 1.6; }); // thinner data lines
+    const filled = ds.filter(d => d.fill && d.fill !== false && !d.borderDash);
+    if (filled.length !== 1) return;                                                       // fade only single-line charts
+    const d = filled[0], rgb = rgbOf(d.borderColor); if (!rgb) return;
+    d.backgroundColor = ctx => {
+      const area = ctx.chart.chartArea; if (!area) return `rgba(${rgb},0.08)`;
+      const g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+      g.addColorStop(0, `rgba(${rgb},0.28)`); g.addColorStop(1, `rgba(${rgb},0)`);
+      return g;
+    };
+  }
+  class MChart extends BaseChart { constructor(item, cfg) { const c = tune(cfg); try { sleekLines(c, item && item.id); } catch (e) {} super(item, c); } }
+  window.Chart = MChart;
+  BaseChart.defaults.font.size = 10;
+  BaseChart.defaults.font.family = "'DM Sans', sans-serif";
+  const resizeIn = node => requestAnimationFrame(() => node.querySelectorAll('canvas').forEach(c => { const ch = BaseChart.getChart(c); if (ch) ch.resize(); }));
+
+  // ── Platform switch: icons instead of words ──────────────────────────
+  const ICON_TT = 'data:image/png;base64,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';
+  const ICON_YT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAAAuCAYAAACcYs/JAAAEZElEQVR42u2ay4sUVxTGf/fWtX0Ok4ljCJOYx0R3EgkyIAZhGCYkG5dmpcGV81+Ij7WPrW4U9D+IGBc6ikIWGaYDyUYQBo3JgOlInMwYne6qui7uudPVle62A12PSefAoejq6qo6X9/7nXvP+RQps6AVxOlzwNvADuAd8VFgO/AWMAIMiW8GtgCbgAqwQdyIa3ElR3nE2jEGooSHQAOoy/Gl+CvgBbAM/CX+p/gz8RpQU/A8FU+g3L3XTHW6wMI08AWwB/hQgh+W4NaLvRJgfgXmgW+B7xTYdmCsgSDH/Ra+t+7iTh5ZCNt4lPK4jx618U7vEHd59x8sfJ6MuR0IX1tYTQTbSN08fgNAZfMkiD4Wa6Fu4XALGKmREMoPG+ss4H/jyRgn1ihBiDAAqsIHEekh89+zUIj7RxwY1meILwcIBASECPgMmFIQ+/R1SFKXZXDMx3uIRB7/VFKpGiAgfLz7ALR1C6KP5Es9QED4WD+xMKKB92WVyACOCGS1/LEGPhDyyJYflIKgdDwcy8gY18DOxMkMqclCFJUNEP/nj2vgvUwf5YOenobjx5uABAHo0lDSTg28m/mUABgbg4sX4fZtOHjQgRHHYEzzmuJsTCeIMlur113wU1Nw7x5cvgzj4xCGshcMCiVMLbWE7DOG54Z63QV+7BhUq3DiBAwNFc0fI1qKKflZELiAowiGh+HUKZifhyNHiuAP/+cPaWBbIWuIIJC9YAi7d8PVq3DnTlH8sVUDG4tb0igXbBy74Ccni+KPii5F6U1rF2wUdeeP/k8XP9w2aFlVlsPa8Ue12uSPOM5qqgS6lButJH/s2uX4Y27OpV4/gvo/Jv83wOpSFmM8JxgDDx/C0aMwMQGzs7Ir6vu2KPYlq/IA4IlzaQnOnYPz52F52QGjVBYgAIRGOkgFb4bj1jR55QqcOQMLC03O8Bml/7tPBdQNsFrczJSVpJHEdfeuS5n377vPxrjvo8wH7arB9Q+T6OQ3DYKgyQOnT8O1a//MGvnYigFWCuWBs2fhwoUmD2idxwhIT41lg2uSknn28NOgUunOA/mBkLRnRtrn2Vul4oKdnYWTJ4vggW6lupoBFjMfCQCLizAzA5cuFcUD3WzRAL9lzgkAt241d5z58kAv9kQDj3Np7vjqk+cKStXkeaSBX6Q7rHIhS0rX5ImSQNRyyRzlawID/AE81gqWgIVcmjyUrssF8EjBcz9HqgMsC/g5SRbXB1gWcB3AS4cUMIdTkISlKt9llNRFGfQA2As0tCS2CJgREIJS1SiyAcEXpGaUK0PotLLusEjvvPqs0aN2sczywigVi5dOfvMmreUBEWX2cvN+iE676SN7EZ52en6n969amEyD0FaCbN35r8T34DQUo7j24HrijxeyTngC/ATcBG5IjC0SZNWjKL2CE6CP4qQ2SUG6F6VvxbUPt+GE6RtpFaabxDEpSldtFjkxreL0UEqK3l8Cf4uv0CpIr4n/DjwFnqpm8amjKP01YoDDX5xhlLwAAAAASUVORK5CYII=';
+  const ICON_TT_LIGHT = 'data:image/png;base64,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';
+  document.querySelectorAll('.platform-switch a').forEach(a => {
+    const isYT = /youtube/i.test(a.getAttribute('href') || '') || /youtube/i.test(a.textContent);
+    a.setAttribute('aria-label', isYT ? 'YouTube dashboard' : 'TikTok dashboard');
+    a.innerHTML = isYT ? `<img src="${ICON_YT}" alt="" class="m-plat-yt">`
+      : `<img src="${ICON_TT}" alt="" class="m-plat-tt m-on-dark"><img src="${ICON_TT_LIGHT}" alt="" class="m-plat-tt m-on-light">`;
+  });
+
+  // Theme button, right of the platform switch.
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>';
+  const themeBtn = mk('button', 'm-theme'); themeBtn.type = 'button';
+  const sw = document.querySelector('.platform-switch');
+  if (sw) sw.insertAdjacentElement('afterend', themeBtn);
+  function setTheme(light, save) {
+    document.documentElement.classList.toggle('m-light', light);
+    BaseChart.defaults.borderColor = light ? 'rgba(17,19,24,0.08)' : 'rgba(255,255,255,0.06)';
+    themeBtn.innerHTML = light ? MOON : SUN;
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    if (save) { try { localStorage.setItem(THEME_KEY, light ? 'light' : 'dark'); } catch (e) { /* private mode: not remembered */ } }
+  }
+  themeBtn.addEventListener('click', () => { setTheme(!isLight(), true); if (M.cur) renderScreen(); });
+  let savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  setTheme(savedTheme === 'light', false);
+
+  // ── Expanded charts are landscape-only: close one if the phone turns upright ─
+  const PORTRAIT = window.matchMedia('(orientation: portrait)');
+  const onOrient = () => {
+    const ov = $('chart-modal-overlay');
+    if (PORTRAIT.matches && ov && ov.classList.contains('visible') && typeof _doCloseModal === 'function') _doCloseModal();
+    if (M.cur) resizeIn(scr[M.cur]);
+  };
+  if (PORTRAIT.addEventListener) PORTRAIT.addEventListener('change', onOrient); else PORTRAIT.addListener(onOrient);
+
+  // ── Default period on phones: last 30 days ───────────────────────────
+  if (period === 'all') { period = '30'; const sel = $('period-select'); if (sel) sel.value = '30'; }
+  const periodLabel = () => {
+    if (period === 'all') return 'All time';
+    if (period === 'custom' && customStart && customEnd) return dShort(customStart) + ' – ' + dShort(customEnd);
+    return 'Last ' + period + ' days';
+  };
+
+  // ── Build screens ────────────────────────────────────────────────────
+  const content = document.querySelector('.content');
+  const SCREENS = [
+    { id: 'home', label: 'Home', icon: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>' },
+    { id: 'growth', label: 'Growth', icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
+    { id: 'content', label: 'Content', icon: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>' },
+    { id: 'insights', label: 'Insights', icon: '<circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/><path d="M8.5 12.5v-2M11 12.5V9M13.5 12.5v-1.5"/>' },
+    { id: 'earn', label: 'Earn', icon: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.1 0 2.9 6 1.5 6 4.3 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6"/><path d="M12 6v1.8M12 16.4v1.8"/>' },
+  ];
+  const scr = {};
+  SCREENS.forEach(s => { scr[s.id] = mk('div', 'm-screen'); scr[s.id].id = 'm-scr-' + s.id; content.appendChild(scr[s.id]); });
+  const head = (s, title) => { const h = mk('div', '', `<div class="m-h1">${title}</div><div class="m-sub" data-msub></div>`); s.appendChild(h); };
+  const label = (s, text, link) => { const l = mk('div', 'm-label', `<span>${text}</span>${link ? `<a href="#${link[1]}">${link[0]}</a>` : ''}`); s.appendChild(l); return l; };
+  const put = (s, node) => { if (node) s.appendChild(node); return node; };
+
+  // Chip switcher: one card at a time.
+  function switcher(parent, items) {
+    items = items.filter(it => it.el);
+    if (!items.length) return null;
+    const wrap = mk('div', 'm-sw'), chips = mk('div', 'm-chips');
+    wrap.appendChild(chips);
+    items.forEach((it, i) => {
+      const b = mk('button', 'm-chip' + (i ? '' : ' on'), it.label);
+      chips.appendChild(b);
+      it.el.classList.add('m-sw-item'); if (!i) it.el.classList.add('on');
+      wrap.appendChild(it.el);
+      b.addEventListener('click', () => {
+        chips.querySelectorAll('.m-chip').forEach(c => c.classList.remove('on')); b.classList.add('on');
+        items.forEach(x => x.el.classList.remove('on')); it.el.classList.add('on'); resizeIn(it.el);
+      });
+    });
+    parent.appendChild(wrap);
+    return wrap;
+  }
+
+  // HOME
+  (function () {
+    const s = scr.home;
+    s.appendChild(mk('div', '', `<div class="m-h1">False 12 Plus</div><div class="m-sub" data-msub></div>`));
+    s.appendChild(mk('div', 'm-hero', '')).id = 'm-hero';
+    label(s, 'What stands out');
+    s.appendChild(mk('div', '', '')).id = 'm-signals';
+    label(s, 'Pulse');
+    s.appendChild(mk('div', 'm-pulse', '')).id = 'm-pulse';
+    label(s, 'Top ' + W.posts, ['See all', 'content']);
+    s.appendChild(mk('div', '', '')).id = 'm-top';
+  })();
+
+  // GROWTH (Growth + Reach)
+  (function () {
+    const s = scr.growth;
+    head(s, 'Growth');
+    label(s, W.fol); put(s, $('kpi-growth'));
+    put(s, cardOf(IS_YT ? 'ch-subs' : 'ch-followers'));
+    label(s, 'Views'); put(s, $('kpi-reach'));
+    put(s, cardOf('ch-views'));
+    label(s, 'More growth charts');
+    switcher(s, IS_YT ? [
+      { label: 'Gained vs lost', el: cardOf('ch-gainlost') },
+      { label: 'Subscribers / 1K views', el: cardOf('ch-s1k') },
+      { label: 'Subscribers per Short', el: cardOf('ch-subs-short') },
+      { label: 'Engaged share', el: cardOf('ch-engshare') },
+      { label: 'Subscribers vs non-subscribers', el: cardOf('ch-subsplit') },
+      { label: 'Cumulative views', el: cardOf('ch-cumviews') },
+    ] : [
+      { label: 'Follower change', el: cardOf('ch-fc') },
+      { label: 'Followers / 1K views', el: cardOf('ch-f1k') },
+      { label: 'New vs returning', el: cardOf('ch-viewers') },
+      { label: 'New viewer share', el: cardOf('ch-nvshare') },
+      { label: 'Cumulative views', el: cardOf('ch-views-cumulative') },
+    ]);
+  })();
+
+  // CONTENT (post list + post-level charts)
+  (function () {
+    const s = scr.content;
+    head(s, 'Content');
+    put(s, $('kpi-content'));
+    const l = label(s, W.posts[0].toUpperCase() + W.posts.slice(1)); l.id = 'm-posts-label';
+    const chips = mk('div', 'm-chips'); chips.id = 'm-sort'; s.appendChild(chips);
+    (IS_YT
+      ? [['date', 'Newest'], ['views', 'Views'], ['avgRetention', 'Avg view %'], ['followersGained', 'Subscribers'], ['engagedShare', 'Engaged'], ['rewards', 'Revenue'], ['engagementRate', 'Engagement']]
+      : [['date', 'Newest'], ['views', 'Views'], ['avgRetention', 'Retention'], ['followersGained', 'Followers'], ['fypPct', 'FYP %'], ['rewards', 'Rewards'], ['engagementRate', 'Engagement']])
+      .forEach(([k, t], i) => { const b = mk('button', 'm-chip' + (i ? '' : ' on'), t); b.dataset.k = k; chips.appendChild(b); });
+    chips.addEventListener('click', e => { const b = e.target.closest('.m-chip'); if (!b) return; chips.querySelectorAll('.m-chip').forEach(c => c.classList.remove('on')); b.classList.add('on'); M.sort = b.dataset.k; M.shown = 20; renderPostList(); });
+    s.appendChild(mk('div', '', '')).id = 'm-posts';
+    const more = mk('button', 'm-more', 'Show more'); more.id = 'm-posts-more'; more.addEventListener('click', () => { M.shown += 20; renderPostList(); }); s.appendChild(more);
+    const fold = mk('details', 'm-fold', `<summary>${IS_YT ? 'Shorts charts' : 'Post-level charts'}</summary>`); const fb = mk('div', 'm-fold-b'); fold.appendChild(fb); s.appendChild(fold);
+    switcher(fb, IS_YT ? [
+      { label: 'Avg view % per Short', el: cardOf('ch-avp') },
+      { label: 'Engagement per Short', el: cardOf('ch-engshort') },
+    ] : [
+      { label: 'Retention per post', el: cardOf('ch-ret') },
+      { label: 'FYP % per post', el: cardOf('ch-fyp') },
+      { label: 'Retention × FYP × followers', el: cardOf('ch-bubble') },
+    ]);
+    fold.addEventListener('toggle', () => { if (fold.open) resizeIn(fold); });
+  })();
+
+  // INSIGHTS — TikTok: Funnel · Engagement · Timing. YouTube: Engagement · Retention.
+  (function () {
+    const s = scr.insights;
+    head(s, 'Insights');
+    const seg = mk('div', 'm-seg'); s.appendChild(seg);
+    const panes = {};
+    const PANES = IS_YT ? [['engagement', 'Engagement'], ['retention', 'Retention']] : [['funnel', 'Funnel'], ['engagement', 'Engagement'], ['timing', 'Timing']];
+    PANES.forEach(([k, t], i) => {
+      const b = mk('button', i ? '' : 'on', t); b.dataset.k = k; seg.appendChild(b);
+      panes[k] = mk('div', 'm-pane' + (i ? '' : ' on')); s.appendChild(panes[k]);
+    });
+    M.pane = PANES[0][0];
+    seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setPane(b.dataset.k); });
+
+    if (IS_YT) {
+      const g = panes.engagement;
+      put(g, $('kpi-engagement'));
+      put(g, cardOf('ch-engrate'));
+      switcher(g, [
+        { label: 'Likes', el: cardOf('ch-likes') },
+        { label: 'Comments & shares', el: cardOf('ch-cs') },
+      ]);
+      const r = panes.retention;
+      label(r, 'Retention curve');
+      const rc = put(r, cardOf('ch-retention')); if (rc) rc.classList.add('m-tall');
+      label(r, 'What retention does');
+      switcher(r, [
+        { label: 'Views vs avg view %', el: cardOf('ch-bubble') },
+        { label: 'Still watching at halfway', el: cardOf('ch-half') },
+        { label: 'By Short length', el: cardOf('ch-retlen') },
+      ]);
+    } else {
+      const f = panes.funnel;
+      put(f, $('kpi-funnel'));
+      put(f, cardOf('ch-pv'));
+      switcher(f, [
+        { label: 'Profile visit rate', el: cardOf('ch-ctr') },
+        { label: 'Conversion', el: cardOf('ch-conv') },
+        { label: 'Visit rate vs conversion', el: cardOf('ch-ctr-conv') },
+      ]);
+
+      const g = panes.engagement;
+      put(g, $('kpi-engagement'));
+      put(g, $('rate-drilldown'));
+      put(g, cardOf('ch-eng-rate'));
+      switcher(g, [
+        { label: 'Likes', el: cardOf('ch-likes') },
+        { label: 'Shares', el: cardOf('ch-shares') },
+        { label: 'Comments', el: cardOf('ch-comments') },
+        { label: 'Engagement mix', el: cardOf('ch-eng-mix') },
+      ]);
+
+      const t = panes.timing;
+      label(t, 'Best day of the week');
+      switcher(t, [
+        { label: 'Views', el: cardOf('dow-views') },
+        { label: 'Follower change', el: cardOf('dow-fc') },
+        { label: 'Followers / post', el: cardOf('dow-fg') },
+        { label: 'Retention', el: cardOf('dow-ret') },
+        { label: 'FYP %', el: cardOf('dow-fyp') },
+        { label: 'Profile views', el: cardOf('dow-pv') },
+        { label: 'Likes', el: cardOf('dow-likes') },
+        { label: 'Shares', el: cardOf('dow-shares') },
+      ]);
+      label(t, 'Time of day');
+      const pt = put(t, cardOf('ch-posttime')); if (pt) pt.classList.add('m-tall');
+      label(t, 'Weekly rhythm');
+      put(t, cardOf('dow-seasonality'));
+    }
+    M.panes = panes; M.seg = seg;
+  })();
+
+  // EARN (TikTok Creator Rewards / YouTube Revenue)
+  (function () {
+    const s = scr.earn, sec = $('sec-rewards');
+    head(s, 'Earn');
+    if (!sec) return;
+    // Average RPM card (own range buttons: the period picker is hidden on Earn).
+    const rc = mk('div', 'm-rpm', ''); rc.id = 'm-rpm'; s.appendChild(rc);
+    rc.addEventListener('click', e => { const b = e.target.closest('[data-rpm]'); if (b) { M.rpmRange = b.dataset.rpm; renderRpmCard(); } });
+    const fan = cardOf('ch-rw-fan'); if (fan) fan.classList.add('rw-fan-card');
+    const hist = { daily: cardOf('ch-rw-daily'), rpm: cardOf('ch-rw-rpm'), monthly: cardOf('ch-rw-monthly'), chan: cardOf('ch-rw-chanrpm') };
+    const det = $('rw-details');
+    [...sec.children].forEach(ch => { if (ch.tagName === 'STYLE' || ch.id === 'rw-asof' || ch.id === 'rw-warnings' || ch.id === 'kpi-rewards') s.appendChild(ch); });
+    // Move the forecast card together with its grid wrapper: the YouTube page hides that wrapper
+    // while there are too few revenue days for a forecast.
+    put(s, fan ? (fan.closest('.chart-grid-1') || fan) : null);
+    label(s, IS_YT ? 'Revenue history' : 'Earnings history');
+    switcher(s, [
+      { label: 'Daily', el: hist.daily },
+      { label: 'Monthly', el: hist.monthly },
+      { label: IS_YT ? 'RPM by Short' : 'RPM by video', el: hist.rpm },
+      { label: 'Channel RPM', el: hist.chan },
+    ]);
+    put(s, det);
+  })();
+
+  // Bottom bar
+  const bar = mk('nav', 'm-bar'); bar.setAttribute('aria-label', 'Sections');
+  SCREENS.forEach(sc => { const b = mk('button', '', `<svg viewBox="0 0 24 24" aria-hidden="true">${sc.icon}</svg><span>${sc.label}</span>`); b.dataset.s = sc.id; bar.appendChild(b); });
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.s); });
+  document.body.appendChild(bar);
+
+  // Post detail sheet
+  const sheetBg = mk('div', 'm-sheet-bg'), sheet = mk('div', 'm-sheet');
+  document.body.appendChild(sheetBg); document.body.appendChild(sheet);
+  const closeSheet = () => { sheet.classList.remove('on'); sheetBg.classList.remove('on'); };
+  sheetBg.addEventListener('click', closeSheet);
+  (function () { // swipe down to close
+    let y0 = null;
+    sheet.addEventListener('touchstart', e => { y0 = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    sheet.addEventListener('touchmove', e => { if (y0 != null && e.touches[0].clientY - y0 > 70) { y0 = null; closeSheet(); } }, { passive: true });
+  })();
+
+  // ── State & navigation ───────────────────────────────────────────────
+  function setPane(k) {
+    M.pane = k;
+    M.seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    Object.keys(M.panes).forEach(p => M.panes[p].classList.toggle('on', p === k));
+    renderScreen();
+  }
+  function go(id, opts) {
+    if (!scr[id]) id = 'home';
+    M.cur = id;
+    Object.keys(scr).forEach(k => scr[k].classList.toggle('on', k === id));
+    bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+    document.body.classList.toggle('rw-active', id === 'earn');
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+    if (opts && opts.pane) { setPane(opts.pane); return; }
+    renderScreen();
+  }
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== M.cur && scr[h]) go(h); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && scr[a.getAttribute('href').slice(1)]) { e.preventDefault(); go(a.getAttribute('href').slice(1)); } });
+
+  const safe = fn => { try { fn(); } catch (e) { console.warn('[mobile]', e); } };
+  function renderScreen() {
+    document.querySelectorAll('[data-msub]').forEach(n => { n.textContent = periodLabel() + ' · data through ' + dShort(LAST); });
+    const id = M.cur;
+    if (id === 'home') { activeTab = 'growth'; safe(renderHome); }
+    else if (id === 'growth') { activeTab = 'growth'; safe(renderGrowth); safe(renderReach); }
+    else if (id === 'content') { activeTab = 'content'; safe(renderContent); if (IS_YT) safe(renderEngagement); safe(renderPostList); }
+    else if (id === 'insights') {
+      if (M.pane === 'funnel') { activeTab = 'funnel'; safe(renderFunnel); }
+      else if (M.pane === 'engagement') { activeTab = 'engagement'; safe(renderEngagement); }
+      else if (M.pane === 'retention') { activeTab = 'content'; safe(renderContent); }
+      else { activeTab = 'content'; safe(renderGrowth); safe(renderEngagement); safe(renderContent); }
+    }
+    else if (id === 'earn') { activeTab = 'rewards'; safe(renderRewards); safe(renderRpmCard); }
+    resizeIn(scr[id]);
+  }
+  // The period picker and custom range call renderActive(): point it at the current screen.
+  window.renderActive = function () { if (typeof closeRateDrilldown === 'function') safe(() => closeRateDrilldown()); renderScreen(); };
+
+  // ── Data helpers ─────────────────────────────────────────────────────
+  const rewardsById = {};
+  REV_POSTS.forEach(r => { rewardsById[String(r.id)] = r; });
+  const cleanTitle = t => { if (!t) return ''; const c = t.replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim(); return c || t.trim(); };
+  const enrich = p => {
+    const r = rewardsById[String(p.videoId)];
+    return Object.assign({}, p, {
+      title: p.ytTitle ? cleanTitle(p.ytTitle) : CAPTIONS[String(p.videoId)] ? cleanTitle(CAPTIONS[String(p.videoId)]) : (r && r.title ? cleanTitle(r.title) : null),
+      rewards: r && !r.provisional && !preRevenue(p) ? num(r.rewards) : null,
+      rpm: r && !preRevenue(p) ? num(r.rpm) : null, qv: r && !preRevenue(p) ? num(r.qv) : null,
+      rProvisional: r ? !!r.provisional && !preRevenue(p) : false, rPre: preRevenue(p),
+      f1k: p.views ? (p.followersGained || 0) / p.views * 1000 : null,
+    });
+  };
+  const postsInPeriod = () => periodPosts().map(enrich);
+  const postsSince = days => ALL_POSTS.filter(p => p.date > addDaysISO(LAST, -days)).map(enrich);
+  const titleOf = p => p.title || ((IS_YT ? 'Short' : 'Video') + ' · ' + dur(p.duration));
+  const when = p => [dShort(p.date), time12(p.postTime), dur(p.duration)].filter(Boolean).join(' · ');
+
+  // ── HOME ─────────────────────────────────────────────────────────────
+  function renderHome() {
+    const d = periodDaily();
+    if (!d.length) { $('m-hero').innerHTML = '<div class="m-sig-b">No data in this period.</div>'; return; }
+    // Hero
+    const end = d[d.length - 1], start = d[0];
+    const gained = (end.followers != null && start.followers != null) ? end.followers - start.followers : total(d.map(r => r.followerChange));
+    const views = total(d.map(r => r.views));
+    let vDelta = null;
+    const i0 = ALL_DAILY.findIndex(r => r.date === start.date);
+    if (period !== 'all' && i0 >= d.length) {
+      const prev = ALL_DAILY.slice(i0 - d.length, i0);
+      const pv = total(prev.map(r => r.views));
+      if (pv > 0) vDelta = (views - pv) / pv * 100;
+    }
+    let earnHtml = '';
+    if (hasRewards) {
+      const c = rwCurrent();
+      if (c && c.ok) {
+        const mName = rwMonthName(c.month);
+        earnHtml = `<div class="m-hero-card" data-go="earn"><div class="m-hero-l">${mName.slice(0, 3)} earned</div><div class="m-hero-v">${money(c.known)}</div>
+          <div class="m-hero-d m-flat">${c.percentiles && !c.complete ? 'pace ' + money(c.percentiles.p50) : 'month complete'}</div></div>`;
+      }
+    }
+    $('m-hero').innerHTML =
+      `<div class="m-hero-card" data-go="growth"><div class="m-hero-l">${W.fol}</div><div class="m-hero-v">${end.followers != null ? K(end.followers) : (gained >= 0 ? '+' : '') + K(gained)}</div>
+        <div class="m-hero-d ${gained >= 0 ? 'm-up' : 'm-down'}">${gained >= 0 ? '+' : ''}${K(gained)}</div></div>` +
+      `<div class="m-hero-card" data-go="growth"><div class="m-hero-l">Views</div><div class="m-hero-v">${K(views)}</div>
+        <div class="m-hero-d ${cls(vDelta)}">${vDelta == null ? 'in period' : signPct(vDelta) + ' vs prior'}</div></div>` + earnHtml;
+    $('m-hero').style.gridTemplateColumns = earnHtml ? '' : '1fr 1fr';
+
+    // Signals
+    $('m-signals').innerHTML = signals().map(sg => `<div class="m-sig" data-go="${sg.go}"${sg.pane ? ` data-pane="${sg.pane}"` : ''}${sg.sort ? ` data-sort="${sg.sort}"` : ''}>
+      <div class="m-sig-dot" style="background:${sg.bg};color:${sg.fg}">${sg.icon}</div>
+      <div><div class="m-sig-t">${sg.title}</div><div class="m-sig-b">${sg.body}</div></div><div class="m-sig-chev">›</div></div>`).join('')
+      || `<div class="m-sig"><div class="m-sig-b">Not enough recent data for highlights yet.</div></div>`;
+
+    // Pulse
+    const engDaily = d.map(r => r.views ? ((r.likes || 0) + (r.comments || 0) + (r.shares || 0)) / r.views * 100 : null);
+    const pulse = [
+      { l: 'Views / day', v: K(mean(d.map(r => r.views))), s: 'average', data: d.map(r => r.views), c: '#4f8ef7', go: 'growth' },
+      { l: W.fol + ' / day', v: (mean(d.map(r => r.followerChange)) >= 0 ? '+' : '') + K(mean(d.map(r => r.followerChange))), s: 'average', data: d.map(r => r.followerChange), c: '#3ecf8e', go: 'growth' },
+      { l: 'Engagement', v: (mean(engDaily) || 0).toFixed(1) + '%', s: 'likes+comments+shares / views', data: engDaily, c: '#a78bfa', go: 'insights', pane: 'engagement' },
+    ];
+    if (hasRewards) {
+      const from = d[0].date;
+      const rw = REV_DAILY.filter(r => r.date >= from && !(r.provisional && !r.rewards));
+      if (rw.length >= 2) pulse.push({ l: (IS_YT ? 'Revenue' : 'Earnings') + ' / day', v: money(mean(rw.map(r => r.rewards)), 2), s: IS_YT ? 'average (Pacific days)' : 'average (UTC days)', data: rw.map(r => r.rewards), c: '#f5a623', go: 'earn' });
+    }
+    $('m-pulse').innerHTML = pulse.map((p, i) => `<div class="m-pcard" data-go="${p.go}"${p.pane ? ` data-pane="${p.pane}"` : ''}><div class="m-pcard-l">${p.l}</div><div class="m-pcard-v">${p.v}</div><div class="m-pcard-s">${p.s}</div><canvas data-spark="${i}"></canvas></div>`).join('');
+    requestAnimationFrame(() => pulse.forEach((p, i) => spark($('m-pulse').querySelector(`[data-spark="${i}"]`), p.data, p.c)));
+
+    // Top posts
+    const top = postsInPeriod().filter(p => p.views != null).sort((a, b) => b.views - a.views).slice(0, 3);
+    $('m-top').innerHTML = top.length ? top.map(p => postRow(p, postsInPeriod())).join('') : `<div class="m-sig-b">No posts in this period.</div>`;
+  }
+
+  function spark(canvas, data, color) {
+    if (!canvas) return;
+    const v = data.map(x => (x == null || isNaN(x)) ? null : +x);
+    const vals = v.filter(x => x != null); if (vals.length < 2) return;
+    const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1;
+    const X = i => (i / (v.length - 1)) * (w - 2) + 1, Y = x => h - 3 - ((x - lo) / span) * (h - 6);
+    ctx.beginPath(); let started = false;
+    v.forEach((x, i) => { if (x == null) return; if (!started) { ctx.moveTo(X(i), Y(x)); started = true; } else ctx.lineTo(X(i), Y(x)); });
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.lineTo(X(v.length - 1), h); ctx.lineTo(X(0), h); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, color + '40'); g.addColorStop(1, color + '00'); ctx.fillStyle = g; ctx.fill();
+  }
+
+  // ── EARN: average RPM card ─────────────────────────────────────────────
+  // Same definition as the desktop "RPM by video" stats: total estimated rewards ÷ total
+  // qualified views × 1,000, over videos POSTED in the range (lifetime figures; provisional
+  // videos left out). Range ends on the latest rewards day (UTC), like the other Earn charts.
+  function renderRpmCard() {
+    const el = $('m-rpm'); if (!el) return;
+    if (!hasRewards || typeof rwHistRows !== 'function' || !rwHistRows().length) { el.style.display = 'none'; return; }
+    const rows = rwHistRows(), U = RewardsForecast._util, range = M.rpmRange;
+    const from = rwFrom(rows, range), last = rows[rows.length - 1].date;
+    const vids = (lo, hi) => REV_POSTS.filter(p => p.rpm != null && !p.provisional && p.qv && !preRevenue(p) && p.date >= lo && p.date <= hi);
+    const calc = v => { const qv = total(v.map(p => p.qv)), rew = total(v.map(p => p.rewards)); return { n: v.length, rpm: qv ? rew / qv * 1000 : null, med: median(v.map(p => p.rpm)), rew, qv }; };
+    const cur = calc(vids(from, last));
+    let prev = null;
+    if (range !== 'all') { const pf = U.addDays(from, -(+range)), pt = U.addDays(from, -1); const pv = vids(pf, pt); if (pv.length >= 3) prev = calc(pv); }
+    const d = (prev && prev.rpm && cur.rpm != null) ? (cur.rpm - prev.rpm) / prev.rpm * 100 : null;
+    const lbl = range === 'all' ? 'all time' : `last ${range} days`;
+    const chips = `<div class="m-rpm-chips">${[['30', '30D'], ['90', '90D'], ['all', 'All']].map(([k, t]) => `<button class="m-rpm-chip${k === range ? ' on' : ''}" data-rpm="${k}">${t}</button>`).join('')}</div>`;
+    if (!cur.n) {
+      el.innerHTML = `<div class="m-rpm-top"><div class="m-rpm-l">Average RPM</div>${chips}</div>
+        <div class="m-rpm-v">—<span>${W.perViews}</span></div>
+        <div class="m-rpm-n" style="font-size:12px;margin-top:8px">No settled ${IS_YT ? 'revenue for Shorts' : 'rewards for videos'} posted ${lbl}${REV_START ? ` since revenue began (${dShort(REV_START)})` : ''} yet. ${IS_YT ? 'Revenue for a day settles a few days later, so this fills in over the coming days.' : ''}</div>`;
+      return;
+    }
+    el.innerHTML = `<div class="m-rpm-top"><div class="m-rpm-l">Average RPM</div>
+        <div class="m-rpm-chips">${[['30', '30D'], ['90', '90D'], ['all', 'All']].map(([k, t]) => `<button class="m-rpm-chip${k === range ? ' on' : ''}" data-rpm="${k}">${t}</button>`).join('')}</div></div>
+      <div class="m-rpm-v">${cur.rpm != null ? moneyR(cur.rpm) : '—'}<span>${W.perViews}</span></div>
+      ${d != null ? `<div class="m-rpm-d ${cls(d)}">${signPct(d)} <span>vs the ${range} days before (${moneyR(prev.rpm)})</span></div>` : ''}
+      <div class="m-rpm-s"><span>Median per ${IS_YT ? 'Short' : 'video'} <b>${moneyR(cur.med)}</b></span><span>${IS_YT ? 'Shorts' : 'Videos'} <b>${cur.n}</b></span><span>${W.money} <b>${money(cur.rew, cur.rew < 100 ? 2 : 0)}</b></span></div>
+      <div class="m-rpm-n">${IS_YT ? 'Shorts' : 'Videos'} posted ${lbl} (to ${dShort(last)} ${IS_YT ? 'Pacific' : 'UTC'}), lifetime figures; provisional ${IS_YT ? 'Shorts' : 'videos'} left out.${REV_START ? ` Only Shorts posted since revenue began (${dShort(REV_START)}): older Shorts have revenue for only part of their views.` : ''}</div>`;
+  }
+
+  // Signals: plain, computed comparisons over fixed, labelled windows.
+  function signals() {
+    const out = [];
+    const last7 = ALL_DAILY.slice(-7), prior28 = ALL_DAILY.slice(-35, -7);
+    // 1. Views momentum
+    const a = mean(last7.map(r => r.views)), b = mean(prior28.map(r => r.views));
+    if (a != null && b) {
+      const p = (a - b) / b * 100, flat = Math.abs(p) < 5;
+      out.push({ go: 'growth', icon: flat ? '→' : (p > 0 ? '↑' : '↓'), bg: flat ? 'var(--surface2)' : (p > 0 ? 'var(--green-d)' : 'var(--coral-d)'), fg: flat ? 'var(--muted)' : (p > 0 ? 'var(--green)' : 'var(--coral)'),
+        title: flat ? 'Views are holding steady this week' : `Views are ${p > 0 ? 'up' : 'down'} ${Math.abs(Math.round(p))}% this week`,
+        body: `Last 7 days averaged ${K(a)}/day vs ${K(b)}/day over the 4 weeks before.` });
+    }
+    // 2. Follower conversion
+    const f1k = rows => { const v = total(rows.map(r => r.views)); return v ? total(rows.map(r => r.followerChange)) / v * 1000 : null; };
+    const c7 = f1k(last7), c28 = f1k(prior28);
+    if (c7 != null && c28) {
+      const p = (c7 - c28) / Math.abs(c28) * 100, flat = Math.abs(p) < 5;
+      out.push({ go: 'growth', icon: '＋', bg: 'var(--purple-d)', fg: 'var(--purple)',
+        title: `${c7.toFixed(2)} ${W.fol1} per 1K views${flat ? '' : ` (${signPct(p)})`}`,
+        body: `This week vs ${c28.toFixed(2)} over the prior 4 weeks: viewers are ${flat ? (IS_YT ? 'subscribing' : 'following') + ' at the usual rate' : (p > 0 ? 'converting to ' + W.fol1 + ' better' : 'converting to ' + W.fol1 + ' less')}.` });
+    }
+    // 3. Earnings pace
+    if (hasRewards) {
+      const c = rwCurrent();
+      if (c && c.ok && !c.complete && c.percentiles) {
+        const prev = RewardsForecast.monthCumulative(REV_DAILY, RewardsForecast._util.prevMonth(c.month));
+        const vs = prev && prev.complete && prev.total ? ` · ${signPct((c.percentiles.p50 - prev.total) / prev.total * 100)} vs ${rwMonthName(prev.month)}'s ${money(prev.total)}` : '';
+        out.push({ go: 'earn', icon: '$', bg: 'var(--amber-d)', fg: 'var(--amber)',
+          title: `On pace for ${money(c.percentiles.p50)} in ${rwMonthName(c.month)}`,
+          body: `80% range ${money(c.percentiles.p10)}–${money(c.percentiles.p90)}, ${money(c.known)} earned so far${vs}.` });
+      }
+    }
+    const recent = postsSince(90).filter(p => p.views != null);
+    // 4. Retention payoff
+    const withRet = recent.filter(p => p.avgRetention != null).sort((x, y) => x.avgRetention - y.avgRetention);
+    if (withRet.length >= 12) {
+      const n3 = Math.floor(withRet.length / 3), lo = withRet.slice(0, n3), hi = withRet.slice(-n3);
+      const mh = median(hi.map(p => p.views)), ml = median(lo.map(p => p.views));
+      if (mh && ml) {
+        const r = mh / ml;
+        out.push({ go: 'content', sort: 'avgRetention', icon: '%', bg: 'var(--blue-d)', fg: 'var(--blue)',
+          title: r >= 1.15 ? `High-retention ${W.posts} get ${r.toFixed(1)}× the views` : (r <= 0.87 ? `Retention isn't driving views right now` : `Retention and views are only loosely linked lately`),
+          body: `Last 90 days: the top third of ${W.posts} by ${W.retWord} (≥${hi[0].avgRetention.toFixed(0)}%) had a median of ${K(mh)} views; the bottom third (≤${lo[lo.length - 1].avgRetention.toFixed(0)}%) had ${K(ml)}.` });
+      }
+    }
+    // 5. Length sweet spot
+    const buckets = [[0, 60, 'Under 60 s'], [60, 90, '60–89 s'], [90, 120, '90–119 s'], [120, 180, '2–3 min'], [180, 1e9, '3 min+']]
+      .map(([lo, hi, name]) => { const ps = recent.filter(p => p.duration != null && p.duration >= lo && p.duration < hi); return { name, lo, n: ps.length, med: median(ps.map(p => p.views)), rw: median(ps.map(p => p.rewards)) }; })
+      .filter(bk => bk.n >= 4 && bk.med != null);
+    if (buckets.length >= 2) {
+      const best = buckets.slice().sort((x, y) => y.med - x.med)[0], all = median(recent.map(p => p.views));
+      out.push({ go: 'content', icon: '⏱', bg: 'var(--teal-d)', fg: 'var(--teal)',
+        title: `${best.name} is your best length right now`,
+        body: `Median ${K(best.med)} views across ${best.n} ${W.posts} (last 90 days) vs ${K(all)} for all ${W.posts}${best.rw != null ? `, and ${moneyR(best.rw)} median ${W.money.toLowerCase()} per ${IS_YT ? 'Short' : 'video'}` : ''}.${!IS_YT && best.lo < 60 ? ' Note: only videos 60 s+ earn Creator Rewards.' : ''}` });
+    }
+    // 6. Best posting day
+    const byDay = {}; recent.forEach(p => { const k = new Date(p.date + 'T00:00:00Z').getUTCDay(); (byDay[k] = byDay[k] || []).push(p.views); });
+    const days = Object.keys(byDay).map(k => ({ k: +k, n: byDay[k].length, med: median(byDay[k]) })).filter(x => x.n >= 4);
+    if (days.length >= 4) {
+      const best = days.sort((x, y) => y.med - x.med)[0], all = median(recent.map(p => p.views));
+      if (all && best.med / all >= 1.1)
+        out.push({ go: IS_YT ? 'content' : 'insights', pane: IS_YT ? undefined : 'timing', icon: '◷', bg: 'var(--surface2)', fg: 'var(--text)',
+          title: `${DAYS[best.k]} ${W.posts} are doing best`,
+          body: `Median ${K(best.med)} views across ${best.n} ${DAYS[best.k]} ${W.posts} vs ${K(all)} for all ${W.posts} (last 90 days, by post date).` });
+    }
+    return out;
+  }
+
+  // ── CONTENT: post cards + detail sheet ───────────────────────────────
+  const METRICS = [
+    { k: 'views', l: 'Views', f: v => K(v) },
+    { k: 'followersGained', l: W.fol + ' gained', f: v => K(v) },
+    { k: 'f1k', l: W.fol + ' / 1K views', f: v => v.toFixed(2) },
+    { k: 'avgRetention', l: W.ret, f: v => v.toFixed(1) + '%' },
+    { k: 'avgWatchTime', l: IS_YT ? 'Avg view duration' : 'Avg watch time', f: v => v.toFixed(1) + ' s' },
+    { k: 'fypPct', l: 'For You feed', f: v => (v * 100).toFixed(1) + '%' },
+    { k: 'engagedShare', l: 'Engaged views', f: v => (v * 100).toFixed(1) + '%' },
+    { k: 'engagementRate', l: 'Engagement rate', f: v => (v * 100).toFixed(2) + '%' },
+    { k: 'saveRate', l: 'Save rate', f: v => (v * 100).toFixed(2) + '%' },
+    { k: 'likes', l: 'Likes', f: v => K(v) },
+    { k: 'comments', l: 'Comments', f: v => K(v) },
+    { k: 'shares', l: 'Shares', f: v => K(v) },
+    { k: 'saves', l: 'Saves', f: v => K(v) },
+    { k: 'nonFollowersPct', l: W.nonFol[0], f: v => (v * 100).toFixed(1) + '%' },
+    { k: 'newViewersPct', l: 'New viewers', f: v => (v * 100).toFixed(1) + '%' },
+  ];
+  const RW_METRICS = [
+    { k: 'rewards', l: IS_YT ? 'Est. revenue' : 'Est. rewards', f: v => moneyR(v) },
+    { k: 'rpm', l: 'RPM', f: v => moneyR(v) },
+    { k: 'qv', l: IS_YT ? 'Views (revenue)' : 'Qualified views', f: v => K(v) },
+  ];
+
+  // Thumbnail box: the image covers a placeholder; if the file is missing the image removes itself.
+  const thumb = (p, cls) => `<div class="${cls}">${p.videoId ? `<img src="${esc(THUMB_BASE + p.videoId)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>`;
+
+  function postRow(p, set) {
+    const tag = (k, text) => { const r = pctRank(p[k], set.map(x => x[k])); const c = r == null ? '' : (r >= 0.75 ? ' g' : (r <= 0.25 ? ' r' : '')); return `<span class="m-tag${c}">${text}</span>`; };
+    const tags = [
+      p.avgRetention != null ? tag('avgRetention', p.avgRetention.toFixed(0) + '% ' + W.retShort) : '',
+      p.fypPct != null ? tag('fypPct', (p.fypPct * 100).toFixed(0) + '% FYP') : '',
+      p.engagedShare != null ? tag('engagedShare', (p.engagedShare * 100).toFixed(0) + '% engaged') : '',
+      p.followersGained != null ? tag('followersGained', '+' + K(p.followersGained) + ' ' + W.folShort) : '',
+      p.rewards != null ? tag('rewards', moneyR(p.rewards)) : (p.rProvisional ? '<span class="m-tag">$ pending</span>' : ''),
+    ].join('');
+    return `<div class="m-post" data-post="${esc(p.videoId)}">
+      ${thumb(p, 'm-thumb')}
+      <div class="m-post-main">
+        <div class="m-post-top"><div class="m-post-t">${esc(titleOf(p))}</div><div class="m-post-v"><b>${K(p.views)}</b><span>views</span></div></div>
+        <div class="m-post-d">${when(p)}</div>
+        <div class="m-post-tags">${tags}</div>
+      </div></div>`;
+  }
+
+  function renderPostList() {
+    const set = postsInPeriod();
+    const k = M.sort;
+    const sorted = set.slice().sort((a, b) => {
+      if (k === 'date') return (b.date + (b.postTime || '')).localeCompare(a.date + (a.postTime || ''));
+      const x = a[k], y = b[k];
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return y - x;
+    });
+    $('m-posts-label').querySelector('span').textContent = `${W.posts[0].toUpperCase() + W.posts.slice(1)} · ${set.length}`;
+    $('m-posts').innerHTML = sorted.slice(0, M.shown).map(p => postRow(p, set)).join('') || `<div class="m-sig-b">No posts in this period.</div>`;
+    $('m-posts-more').style.display = sorted.length > M.shown ? '' : 'none';
+  }
+
+  function openPost(id) {
+    const set = postsInPeriod();
+    let p = set.find(x => String(x.videoId) === String(id));
+    const useSet = set.length >= 5;
+    const all = useSet ? set : postsSince(90);
+    if (!p) { const raw = ALL_POSTS.find(x => String(x.videoId) === String(id)); if (!raw) return; p = enrich(raw); }
+    const scope = useSet ? periodLabel().toLowerCase() : 'the last 90 days';
+    const byViews = all.filter(x => x.views != null).slice().sort((a, b) => b.views - a.views);
+    const rank = byViews.findIndex(x => x.videoId === p.videoId) + 1;
+    const stat = m => ({ m, v: p[m.k], r: pctRank(p[m.k], all.map(x => x[m.k])), med: median(all.map(x => x[m.k])) });
+    const ok = x => x.v != null && x.r != null;
+    const M_ = k => METRICS.concat(RW_METRICS).find(m => m.k === k);
+    const topPct = r => r >= 0.5 ? `Top ${Math.max(1, Math.round((1 - r) * 100))}%` : `Bottom ${Math.max(1, Math.round(r * 100))}%`;
+    const tone = r => r >= 0.75 ? 'g' : (r <= 0.25 ? 'r' : 'b');
+    const times = x => (x.med && x.v != null) ? (x.v / x.med) : null;
+    const timesTxt = x => { const t = times(x); return t == null ? '' : (t >= 10 ? Math.round(t) : t.toFixed(t >= 2 ? 1 : 2)) + '× median'; };
+
+    // ── Rank card with a strip of every post (sorted by views), this one highlighted ──
+    let strip = '';
+    if (rank > 0 && byViews.length > 1) {
+      const n = byViews.length, W = 100, H = 46, gap = n > 60 ? 0.15 : 0.35, bw = W / n;
+      const maxV = byViews[0].views || 1, medV = median(byViews.map(x => x.views)) || 0;
+      const scale = v => Math.max(1.2, Math.sqrt(v / maxV) * H);    // square-root scale so small posts stay visible
+      strip = `<svg class="m-rank-strip" viewBox="0 0 ${W} ${H + 1}" preserveAspectRatio="none" aria-hidden="true">` +
+        byViews.map((x, i) => { const h = scale(x.views); const me = x.videoId === p.videoId;
+          return `<rect x="${(i * bw + bw * gap / 2).toFixed(3)}" y="${(H - h).toFixed(2)}" width="${(bw * (1 - gap)).toFixed(3)}" height="${h.toFixed(2)}" rx="0.4" class="${me ? 'me' : ''}"/>`; }).join('') +
+        `<line x1="0" x2="${W}" y1="${(H - scale(medV)).toFixed(2)}" y2="${(H - scale(medV)).toFixed(2)}" class="med"/></svg>`;
+    }
+    const rankCard = rank > 0 ? `<div class="m-rank">
+        <div class="m-rank-top"><div class="m-rank-n">#${rank}<span> of ${byViews.length}</span></div>
+          <div class="m-rank-l">by views<br>${esc(scope)}</div></div>
+        ${strip}<div class="m-rank-axis"><span>Most viewed</span><span class="m-rank-key"><i></i>median ${K(median(byViews.map(x => x.views)))}</span><span>Least</span></div>
+      </div>` : '';
+
+    // ── Strongest / weakest tiles ──
+    const CORE = ['views', 'followersGained', 'f1k', 'avgRetention', 'avgWatchTime', 'fypPct', 'engagedShare', 'engagementRate', 'saveRate', 'shares', 'rpm'];
+    const core = CORE.map(k => stat(M_(k))).filter(ok);
+    const best = core.slice().sort((a, b) => b.r - a.r)[0], worst = core.slice().sort((a, b) => a.r - b.r)[0];
+    const bw2 = (x, kind) => `<div class="m-bw m-bw-${kind}"><div class="m-bw-k">${kind === 'best' ? 'Strongest' : 'Weakest'}</div>
+        <div class="m-bw-m">${x.m.l}</div><div class="m-bw-v">${x.m.f(x.v)}</div>
+        <div class="m-bw-p ${tone(x.r)}">${kind === 'worst' && x.r >= 0.5 ? 'Still ' + topPct(x.r).toLowerCase() : topPct(x.r)}</div></div>`;
+    const bwRow = best ? `<div class="m-bw-row">${bw2(best, 'best')}${worst && worst !== best ? bw2(worst, 'worst') : ''}</div>` : '';
+
+    // ── Performance profile: where the post ranks on each metric (median = middle line) ──
+    const PROFILE = ['views', 'followersGained', 'f1k', 'avgRetention', 'avgWatchTime', 'fypPct', 'engagedShare', 'engagementRate', 'saveRate'];
+    const prof = PROFILE.map(k => stat(M_(k))).filter(ok);
+    const profile = prof.length ? `<div class="m-sheet-sec">Performance profile <span>vs ${useSet ? 'posts in period' : 'last 90 days'}</span></div>
+      <div class="m-prof">${prof.map(x => `<div class="m-prof-row">
+          <div class="m-prof-l">${x.m.l}</div>
+          <div class="m-prof-track"><i class="m-prof-fill ${tone(x.r)}" style="width:${Math.max(2, Math.round(x.r * 100))}%"></i><b class="m-prof-med"></b></div>
+          <div class="m-prof-v">${x.m.f(x.v)}<span>${topPct(x.r)}</span></div></div>`).join('')}
+        <div class="m-prof-axis"><div></div><div class="m-prof-axis-c"><span>Lowest</span><span class="mid">Median</span><span>Highest</span></div><div></div></div></div>` : '';
+
+    // ── Engagement: counts as tiles with a multiple of the median ──
+    const eng = ['likes', 'comments', 'shares', 'saves'].map(k => stat(M_(k))).filter(ok);
+    const engRow = eng.length ? `<div class="m-sheet-sec">Engagement</div><div class="m-mini4">${eng.map(x => `<div class="m-mini">
+        <div class="m-mini-l">${x.m.l}</div><div class="m-mini-v">${x.m.f(x.v)}</div><div class="m-mini-c ${tone(x.r)}">${timesTxt(x)}</div></div>`).join('')}</div>` : '';
+
+    // ── Audience: who watched (split bars) ──
+    const split = (a, la, lb, ca, cb) => `<div class="m-split"><div class="m-split-bar"><i style="width:${(a * 100).toFixed(1)}%;background:${ca}"></i><i style="width:${(100 - a * 100).toFixed(1)}%;background:${cb}"></i></div>
+        <div class="m-split-l"><span><b style="background:${ca}"></b>${la} ${(a * 100).toFixed(0)}%</span><span><b style="background:${cb}"></b>${lb} ${(100 - a * 100).toFixed(0)}%</span></div></div>`;
+    const aud = [];
+    if (p.fypPct != null) aud.push(split(p.fypPct, 'For You feed', 'Other sources', 'var(--blue)', 'var(--faint)'));
+    if (p.engagedShare != null) aud.push(split(p.engagedShare, 'Engaged views', 'Other views', 'var(--teal)', 'var(--faint)'));
+    if (p.nonFollowersPct != null) aud.push(split(p.nonFollowersPct, W.nonFol[0], W.nonFol[1], 'var(--purple)', 'var(--faint)'));
+    const audRow = aud.length ? `<div class="m-sheet-sec">Audience</div>${aud.join('')}` : '';
+
+    // ── Creator Rewards ──
+    const rw = RW_METRICS.map(m => stat(m)).filter(ok);
+    const rwRow = `<div class="m-sheet-sec">${W.revSec}</div>` + (rw.length
+      ? `<div class="m-mini3">${rw.map(x => `<div class="m-mini"><div class="m-mini-l">${x.m.l}</div><div class="m-mini-v">${x.m.f(x.v)}</div><div class="m-mini-c ${tone(x.r)}">median ${x.m.f(x.med)}</div></div>`).join('')}</div>`
+      : `<div class="m-sig-b">${p.rPre ? `Posted before revenue began on ${dShort(REV_START)}, so its revenue covers only part of its views and isn't shown.` : p.rProvisional ? (IS_YT ? 'Revenue for this Short is still provisional.' : 'Rewards for this video are still provisional.') : IS_YT ? 'No revenue data for this Short yet.' : (p.duration != null && p.duration < 60 ? 'Under 60 s: not eligible for Creator Rewards.' : 'Not in the Creator Rewards data.')}</div>`);
+
+    sheet.innerHTML = `<div class="m-grab"></div>
+      <div class="m-sheet-head">${thumb(p, 'm-thumb m-thumb-lg')}<div>
+      <h3>${esc(titleOf(p))}</h3>
+      <div class="m-sheet-meta">${when(p)}${p.url ? `<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${W.open}</a>` : ''}</div></div></div>
+      ${rankCard}${bwRow}${profile}${engRow}${audRow}${rwRow}`;
+    sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on');
+  }
+
+  // Delegated taps: posts open the sheet, cards with data-go navigate.
+  document.addEventListener('click', e => {
+    const post = e.target.closest('.m-post'); if (post) { openPost(post.dataset.post); return; }
+    const g = e.target.closest('[data-go]');
+    if (g && scr[g.dataset.go]) {
+      if (g.dataset.sort) { M.sort = g.dataset.sort; M.shown = 20; $('m-sort').querySelectorAll('.m-chip').forEach(c => c.classList.toggle('on', c.dataset.k === M.sort)); }
+      go(g.dataset.go, g.dataset.pane ? { pane: g.dataset.pane } : null);
+    }
+  });
+
+  // ── Start ────────────────────────────────────────────────────────────
+  const h = location.hash.slice(1);
+  go(scr[h] ? h : 'home');
+})();
+</script>
+<!-- %%MOBILE_END%% -->
 </body>
 </html>
