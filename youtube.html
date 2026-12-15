@@ -485,11 +485,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 body.rw-active #period-select, body.rw-active #custom-range{display:none !important;}
 @media(max-width:900px){.yt-banner{margin:0 16px;}}
 </style>
-<!-- %%MOBILE_HEAD_START%% (iPhone home-screen icon + early phone/theme check; no effect on desktop) -->
+<!-- %%MOBILE_HEAD_START%% (iPhone home-screen icon + app manifest + early phone/theme check; no effect on desktop) -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="F12 Plus">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');if(localStorage.getItem('f12-theme')==='light')h.classList.add('m-light');window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
+<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);var v=document.querySelector('meta[name=viewport]');if(v&&v.content.indexOf('viewport-fit')<0)v.content+=', viewport-fit=cover';if(localStorage.getItem('f12-theme')==='light')h.classList.add('m-light');window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
 <!-- %%MOBILE_HEAD_END%% -->
 </head>
 <body>
@@ -2064,7 +2064,7 @@ html.m { --mono: 'DM Sans', sans-serif; }
 html.m body { font-variant-numeric: tabular-nums; }
 html.m .kpi-value, html.m .m-hero-v, html.m .m-pcard-v, html.m .m-m-v { letter-spacing: -0.01em; }
 
-html.m { --m-bar-h: 58px; --m-safe-b: env(safe-area-inset-bottom, 0px); --m-safe-t: env(safe-area-inset-top, 0px); }
+html.m { --m-bar-h: 66px; --m-safe-b: env(safe-area-inset-bottom, 0px); --m-safe-t: env(safe-area-inset-top, 0px); }
 html.m body { padding-bottom: calc(var(--m-bar-h) + var(--m-safe-b)); }
 
 /* ── Top bar ─────────────────────────────────────────────────────────── */
@@ -2107,15 +2107,17 @@ html.m .m-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
   height: calc(var(--m-bar-h) + var(--m-safe-b)); padding-bottom: var(--m-safe-b);
   display: grid; grid-template-columns: repeat(5, 1fr);
+  /* Side padding pulls Home and Earn in from the iPhone's rounded corners. */
+  padding-left: 10px; padding-right: 10px; box-sizing: border-box;
   background: rgba(10,10,11,0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
 }
 html.m .m-bar button {
-  background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 10.5px; font-weight: 500;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+  background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 0 0; gap: 4px; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; letter-spacing: 0.01em;
 }
-html.m .m-bar svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.m .m-bar svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html.m .m-bar button.on { color: var(--text); }
 html.m .m-bar button.on svg { stroke-width: 2.2; }
 
@@ -2337,7 +2339,7 @@ html.m #m-scr-earn .rw-fan-card .chart-wrap { height: 280px !important; }
 @media (orientation: landscape) {
   html.m .header { padding-left: calc(14px + env(safe-area-inset-left, 0px)); padding-right: calc(14px + env(safe-area-inset-right, 0px)); }
   html.m .content { padding-left: calc(14px + env(safe-area-inset-left, 0px)); padding-right: calc(14px + env(safe-area-inset-right, 0px)); }
-  html.m .m-bar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  html.m .m-bar { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
   html.m .chart-modal { padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(var(--m-safe-b) + 8px) calc(14px + env(safe-area-inset-left, 0px)); }
   html.m .chart-modal-header { margin-bottom: 8px; }
   html.m .chart-modal-canvas-wrap { min-height: 0; height: calc(100vh - 70px); }
@@ -2346,7 +2348,7 @@ html.m #m-scr-earn .rw-fan-card .chart-wrap { height: 280px !important; }
   html.m { --m-bar-h: 44px; }
   html.m .header { position: static; padding-top: 8px; padding-bottom: 8px; }
   html.m .m-seg { top: 0; }
-  html.m .m-bar button { flex-direction: row; gap: 7px; font-size: 12px; }
+  html.m .m-bar button { flex-direction: row; justify-content: center; padding: 0; gap: 7px; font-size: 12px; }
   html.m .m-bar svg { width: 20px; height: 20px; }
 }
 
@@ -2559,6 +2561,25 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     a.innerHTML = isYT ? `<img src="${ICON_YT}" alt="" class="m-plat-yt">`
       : `<img src="${ICON_TT}" alt="" class="m-plat-tt m-on-dark"><img src="${ICON_TT_LIGHT}" alt="" class="m-plat-tt m-on-light">`;
   });
+
+  // Switching platform keeps you on the same screen (e.g. Earn → Earn). Both pages are one
+  // home-screen app (manifest.webmanifest), so this stays inside the app instead of opening Safari.
+  document.querySelectorAll('.platform-switch a').forEach(a => {
+    a.addEventListener('click', e => {
+      if (a.classList.contains('active')) { e.preventDefault(); return; }
+      const base = (a.getAttribute('href') || './').split('#')[0];
+      e.preventDefault();
+      location.href = base + (M.cur ? '#' + M.cur : '');
+    });
+  });
+  // Load the other platform's page in the background once this one is idle, so the switch is quick.
+  const preloadOther = () => {
+    const other = document.querySelector('.platform-switch a:not(.active)');
+    if (!other) return;
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = (other.getAttribute('href') || '').split('#')[0];
+    if (l.href) document.head.appendChild(l);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(preloadOther, { timeout: 4000 }); else setTimeout(preloadOther, 2500);
 
   // Theme button, right of the platform switch.
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
