@@ -2106,7 +2106,7 @@ html.m .section-sep { margin: 22px 0 12px; }
 html.m .m-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
   height: calc(var(--m-bar-h) + var(--m-safe-b)); padding-bottom: var(--m-safe-b);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(var(--m-tabs, 5), 1fr);
   /* Side padding pulls Home and Earn in from the iPhone's rounded corners. */
   padding-left: 10px; padding-right: 10px; box-sizing: border-box;
   background: rgba(10,10,11,0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
@@ -2129,6 +2129,13 @@ html.m .kpi-grid {
 html.m .kpi-grid::-webkit-scrollbar { display: none; }
 html.m .kpi-grid > .kpi { flex: 0 0 auto; min-width: 148px; max-width: 220px; scroll-snap-align: start; padding: 12px 13px; }
 html.m .kpi-value { font-size: 20px; }
+html.m .kpi-grid.m-kpi3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }   /* three cards: one row, no swiping */
+html.m .kpi-grid.m-kpi3 > .kpi { min-width: 0; padding: 12px 10px; }
+html.m .kpi-grid.m-kpi3 .kpi-label { letter-spacing: 0.02em; white-space: nowrap; }
+html.m .kpi-grid.m-kpi3 .info-btn { display: none; }
+html.m .kpi-grid.m-kpi3 .kpi-delta { font-size: 10.5px; white-space: nowrap; letter-spacing: -0.01em; }
+html.m .kpi-grid.m-kpi3 > .kpi { display: flex; flex-direction: column; }
+html.m .kpi-grid.m-kpi3 .kpi-delta { margin-top: auto; }
 html.m .kpi-label { font-size: 10px; }
 html.m .rw-kpis > .kpi { min-width: 220px; max-width: 280px; }
 html.m .rw-kpis .kpi-value { font-size: 24px; }
@@ -2271,7 +2278,7 @@ html.m .m-prof-row + .m-prof-row { border-top: 1px solid rgba(255,255,255,0.04);
 html.m .m-prof-l { font-size: 11.5px; color: var(--muted); line-height: 1.25; }
 html.m .m-prof-track { position: relative; height: 8px; background: var(--surface2); border-radius: 4px; }
 html.m .m-prof-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
-html.m .m-prof-fill.g { background: var(--green); } html.m .m-prof-fill.b { background: var(--blue); } html.m .m-prof-fill.r { background: var(--coral); }
+html.m .m-prof-fill.g { background: var(--green); } html.m .m-prof-fill.b { background: var(--blue); } html.m .m-prof-fill.r { background: var(--coral); } html.m .m-prof-fill.n { background: var(--muted); }
 html.m .m-prof-med { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1.5px; background: var(--amber); }
 html.m .m-prof-v { text-align: right; font-size: 13px; font-weight: 600; line-height: 1.2; }
 html.m .m-prof-v span { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
@@ -2301,6 +2308,43 @@ html.m .m-rpm-v { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; ma
 html.m .m-rpm-v span { display: block; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
 html.m .m-rpm-d { font-size: 12px; font-weight: 500; margin-top: 6px; }
 html.m .m-rpm-d span { color: var(--muted); font-weight: 400; }
+html.m .m-qs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border); }
+html.m .m-qs-l { font-size: 11px; color: var(--muted); }
+html.m .m-qs-v { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+html.m .m-qs-d { font-size: 11.5px; font-weight: 500; }
+html.m .m-qs-d span, html.m .m-qs-s { color: var(--muted); font-weight: 400; }
+html.m .m-qs-s { font-size: 11px; margin-top: 2px; }
+html.m .m-qs-b { grid-column: 1 / -1; font-size: 10px; color: var(--muted); }
+html.m .m-floor { margin-bottom: 14px; }
+html.m .m-floor-bar { position: relative; height: 8px; border-radius: 4px; background: var(--surface2); margin: 12px 0 2px; }
+html.m .m-floor-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--green); }
+html.m .m-floor-bar i.r { background: var(--coral); }
+html.m .m-floor-bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--amber); }
+html.m .m-floor-w { font-size: 12px; color: var(--muted); margin: 12px 0 10px; display: grid; gap: 5px; }
+html.m .m-floor-w b { color: var(--text); font-weight: 600; }
+html.m .m-floor-w i { display: inline-block; width: 18px; margin-right: 8px; vertical-align: middle; border-top: 2px dotted #8b909b; }
+html.m .m-floor-w i.dash { border-top: 2px dashed var(--teal); }
+html.m .m-pd-b { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 3px 0 8px; }
+html.m .m-eng { margin-bottom: 12px; }
+html.m .m-eng-h { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+html.m .m-eng-h b { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+html.m .m-eng-h span { font-size: 12px; color: var(--muted); }
+html.m .m-eng-v { font-size: 12px; color: var(--muted); margin-top: 2px; }
+html.m .m-eng-v.on { color: var(--text); font-weight: 500; }
+html.m .m-eng-p { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; border-bottom: 1px solid var(--border); }
+html.m .m-eng-p > div { position: relative; }
+html.m .m-eng-p i { position: absolute; bottom: 0; left: 50%; width: 34px; margin-left: -17px; border-radius: 4px 4px 0 0; }
+html.m .m-eng-p i.b { background: var(--blue); } html.m .m-eng-p i.g { background: var(--green); } html.m .m-eng-p i.r { background: var(--coral); }
+html.m .m-eng-p em { position: absolute; left: 0; right: 0; text-align: center; font-style: normal; font-size: 12.5px; font-weight: 600; }
+html.m .m-eng-l { position: absolute; left: 0; right: 0; border-top: 1.3px dashed var(--amber); z-index: 1; }
+html.m .m-eng-x { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 12.5px; margin: 8px 0 4px; }
+html.m .m-eng-x small { display: block; font-size: 12px; color: var(--muted); }
+html.m .m-flip > .chart-card { display: none; }
+html.m .m-flip > .chart-card.on { display: block; }
+html.m .m-flip-t { margin: 2px 0 10px; }
+html.m .m-qs-gap { height: 6px; }
+html.m .m-tags5 { gap: 4px; } html.m .m-tags5 .m-tag { padding: 2px 6px; }   /* five tags on one line */
+html.m .m-qs-n { font-size: 11px; color: var(--muted); line-height: 1.45; margin: 2px 2px 0; }
 html.m .m-rpm-s { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 html.m .m-rpm-s b { color: var(--text); font-weight: 600; }
 html.m .m-rpm-n { font-size: 10px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
@@ -2472,6 +2516,8 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   // on YouTube, per-Short revenue and RPM are used only for Shorts posted on or after that day.
   const REV_START = IS_YT && REV_DAILY.length ? REV_DAILY.map(r => r.date).sort()[0] : null;
   const preRevenue = p => !!(REV_START && p.date < REV_START);
+  // YouTube's ongoing minimum for Shorts revenue (support.google.com/youtube/answer/12504220).
+  const FLOOR = { views: 10e6, days: 90, from: '2027-02-01', label: 'February 1, 2027' };
   const LAST = ALL_DAILY.length ? ALL_DAILY[ALL_DAILY.length - 1].date : new Date().toISOString().slice(0, 10);
   const moneyR = v => money(v, v != null && Math.abs(v) < 1 ? 3 : 2);   // small YouTube RPMs need 3 decimals
   // Thumbnails: <THUMB_BASE><videoId>.jpg (saved once per post by fetch-thumbnails.js).
@@ -2615,6 +2661,12 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     return 'Last ' + period + ' days';
   };
 
+  function weeklyF1kCard() {
+    if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-f1kw'] = { title: 'Followers per 1K views, by week', body: 'New followers for every 1,000 views, added up over 7-day weeks ending on the latest data day. Shows at least the last 13 weeks, or more if a longer period is picked at the top. Single days jump around too much to read. The dashed line is the rate over all the weeks shown.', formula: 'Net new followers ÷ views × 1,000, per 7 days' };
+    return mk('div', 'chart-card', `<div class="chart-card-title">Followers per 1K views, by week <button class="info-btn" onclick="showInfo('m-f1kw',event)" title="What is this?">i</button></div>
+      <div class="chart-wrap" style="height:210px;"><canvas id="ch-f1kw"></canvas></div>`);
+  }
+
   // ── Build screens ────────────────────────────────────────────────────
   const content = document.querySelector('.content');
   const SCREENS = [
@@ -2623,7 +2675,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     { id: 'content', label: 'Content', icon: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>' },
     { id: 'insights', label: 'Insights', icon: '<circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/><path d="M8.5 12.5v-2M11 12.5V9M13.5 12.5v-1.5"/>' },
     { id: 'earn', label: 'Earn', icon: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.1 0 2.9 6 1.5 6 4.3 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6"/><path d="M12 6v1.8M12 16.4v1.8"/>' },
-  ];
+  ].filter(s => IS_YT || s.id !== 'insights');   // TikTok: engagement lives in Content (2026-12-18)
   const scr = {};
   SCREENS.forEach(s => { scr[s.id] = mk('div', 'm-screen'); scr[s.id].id = 'm-scr-' + s.id; content.appendChild(scr[s.id]); });
   const head = (s, title) => { const h = mk('div', '', `<div class="m-h1">${title}</div><div class="m-sub" data-msub></div>`); s.appendChild(h); };
@@ -2668,23 +2720,34 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const s = scr.growth;
     head(s, 'Growth');
     label(s, W.fol); put(s, $('kpi-growth'));
-    put(s, cardOf(IS_YT ? 'ch-subs' : 'ch-followers'));
+    if (IS_YT) put(s, cardOf('ch-subs'));
+    else {
+      // One followers chart: running total, or each day's net change (same numbers, two views).
+      const box = mk('div', 'm-flip'), cards = [cardOf('ch-followers'), cardOf('ch-fc')];
+      cards.forEach((c, i) => { if (!c) return; c.classList.toggle('on', !i);
+        const tg = mk('div', 'm-rpm-chips m-flip-t', ['Total', 'Per day'].map((x, k) => `<button class="m-rpm-chip${k === i ? ' on' : ''}" data-flip="${k}">${x}</button>`).join(''));
+        const title = c.querySelector('.chart-card-title'); if (title) title.insertAdjacentElement('afterend', tg); box.appendChild(c); });
+      box.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; cards.forEach((c, i) => c && c.classList.toggle('on', i === +b.dataset.flip)); resizeIn(box); });
+      s.appendChild(box);
+    }
     label(s, 'Views'); put(s, $('kpi-reach'));
+    if (!IS_YT) {   // TikTok: one chart area for views, opening on the running total (next to the followers total)
+      switcher(s, [
+        { label: 'Cumulative', el: cardOf('ch-views-cumulative') },
+        { label: 'Daily', el: cardOf('ch-views') },
+        { label: 'Followers / 1K views', el: weeklyF1kCard() },
+      ]);
+      return;
+    }
     put(s, cardOf('ch-views'));
     label(s, 'More growth charts');
-    switcher(s, IS_YT ? [
+    switcher(s, [
       { label: 'Gained vs lost', el: cardOf('ch-gainlost') },
       { label: 'Subscribers / 1K views', el: cardOf('ch-s1k') },
       { label: 'Subscribers per Short', el: cardOf('ch-subs-short') },
       { label: 'Engaged share', el: cardOf('ch-engshare') },
       { label: 'Subscribers vs non-subscribers', el: cardOf('ch-subsplit') },
       { label: 'Cumulative views', el: cardOf('ch-cumviews') },
-    ] : [
-      { label: 'Follower change', el: cardOf('ch-fc') },
-      { label: 'Followers / 1K views', el: cardOf('ch-f1k') },
-      { label: 'New vs returning', el: cardOf('ch-viewers') },
-      { label: 'New viewer share', el: cardOf('ch-nvshare') },
-      { label: 'Cumulative views', el: cardOf('ch-views-cumulative') },
     ]);
   })();
 
@@ -2692,35 +2755,46 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   (function () {
     const s = scr.content;
     head(s, 'Content');
-    put(s, $('kpi-content'));
-    const l = label(s, W.posts[0].toUpperCase() + W.posts.slice(1)); l.id = 'm-posts-label';
-    const chips = mk('div', 'm-chips'); chips.id = 'm-sort'; s.appendChild(chips);
+    let into = s;
+    if (!IS_YT) {     // TikTok: Posts · Engagement
+      const seg = mk('div', 'm-seg'), panes = {}; s.appendChild(seg);
+      [['posts', 'Posts'], ['engagement', 'Engagement']].forEach(([k, t], i) => { const b = mk('button', i ? '' : 'on', t); b.dataset.k = k; seg.appendChild(b); panes[k] = mk('div', 'm-pane' + (i ? '' : ' on')); s.appendChild(panes[k]); });
+      seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPane(b.dataset.k); });
+      M.pane = 'posts'; M.panes = panes; M.seg = seg; into = panes.posts;
+      // One chart replaces the five headline cards, the daily likes/shares/comments charts and the mix (2026-12-18).
+      if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-eng'] = { title: 'Engagement per 1,000 views', body: 'Each bar compares posts published in the chosen period with posts from the same number of days before it. The dashed line is that earlier period: above it is better, below it is worse. The number under each name is the actual rate. Bars turn green or red only when the change is unusual for this account, meaning outside the middle 80% of the same comparison over the last 180 days.', formula: 'Total likes (saves, comments, shares) ÷ total views × 1,000 · engagement rate = (likes + comments + shares) ÷ views' };
+      panes.engagement.appendChild(mk('div', 'chart-card m-eng', `<div class="chart-card-title">Engagement per 1,000 views <button class="info-btn" onclick="showInfo('m-eng',event)" title="What is this?">i</button></div><div id="m-eng"></div>`));
+      put(panes.engagement, cardOf('ch-eng-rate'));
+    }
+    put(into, $('kpi-content'));
+    const l = label(into, W.posts[0].toUpperCase() + W.posts.slice(1)); l.id = 'm-posts-label';
+    const chips = mk('div', 'm-chips'); chips.id = 'm-sort'; into.appendChild(chips);
     (IS_YT
       ? [['date', 'Newest'], ['views', 'Views'], ['avgRetention', 'Avg view %'], ['followersGained', 'Subscribers'], ['engagedShare', 'Engaged'], ['rewards', 'Revenue'], ['engagementRate', 'Engagement']]
-      : [['date', 'Newest'], ['views', 'Views'], ['avgRetention', 'Retention'], ['followersGained', 'Followers'], ['fypPct', 'FYP %'], ['rewards', 'Rewards'], ['engagementRate', 'Engagement']])
+      : [['date', 'Newest'], ['views', 'Views'], ['avgRetention', 'Retention'], ['followersGained', 'Followers'], ['fypPct', 'FYP %'], ['rewards', 'Rewards'], ['qualShare', 'Qualified'], ['engagementRate', 'Engagement']])
       .forEach(([k, t], i) => { const b = mk('button', 'm-chip' + (i ? '' : ' on'), t); b.dataset.k = k; chips.appendChild(b); });
     chips.addEventListener('click', e => { const b = e.target.closest('.m-chip'); if (!b) return; chips.querySelectorAll('.m-chip').forEach(c => c.classList.remove('on')); b.classList.add('on'); M.sort = b.dataset.k; M.shown = 20; renderPostList(); });
-    s.appendChild(mk('div', '', '')).id = 'm-posts';
-    const more = mk('button', 'm-more', 'Show more'); more.id = 'm-posts-more'; more.addEventListener('click', () => { M.shown += 20; renderPostList(); }); s.appendChild(more);
-    const fold = mk('details', 'm-fold', `<summary>${IS_YT ? 'Shorts charts' : 'Post-level charts'}</summary>`); const fb = mk('div', 'm-fold-b'); fold.appendChild(fb); s.appendChild(fold);
-    switcher(fb, IS_YT ? [
+    into.appendChild(mk('div', '', '')).id = 'm-posts';
+    const more = mk('button', 'm-more', 'Show more'); more.id = 'm-posts-more'; more.addEventListener('click', () => { M.shown += 20; renderPostList(); }); into.appendChild(more);
+    if (!IS_YT) return;   // TikTok's per-post charts are desktop only: the post list sorts by the same numbers
+    const fold = mk('details', 'm-fold', `<summary>Shorts charts</summary>`); const fb = mk('div', 'm-fold-b'); fold.appendChild(fb); s.appendChild(fold);
+    switcher(fb, [
       { label: 'Avg view % per Short', el: cardOf('ch-avp') },
       { label: 'Engagement per Short', el: cardOf('ch-engshort') },
-    ] : [
-      { label: 'Retention per post', el: cardOf('ch-ret') },
-      { label: 'FYP % per post', el: cardOf('ch-fyp') },
-      { label: 'Retention × FYP × followers', el: cardOf('ch-bubble') },
     ]);
     fold.addEventListener('toggle', () => { if (fold.open) resizeIn(fold); });
   })();
 
-  // INSIGHTS — TikTok: Funnel · Engagement · Timing. YouTube: Engagement · Retention.
+  // INSIGHTS — YouTube only: Engagement · Retention. TikTok's funnel, day-of-week, time-of-day, per-post and daily
+  // likes/shares/comments charts are desktop only since 2026-12-18 (Omar: phone charts must matter). postDay()
+  // below still checks for a real best posting day, for Home.
   (function () {
     const s = scr.insights;
+    if (!s) return;
     head(s, 'Insights');
     const seg = mk('div', 'm-seg'); s.appendChild(seg);
     const panes = {};
-    const PANES = IS_YT ? [['engagement', 'Engagement'], ['retention', 'Retention']] : [['funnel', 'Funnel'], ['engagement', 'Engagement'], ['timing', 'Timing']];
+    const PANES = [['engagement', 'Engagement'], ['retention', 'Retention']];
     PANES.forEach(([k, t], i) => {
       const b = mk('button', i ? '' : 'on', t); b.dataset.k = k; seg.appendChild(b);
       panes[k] = mk('div', 'm-pane' + (i ? '' : ' on')); s.appendChild(panes[k]);
@@ -2728,61 +2802,22 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     M.pane = PANES[0][0];
     seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setPane(b.dataset.k); });
 
-    if (IS_YT) {
-      const g = panes.engagement;
-      put(g, $('kpi-engagement'));
-      put(g, cardOf('ch-engrate'));
-      switcher(g, [
-        { label: 'Likes', el: cardOf('ch-likes') },
-        { label: 'Comments & shares', el: cardOf('ch-cs') },
-      ]);
-      const r = panes.retention;
-      label(r, 'Retention curve');
-      const rc = put(r, cardOf('ch-retention')); if (rc) rc.classList.add('m-tall');
-      label(r, 'What retention does');
-      switcher(r, [
-        { label: 'Views vs avg view %', el: cardOf('ch-bubble') },
-        { label: 'Still watching at halfway', el: cardOf('ch-half') },
-        { label: 'By Short length', el: cardOf('ch-retlen') },
-      ]);
-    } else {
-      const f = panes.funnel;
-      put(f, $('kpi-funnel'));
-      put(f, cardOf('ch-pv'));
-      switcher(f, [
-        { label: 'Profile visit rate', el: cardOf('ch-ctr') },
-        { label: 'Conversion', el: cardOf('ch-conv') },
-        { label: 'Visit rate vs conversion', el: cardOf('ch-ctr-conv') },
-      ]);
-
-      const g = panes.engagement;
-      put(g, $('kpi-engagement'));
-      put(g, $('rate-drilldown'));
-      put(g, cardOf('ch-eng-rate'));
-      switcher(g, [
-        { label: 'Likes', el: cardOf('ch-likes') },
-        { label: 'Shares', el: cardOf('ch-shares') },
-        { label: 'Comments', el: cardOf('ch-comments') },
-        { label: 'Engagement mix', el: cardOf('ch-eng-mix') },
-      ]);
-
-      const t = panes.timing;
-      label(t, 'Best day of the week');
-      switcher(t, [
-        { label: 'Views', el: cardOf('dow-views') },
-        { label: 'Follower change', el: cardOf('dow-fc') },
-        { label: 'Followers / post', el: cardOf('dow-fg') },
-        { label: 'Retention', el: cardOf('dow-ret') },
-        { label: 'FYP %', el: cardOf('dow-fyp') },
-        { label: 'Profile views', el: cardOf('dow-pv') },
-        { label: 'Likes', el: cardOf('dow-likes') },
-        { label: 'Shares', el: cardOf('dow-shares') },
-      ]);
-      label(t, 'Time of day');
-      const pt = put(t, cardOf('ch-posttime')); if (pt) pt.classList.add('m-tall');
-      label(t, 'Weekly rhythm');
-      put(t, cardOf('dow-seasonality'));
-    }
+    const g = panes.engagement;
+    put(g, $('kpi-engagement'));
+    put(g, cardOf('ch-engrate'));
+    switcher(g, [
+      { label: 'Likes', el: cardOf('ch-likes') },
+      { label: 'Comments & shares', el: cardOf('ch-cs') },
+    ]);
+    const r = panes.retention;
+    label(r, 'Retention curve');
+    const rc = put(r, cardOf('ch-retention')); if (rc) rc.classList.add('m-tall');
+    label(r, 'What retention does');
+    switcher(r, [
+      { label: 'Views vs avg view %', el: cardOf('ch-bubble') },
+      { label: 'Still watching at halfway', el: cardOf('ch-half') },
+      { label: 'By Short length', el: cardOf('ch-retlen') },
+    ]);
     M.panes = panes; M.seg = seg;
   })();
 
@@ -2794,8 +2829,20 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     // Average RPM card (own range buttons: the period picker is hidden on Earn).
     const rc = mk('div', 'm-rpm', ''); rc.id = 'm-rpm'; s.appendChild(rc);
     rc.addEventListener('click', e => { const b = e.target.closest('[data-rpm]'); if (b) { M.rpmRange = b.dataset.rpm; renderRpmCard(); } });
+    // YouTube: progress against the Shorts revenue minimum (10M qualified views in 90 days).
+    if (IS_YT && ALL_DAILY.length) {
+      if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-floor'] = { title: 'Shorts revenue minimum', body: `From ${FLOOR.label}, YouTube pays Shorts ad and Premium revenue for a month only if the channel has at least 10 million qualified Shorts views in the last 90 days. Below that, Shorts revenue pauses until the total is back above it. This card counts engaged views, the closest figure in the dashboard's data; YouTube's qualified count can be lower. The official count is in YouTube Studio. The dashed line assumes every coming day matches your average of the last 28 days; the dotted line assumes no new views at all. Neither is a forecast.`, formula: 'Sum of daily engaged views over the last 90 reported days (Pacific dates)' };
+      const fc = mk('div', 'chart-card m-floor', `<div class="chart-card-title">Shorts revenue minimum <button class="info-btn" onclick="showInfo('m-floor',event)" title="What is this?">i</button></div>
+        <div id="m-floor-top"></div><div class="chart-wrap" style="height:200px;"><canvas id="ch-rw-floor"></canvas></div><div class="m-rpm-n" id="m-floor-n"></div>`);
+      s.appendChild(fc);
+    }
     const fan = cardOf('ch-rw-fan'); if (fan) fan.classList.add('rw-fan-card');
     const hist = { daily: cardOf('ch-rw-daily'), rpm: cardOf('ch-rw-rpm'), monthly: cardOf('ch-rw-monthly'), chan: cardOf('ch-rw-chanrpm') };
+    if (!IS_YT && hasRewards) {
+      if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-qshare'] = { title: 'Qualified share', body: 'The estimated share of a video\'s views that count toward Creator Rewards. Each bar is the median video posted that month; the number under the month is how many videos. Only settled videos of 60 seconds or longer. Faded bars have fewer than 5 videos. Bigger videos usually have a lower share, so a low figure is not a bad result by itself.', formula: 'Estimated qualified views ÷ Views (Rewards page) · qualified views = rewards ÷ RPM × 1,000' };
+      hist.qshare = mk('div', 'chart-card', `<div class="chart-card-title">Qualified share by posting month <button class="info-btn" onclick="showInfo('m-qshare',event)" title="What is this?">i</button></div>
+        <div class="rw-stats" id="m-qshare-stats"></div><div class="chart-wrap" style="height:220px;"><canvas id="ch-rw-qshare"></canvas></div>`);
+    }
     const det = $('rw-details');
     [...sec.children].forEach(ch => { if (ch.tagName === 'STYLE' || ch.id === 'rw-asof' || ch.id === 'rw-warnings' || ch.id === 'kpi-rewards') s.appendChild(ch); });
     // Move the forecast card together with its grid wrapper: the YouTube page hides that wrapper
@@ -2806,13 +2853,14 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       { label: 'Daily', el: hist.daily },
       { label: 'Monthly', el: hist.monthly },
       { label: IS_YT ? 'RPM by Short' : 'RPM by video', el: hist.rpm },
+      { label: 'Qualified share', el: hist.qshare },
       { label: 'Channel RPM', el: hist.chan },
     ]);
     put(s, det);
   })();
 
   // Bottom bar
-  const bar = mk('nav', 'm-bar'); bar.setAttribute('aria-label', 'Sections');
+  const bar = mk('nav', 'm-bar'); bar.style.setProperty('--m-tabs', SCREENS.length); bar.setAttribute('aria-label', 'Sections');
   SCREENS.forEach(sc => { const b = mk('button', '', `<svg viewBox="0 0 24 24" aria-hidden="true">${sc.icon}</svg><span>${sc.label}</span>`); b.dataset.s = sc.id; bar.appendChild(b); });
   bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.s); });
   document.body.appendChild(bar);
@@ -2836,6 +2884,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     renderScreen();
   }
   function go(id, opts) {
+    if (id === 'insights' && !scr.insights) { id = 'content'; opts = { pane: 'engagement' }; }   // links from the YouTube page
     if (!scr[id]) id = 'home';
     M.cur = id;
     Object.keys(scr).forEach(k => scr[k].classList.toggle('on', k === id));
@@ -2846,23 +2895,32 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     if (opts && opts.pane) { setPane(opts.pane); return; }
     renderScreen();
   }
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== M.cur && scr[h]) go(h); });
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && scr[a.getAttribute('href').slice(1)]) { e.preventDefault(); go(a.getAttribute('href').slice(1)); } });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== M.cur && (scr[h] || h === 'insights')) go(h); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && scr[a.getAttribute('href').slice(1)]) { e.preventDefault(); const id = a.getAttribute('href').slice(1); go(id, !IS_YT && id === 'content' ? { pane: 'posts' } : null); } });
 
   const safe = fn => { try { fn(); } catch (e) { console.warn('[mobile]', e); } };
+  // Headline cards the page renders that the phone leaves out (TikTok): matched by label.
+  const KEEP_KPIS = { 'kpi-content': ['avg retention', 'avg fyp %', 'avg watch time'] }, DROP_KPIS = { 'kpi-reach': ['avg new viewer share', 'total new viewers'] };
+  function trimKpis(id) {
+    const g = $(id); if (!g || IS_YT) return;
+    [...g.children].forEach(c => { const l = c.querySelector('.kpi-label'), n = l ? l.firstChild.textContent.trim().toLowerCase() : '';
+      if ((KEEP_KPIS[id] && !KEEP_KPIS[id].includes(n)) || (DROP_KPIS[id] || []).includes(n)) c.remove(); });
+    g.classList.toggle('m-kpi3', id === 'kpi-content' && g.children.length === 3);
+  }
   function renderScreen() {
     document.querySelectorAll('[data-msub]').forEach(n => { n.textContent = periodLabel() + ' · data through ' + dShort(LAST); });
     const id = M.cur;
     if (id === 'home') { activeTab = 'growth'; safe(renderHome); }
-    else if (id === 'growth') { activeTab = 'growth'; safe(renderGrowth); safe(renderReach); }
-    else if (id === 'content') { activeTab = 'content'; safe(renderContent); if (IS_YT) safe(renderEngagement); safe(renderPostList); }
-    else if (id === 'insights') {
-      if (M.pane === 'funnel') { activeTab = 'funnel'; safe(renderFunnel); }
-      else if (M.pane === 'engagement') { activeTab = 'engagement'; safe(renderEngagement); }
-      else if (M.pane === 'retention') { activeTab = 'content'; safe(renderContent); }
-      else { activeTab = 'content'; safe(renderGrowth); safe(renderEngagement); safe(renderContent); }
+    else if (id === 'growth') { activeTab = 'growth'; safe(renderGrowth); safe(renderReach); safe(() => trimKpis('kpi-reach')); if (!IS_YT) safe(renderF1kWeekly); }
+    else if (id === 'content') {
+      if (!IS_YT && M.pane === 'engagement') { activeTab = 'engagement'; safe(renderEngagement); safe(renderEngCompare); }
+      else { activeTab = 'content'; safe(renderContent); safe(() => trimKpis('kpi-content')); if (IS_YT) safe(renderEngagement); safe(renderPostList); }
     }
-    else if (id === 'earn') { activeTab = 'rewards'; safe(renderRewards); safe(renderRpmCard); }
+    else if (id === 'insights') {
+      if (M.pane === 'engagement') { activeTab = 'engagement'; safe(renderEngagement); }
+      else { activeTab = 'content'; safe(renderContent); }
+    }
+    else if (id === 'earn') { activeTab = 'rewards'; safe(renderRewards); safe(renderRpmCard); safe(renderFloor); safe(renderQualShare); }
     resizeIn(scr[id]);
   }
   // The period picker and custom range call renderActive(): point it at the current screen.
@@ -2872,12 +2930,21 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   const rewardsById = {};
   REV_POSTS.forEach(r => { rewardsById[String(r.id)] = r; });
   const cleanTitle = t => { if (!t) return ''; const c = t.replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim(); return c || t.trim(); };
+  // TikTok only: estimated share of a video's views that qualify for Creator Rewards =
+  // est. qualified views ÷ Views (Rewards page). Both come from the Rewards page; never divide by
+  // TikTok Analytics views (a different count). Provisional videos: null.
+  function qualShareOf(r) {
+    if (IS_YT || r.provisional) return null;
+    const q = num(r.qv), v = num(r.rv);
+    return q != null && v ? Math.min(1, q / v) : null;
+  }
   const enrich = p => {
     const r = rewardsById[String(p.videoId)];
     return Object.assign({}, p, {
       title: p.ytTitle ? cleanTitle(p.ytTitle) : CAPTIONS[String(p.videoId)] ? cleanTitle(CAPTIONS[String(p.videoId)]) : (r && r.title ? cleanTitle(r.title) : null),
       rewards: r && !r.provisional && !preRevenue(p) ? num(r.rewards) : null,
       rpm: r && !preRevenue(p) ? num(r.rpm) : null, qv: r && !preRevenue(p) ? num(r.qv) : null,
+      qualShare: r ? qualShareOf(r) : null,
       rProvisional: r ? !!r.provisional && !preRevenue(p) : false, rPre: preRevenue(p),
       f1k: p.views ? (p.followersGained || 0) / p.views * 1000 : null,
     });
@@ -2929,7 +2996,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const pulse = [
       { l: 'Views / day', v: K(mean(d.map(r => r.views))), s: 'average', data: d.map(r => r.views), c: '#4f8ef7', go: 'growth' },
       { l: W.fol + ' / day', v: (mean(d.map(r => r.followerChange)) >= 0 ? '+' : '') + K(mean(d.map(r => r.followerChange))), s: 'average', data: d.map(r => r.followerChange), c: '#3ecf8e', go: 'growth' },
-      { l: 'Engagement', v: (mean(engDaily) || 0).toFixed(1) + '%', s: 'likes+comments+shares / views', data: engDaily, c: '#a78bfa', go: 'insights', pane: 'engagement' },
+      { l: 'Engagement', v: (mean(engDaily) || 0).toFixed(1) + '%', s: 'likes+comments+shares / views', data: engDaily, c: '#a78bfa', go: IS_YT ? 'insights' : 'content', pane: 'engagement' },
     ];
     if (hasRewards) {
       const from = d[0].date;
@@ -2971,42 +3038,258 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const from = rwFrom(rows, range), last = rows[rows.length - 1].date;
     const vids = (lo, hi) => REV_POSTS.filter(p => p.rpm != null && !p.provisional && p.qv && !preRevenue(p) && p.date >= lo && p.date <= hi);
     const calc = v => { const qv = total(v.map(p => p.qv)), rew = total(v.map(p => p.rewards)); return { n: v.length, rpm: qv ? rew / qv * 1000 : null, med: median(v.map(p => p.rpm)), rew, qv }; };
+    // Qualified share (TikTok only): overall = all qualified views ÷ all Rewards-page views of the same
+    // videos, so that share × RPM = rewards per 1,000 views exactly.
+    const shareCalc = v => { const s = v.filter(p => qualShareOf(p) != null), rv = total(s.map(p => p.rv)), q = total(s.map(p => p.qv));
+      return s.length && rv ? { share: q / rv, med: median(s.map(qualShareOf)), per1k: total(s.map(p => p.rewards)) / rv * 1000 } : null; };
     const cur = calc(vids(from, last));
-    let prev = null;
-    if (range !== 'all') { const pf = U.addDays(from, -(+range)), pt = U.addDays(from, -1); const pv = vids(pf, pt); if (pv.length >= 3) prev = calc(pv); }
+    let prev = null, prevVids = [];
+    if (range !== 'all') { const pf = U.addDays(from, -(+range)), pt = U.addDays(from, -1); const pv = vids(pf, pt); if (pv.length >= 3) { prev = calc(pv); prevVids = pv; } }
     const d = (prev && prev.rpm && cur.rpm != null) ? (cur.rpm - prev.rpm) / prev.rpm * 100 : null;
+    let qsHtml = '';
+    const qs = shareCalc(vids(from, last)), qp = prevVids.length ? shareCalc(prevVids) : null;
+    if (qs) {
+      const pts = qp ? (qs.share - qp.share) * 100 : null, dk = qp && qp.per1k ? (qs.per1k - qp.per1k) / qp.per1k * 100 : null;
+      const P1 = v => (v * 100).toFixed(1) + '%';
+      qsHtml = `<div class="m-qs">
+        <div class="m-qs-c"><div class="m-qs-l">Qualified share</div><div class="m-qs-v">${P1(qs.share)}</div>
+          ${pts != null ? `<div class="m-qs-d ${cls(pts)}">${pts >= 0 ? '+' : '−'}${Math.abs(pts).toFixed(1)} pts <span>vs ${P1(qp.share)}</span></div>` : ''}
+          <div class="m-qs-s">median video ${P1(qs.med)}</div></div>
+        <div class="m-qs-c"><div class="m-qs-l">Rewards / 1K views</div><div class="m-qs-v">${money(qs.per1k, 2)}</div>
+          ${dk != null ? `<div class="m-qs-d ${cls(dk)}">${signPct(dk)} <span>vs ${money(qp.per1k, 2)}</span></div>` : ''}
+          <div class="m-qs-s">qualified share × RPM</div></div></div>`;
+    }
+    // YouTube: channel totals by day (engaged views ÷ views; revenue ÷ engaged views on the days that have revenue).
+    if (IS_YT) {
+      const lastV = YT.daily.length ? YT.daily[YT.daily.length - 1].date : null;
+      const win = (lo, hi) => { const r = YT.daily.filter(x => x.date >= lo && x.date <= hi && x.views && x.engaged != null), v = total(r.map(x => x.views)), e = total(r.map(x => x.engaged)); return v ? { n: r.length, share: e / v } : null; };
+      if (lastV) {
+        const n = range === 'all' ? null : +range, lo = n ? U.addDays(lastV, -(n - 1)) : YT.daily[0].date;
+        const a = win(lo, lastV), b = n && U.addDays(lo, -n) >= YT.daily[0].date ? win(U.addDays(lo, -n), U.addDays(lo, -1)) : null;
+        const byDay = {}; YT.daily.forEach(x => { byDay[x.date] = x; });
+        const rd = rows.filter(r => r.date >= lo && byDay[r.date] && byDay[r.date].engaged);
+        const rev = total(rd.map(r => r.rewards)), re = total(rd.map(r => byDay[r.date].engaged)), rv = total(rd.map(r => byDay[r.date].views));
+        const pts = a && b ? (a.share - b.share) * 100 : null, P1 = v => (v * 100).toFixed(1) + '%', prov = rd.filter(r => r.provisional).length;
+        if (a) qsHtml = `<div class="m-qs">
+          <div class="m-qs-c"><div class="m-qs-l">Engaged share</div><div class="m-qs-v">${P1(a.share)}</div>
+            ${pts != null ? `<div class="m-qs-d ${Math.abs(pts) < 0.05 ? 'm-flat' : pts > 0 ? 'm-up' : 'm-down'}">${pts >= 0 ? '+' : '−'}${Math.abs(pts).toFixed(1)} pts <span>vs ${P1(b.share)}</span></div>` : ''}
+            <div class="m-qs-s">engaged ÷ all views</div></div>
+          <div class="m-qs-c"><div class="m-qs-l">Revenue / 1K engaged</div><div class="m-qs-v">${re ? moneyR(rev / re * 1000) : '—'}</div>
+            ${re ? `<div class="m-qs-s">${moneyR(rev / rv * 1000)} per 1K total views</div><div class="m-qs-s">${rd.length} day${rd.length === 1 ? '' : 's'} of revenue${prov ? `, ${prov} provisional` : ''}</div>` : ''}</div>
+          <div class="m-qs-b">Whole channel, by day (to ${dShort(lastV)})</div></div>`;
+      }
+    }
     const lbl = range === 'all' ? 'all time' : `last ${range} days`;
     const chips = `<div class="m-rpm-chips">${[['30', '30D'], ['90', '90D'], ['all', 'All']].map(([k, t]) => `<button class="m-rpm-chip${k === range ? ' on' : ''}" data-rpm="${k}">${t}</button>`).join('')}</div>`;
     if (!cur.n) {
       el.innerHTML = `<div class="m-rpm-top"><div class="m-rpm-l">Average RPM</div>${chips}</div>
-        <div class="m-rpm-v">—<span>${W.perViews}</span></div>
-        <div class="m-rpm-n" style="font-size:12px;margin-top:8px">No settled ${IS_YT ? 'revenue for Shorts' : 'rewards for videos'} posted ${lbl}${REV_START ? ` since revenue began (${dShort(REV_START)})` : ''} yet. ${IS_YT ? 'Revenue for a day settles a few days later, so this fills in over the coming days.' : ''}</div>`;
+        ${qsHtml || `<div class="m-rpm-v">—<span>${W.perViews}</span></div>`}
+        <div class="m-rpm-n" style="font-size:12px;margin-top:8px">${qsHtml ? 'Average RPM per Short: no settled' : 'No settled'} ${IS_YT ? 'revenue for Shorts' : 'rewards for videos'} posted ${lbl}${REV_START ? ` since revenue began (${dShort(REV_START)})` : ''} yet. ${IS_YT ? 'Revenue for a day settles a few days later, so this fills in over the coming days.' : ''}</div>`;
       return;
     }
     el.innerHTML = `<div class="m-rpm-top"><div class="m-rpm-l">Average RPM</div>
         <div class="m-rpm-chips">${[['30', '30D'], ['90', '90D'], ['all', 'All']].map(([k, t]) => `<button class="m-rpm-chip${k === range ? ' on' : ''}" data-rpm="${k}">${t}</button>`).join('')}</div></div>
       <div class="m-rpm-v">${cur.rpm != null ? moneyR(cur.rpm) : '—'}<span>${W.perViews}</span></div>
       ${d != null ? `<div class="m-rpm-d ${cls(d)}">${signPct(d)} <span>vs the ${range} days before (${moneyR(prev.rpm)})</span></div>` : ''}
-      <div class="m-rpm-s"><span>Median per ${IS_YT ? 'Short' : 'video'} <b>${moneyR(cur.med)}</b></span><span>${IS_YT ? 'Shorts' : 'Videos'} <b>${cur.n}</b></span><span>${W.money} <b>${money(cur.rew, cur.rew < 100 ? 2 : 0)}</b></span></div>
+      ${qsHtml}<div class="m-rpm-s"><span>Median per ${IS_YT ? 'Short' : 'video'} <b>${moneyR(cur.med)}</b></span><span>${IS_YT ? 'Shorts' : 'Videos'} <b>${cur.n}</b></span><span>${W.money} <b>${money(cur.rew, cur.rew < 100 ? 2 : 0)}</b></span></div>
       <div class="m-rpm-n">${IS_YT ? 'Shorts' : 'Videos'} posted ${lbl} (to ${dShort(last)} ${IS_YT ? 'Pacific' : 'UTC'}), lifetime figures; provisional ${IS_YT ? 'Shorts' : 'videos'} left out.${REV_START ? ` Only Shorts posted since revenue began (${dShort(REV_START)}): older Shorts have revenue for only part of their views.` : ''}</div>`;
+  }
+
+  // ── EARN: 90-day Shorts revenue minimum (YouTube only) ──────────────────
+  // Rolling 90-day sum of daily engaged views, then two plain what-ifs: no new views, and every
+  // coming day equal to the last-28-day average. Arithmetic only, not a forecast.
+  function renderFloor() {
+    if (!$('ch-rw-floor')) return;
+    const rows = YT.daily.filter(r => r.engaged != null), U = RewardsForecast._util;
+    if (!rows.length) { cardOf('ch-rw-floor').style.display = 'none'; return; }
+    const e = {}; rows.forEach(r => { e[r.date] = r.engaged; });
+    const last = rows[rows.length - 1].date, N = FLOOR.days, T = FLOOR.views;
+    const pace = total(rows.slice(-28).map(r => r.engaged)) / Math.min(28, rows.length);
+    const sum = (end, p) => { let t = 0; for (let i = 0; i < N; i++) { const d = U.addDays(end, -i); t += d > last ? p : (e[d] || 0); } return t; };
+    const now = sum(last, 0), gap = now - T, leave30 = now - sum(U.addDays(last, 30), 0);
+    let stop = null; if (now >= T) for (let i = 1; i <= N; i++) { if (sum(U.addDays(last, i), 0) < T) { stop = U.addDays(last, i); break; } }
+    let reach = null; if (now < T) for (let i = 1; i <= N; i++) { if (sum(U.addDays(last, i), pace) >= T) { reach = U.addDays(last, i); break; } }
+    const need = T / N, top = Math.max(now, T) * 1.08, M1 = v => (v / 1e6).toFixed(1) + 'M';
+    const atStart = last < FLOOR.from && U.daysBetween(last, FLOOR.from) <= N ? sum(FLOOR.from, pace) : null;
+    $('m-floor-top').innerHTML = `<div class="m-rpm-v">${M1(now)}<span>engaged views in the 90 days to ${dShort(last)}</span></div>
+      <div class="m-floor-bar"><i class="${gap >= 0 ? 'g' : 'r'}" style="width:${(now / top * 100).toFixed(1)}%"></i><b style="left:${(T / top * 100).toFixed(1)}%"></b></div>
+      <div class="m-rpm-d ${gap >= 0 ? 'm-up' : 'm-down'}">${M1(Math.abs(gap))} ${gap >= 0 ? 'above' : 'below'} <span>the 10M minimum</span></div>
+      <div class="m-qs"><div><div class="m-qs-l">Daily pace (28-day avg)</div><div class="m-qs-v">${K(pace)}</div><div class="m-qs-s">need ${K(need)} a day for 10M</div></div>
+        <div><div class="m-qs-l">Dropping out, next 30 days</div><div class="m-qs-v">${M1(leave30)}</div><div class="m-qs-s">as they pass 90 days old</div></div></div>
+      <div class="m-floor-w">${stop ? `<div><i></i>No new views: below 10M on <b>${dShort(stop)}</b></div>` : ''}${reach ? `<div><i class="dash"></i>At this pace: back above 10M on <b>${dShort(reach)}</b></div>` : atStart != null ? `<div><i class="dash"></i>At this pace: <b>${M1(atStart)}</b> on ${dShort(FLOOR.from)}</div>` : ''}</div>`;
+    $('m-floor-n').textContent = `${last < FLOOR.from ? 'Applies from' : 'In force since'} ${FLOOR.label}. Engaged views approximate YouTube's qualified views; Studio has the official count.`;
+    const AHEAD = 60, first = [rows[0].date, U.addDays(last, -74)].sort()[1], days = []; for (let d = first; d <= U.addDays(last, AHEAD); d = U.addDays(d, 1)) days.push(d);
+    const m = v => v / 1e6;
+    mkChart('ch-rw-floor', { type: 'line',
+      data: { labels: days.map(dShort), datasets: [
+        { label: '90-day total', data: days.map(d => d <= last ? m(sum(d, 0)) : null), borderColor: 'rgb(45,212,191)', backgroundColor: 'rgba(45,212,191,0.12)', fill: true, borderWidth: 2, pointRadius: 0, tension: 0 },
+        { label: 'At this pace', data: days.map(d => d >= last ? m(sum(d, pace)) : null), borderColor: 'rgb(45,212,191)', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, tension: 0, fill: false },
+        { label: 'No new views', data: days.map(d => d >= last ? m(sum(d, 0)) : null), borderColor: '#8b909b', borderDash: [2, 3], borderWidth: 1.5, pointRadius: 0, tension: 0, fill: false },
+        { label: '10M minimum', data: days.map(() => T / 1e6), borderColor: '#f5a623', borderWidth: 1.2, pointRadius: 0, fill: false }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: true, labels: { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 20,
+          generateLabels: ch => BaseChart.defaults.plugins.legend.labels.generateLabels(ch).map(l => Object.assign(l, { lineDash: ch.data.datasets[l.datasetIndex].borderDash || [] })) } }, tooltip: { filter: c => c.parsed.y != null, callbacks: { title: it => it.length ? '90 days to ' + it[0].label : '', label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)}M` } } },
+        scales: { x: { grid: { display: false }, ticks: { maxRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: v => v + 'M' } } } } });
+  }
+
+  // ── EARN: qualified share by posting month (TikTok only) ───────────────
+  // Bars: the median video's share for videos posted in each month (settled videos). Months with
+  // fewer than 5 videos are faded; months without any stay as a gap.
+  function renderQualShare() {
+    if (!$('ch-rw-qshare')) return;
+    const vids = REV_POSTS.filter(p => qualShareOf(p) != null), card = cardOf('ch-rw-qshare');
+    if (!vids.length) { $('m-qshare-stats').innerHTML = '<span>Appears after the next daily update.</span>'; card.querySelector('.chart-wrap').style.display = 'none'; return; }
+    const by = {}; vids.forEach(p => { const m = p.date.slice(0, 7); (by[m] = by[m] || []).push(p); });
+    const keys = Object.keys(by).sort(), months = [];
+    for (let m = keys[0]; m <= keys[keys.length - 1];) { months.push(m); const [y, n] = m.split('-').map(Number); m = n === 12 ? (y + 1) + '-01' : y + '-' + String(n + 1).padStart(2, '0'); }
+    const shown = months.slice(-12), n = shown.map(m => (by[m] || []).length);
+    const med = shown.map(m => by[m] ? median(by[m].map(qualShareOf)) * 100 : null);
+    const pooled = shown.map(m => by[m] ? total(by[m].map(p => p.qv)) / total(by[m].map(p => p.rv)) * 100 : null);
+    const mon = m => new Date(m + '-01T00:00:00Z').toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    const all = vids.map(qualShareOf).sort((a, b) => a - b), q = f => all[Math.round((all.length - 1) * f)] * 100;
+    $('m-qshare-stats').innerHTML = `<span>Median video: <b>${(median(all) * 100).toFixed(1)}%</b></span><span>Middle half: <b>${q(0.25).toFixed(0)}–${q(0.75).toFixed(0)}%</b></span><span>Videos: ${vids.length}</span>`;
+    mkChart('ch-rw-qshare', {
+      type: 'bar',
+      data: { labels: shown.map((m, i) => [mon(m), n[i] ? String(n[i]) : '–']), datasets: [{ label: 'Median qualified share', data: med, borderRadius: 3, maxBarThickness: 34,
+        backgroundColor: n.map(c => c < 5 ? 'rgba(45,212,191,0.25)' : 'rgba(45,212,191,0.75)') }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { top: 16 } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          title: it => `Posted in ${mon(shown[it[0].dataIndex])} ${shown[it[0].dataIndex].slice(0, 4)}`,
+          label: c => [`Median video: ${c.parsed.y.toFixed(1)}%`, `All views together: ${pooled[c.dataIndex].toFixed(1)}%`, `${n[c.dataIndex]} video${n[c.dataIndex] === 1 ? '' : 's'}`] } } },
+        scales: { x: { grid: { display: false }, ticks: { autoSkip: false } }, y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } },
+      plugins: [{ id: 'mQsValues', afterDatasetsDraw(ch) {
+        const c = ch.ctx; c.save(); c.font = "600 11px 'DM Sans', sans-serif"; c.textAlign = 'center'; c.fillStyle = isLight() ? LIGHT_INK : '#f0f1f3';
+        ch.getDatasetMeta(0).data.forEach((b, i) => { if (med[i] != null) c.fillText(med[i].toFixed(0) + '%', b.x, b.y - 5); }); c.restore(); } }],
+    });
+    const cv = $('ch-rw-qshare'), ch = BaseChart.getChart(cv);
+    if (ch) ch.options.scales.x.ticks.maxTicksLimit = 12, ch.update('none');   // few bars: label every month
+  }
+
+  // ── HOME: is it more than chance? (TikTok) ───────────────────────────
+  // Is one group of posts (a weekday, a length) really better, or is it luck? Ranks the posts, finds the group
+  // whose average rank stands out most (allowing for how many posts it has), then shuffles the groups 2,000
+  // times to see how often chance gives a standout at least that strong. Fixed seed: same data, same answer.
+  const PD = { days: 90, skip: 3, min: 5, sims: 2000, p: 0.01, pLen: 0.05 };   // pLen: looser bar for the best-length card (Omar keeps that card)
+  // overall = true asks a wider question: do the groups differ at all by more than chance?
+  function standout(v, L, G, overall) {
+    const N = v.length, n = new Array(G).fill(0); L.forEach(g => { n[g]++; });
+    const out = { best: null, chance: null, clear: false };
+    if (N < 20 || n.filter(x => x >= PD.min).length < 2) return out;
+    const o = v.map((_, i) => i).sort((a, b) => v[a] - v[b]), r = new Array(N);
+    for (let i = 0; i < N;) { let j = i; while (j + 1 < N && v[o[j + 1]] === v[o[i]]) j++; for (let q = i; q <= j; q++) r[o[q]] = (i + j) / 2 + 1; i = j + 1; }
+    const mid = (N + 1) / 2, vr = r.reduce((s, x) => s + (x - mid) * (x - mid), 0) / (N - 1) || 1;
+    const stat = W => { const s = new Array(G).fill(0); for (let i = 0; i < N; i++) s[W[i]] += r[i]; let z = -Infinity, w = null;
+      if (overall) { let h = 0; for (let g = 0; g < G; g++) if (n[g] >= PD.min) { const x = s[g] / n[g] - mid; h += n[g] * x * x; } return [h, null]; }
+      for (let g = 0; g < G; g++) { if (n[g] < PD.min || n[g] === N) continue; const x = (s[g] / n[g] - mid) / Math.sqrt(vr * (1 / n[g] - 1 / N)); if (x > z) { z = x; w = g; } } return [z, w]; };
+    const [z0, w0] = stat(L), q = L.slice(), rnd = RewardsForecast._util.mulberry32(12);
+    let hit = 0;
+    for (let s = 0; s < PD.sims; s++) { for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), x = q[i]; q[i] = q[j]; q[j] = x; } if (stat(q)[0] >= z0 - 1e-9) hit++; }
+    out.best = w0; out.chance = hit / PD.sims; out.clear = out.chance < PD.p;
+    return out;
+  }
+  // Posts of the last 90 days, without those under 3 days old (still collecting views).
+  const settledPosts = () => ALL_POSTS.filter(p => p.date > addDaysISO(LAST, -PD.days) && p.date <= addDaysISO(LAST, -PD.skip) && num(p.views) != null).map(enrich);
+  let postDayCache = null, lengthCache = null;
+  function postDay() {
+    if (postDayCache) return postDayCache;
+    const ps = settledPosts(), v = ps.map(p => +p.views), L = ps.map(p => new Date(p.date + 'T00:00:00Z').getUTCDay());
+    const days = [0, 1, 2, 3, 4, 5, 6].map(d => { const a = v.filter((_, i) => L[i] === d); return { d, n: a.length, med: median(a) }; });
+    return (postDayCache = Object.assign(standout(v, L, 7), { all: median(v), days }));
+  }
+  const LEN = [[0, 60, 'Under 60 s'], [60, 90, '60–89 s'], [90, 120, '90–119 s'], [120, 180, '2–3 min'], [180, 1e9, '3 min+']];
+  function bestLength() {
+    if (lengthCache) return lengthCache;
+    const ps = settledPosts().filter(p => p.duration != null), L = ps.map(p => LEN.findIndex(([lo, hi]) => p.duration >= lo && p.duration < hi));
+    const groups = LEN.map(([lo, , name], g) => { const a = ps.filter((_, i) => L[i] === g); return { name, lo, n: a.length, med: median(a.map(p => p.views)), rw: median(a.map(p => p.rewards)) }; });
+    return (lengthCache = Object.assign(standout(ps.map(p => +p.views), L, LEN.length, true), { all: median(ps.map(p => p.views)), groups }));
+  }
+  // Is this week's change unusual for this account? Compares it with the same 7-day vs prior-28-day change on
+  // each of the last 180 days; unusual = outside the middle 80% of those.
+  function weekChange(level) {
+    const at = e => { if (e < 35) return null; const a = level(ALL_DAILY.slice(e - 7, e)), b = level(ALL_DAILY.slice(e - 35, e - 7)); return a != null && b > 0 ? { a, b, ch: a / b - 1 } : null; };
+    const now = at(ALL_DAILY.length), h = [];
+    for (let e = ALL_DAILY.length; e >= 35 && h.length < 180; e--) { const x = at(e); if (x) h.push(x.ch); }
+    if (!now || h.length < 60) return now ? Object.assign(now, { unusual: false }) : null;
+    h.sort((a, b) => a - b); const q = p => h[Math.round((h.length - 1) * p)];
+    return Object.assign(now, { unusual: now.ch < q(0.1) || now.ch > q(0.9) });
+  }
+
+  // ── GROWTH: followers per 1K views by week (TikTok) ──────────────────
+  function renderF1kWeekly() {
+    if (!$('ch-f1kw')) return;
+    const n = Math.min(Math.floor(ALL_DAILY.length / 7), Math.max(13, Math.floor(periodDaily().length / 7))), rows = ALL_DAILY.slice(-n * 7), wk = [];
+    for (let i = 0; i < rows.length; i += 7) wk.push(rows.slice(i, i + 7));
+    const rate = w => { const v = total(w.map(x => x.views)); return v ? total(w.map(x => x.followerChange)) / v * 1000 : null; }, all = rate(rows);
+    mkChart('ch-f1kw', { type: 'line',
+      data: { labels: wk.map(w => dShort(w[w.length - 1].date)), datasets: [
+        { label: 'Followers per 1K views', data: wk.map(rate), borderColor: '#3ecf8e', backgroundColor: 'rgba(62,207,142,0.12)', fill: true, borderWidth: 2, pointRadius: wk.length > 20 ? 0 : 2.5, pointBackgroundColor: '#3ecf8e', tension: 0 },
+        { label: 'Whole period', data: wk.map(() => all), borderColor: '#f5a623', borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0, fill: false }] },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => { const w = wk[it[0].dataIndex]; return `${dShort(w[0].date)} – ${dShort(w[w.length - 1].date)}`; },
+          label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(2)}`, afterBody: it => { const w = wk[it[0].dataIndex]; return `${K(total(w.map(x => x.followerChange)))} followers on ${K(total(w.map(x => x.views)))} views`; } } } },
+        scales: { x: { ticks: { maxRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: v => (+v).toFixed(1) } } } } });
+  }
+
+  // ── INSIGHTS: engagement vs the period before (TikTok) ───────────────
+  const ENG = [['likes', 'Likes'], ['saves', 'Saves'], ['comments', 'Comments'], ['shares', 'Shares']];
+  function engRates(end, n) {   // posts published in the n days up to and including end
+    const lo = addDaysISO(end, -n), ps = ALL_POSTS.filter(p => p.date > lo && p.date <= end && p.views), v = total(ps.map(p => p.views));
+    if (!ps.length || !v) return null;
+    const o = { posts: ps.length }; ENG.forEach(([k]) => { o[k] = total(ps.map(p => p[k])) / v * 1000; });
+    o.er = (o.likes + o.comments + o.shares) / 10; return o;
+  }
+  const engNormal = {};
+  function engRange(n) {        // normal swing of each rate: same comparison on each of the last 180 days
+    if (engNormal[n]) return engNormal[n];
+    const h = { er: [] }; ENG.forEach(([k]) => { h[k] = []; });
+    for (let i = 0; i < 180; i++) { const e = addDaysISO(LAST, -i), a = engRates(e, n), b = engRates(addDaysISO(e, -n), n); if (!a || !b || a.posts < 5 || b.posts < 5) continue; Object.keys(h).forEach(k => { if (b[k]) h[k].push(a[k] / b[k] - 1); }); }
+    const out = {}; Object.keys(h).forEach(k => { const s = h[k].sort((x, y) => x - y); if (s.length >= 60) { const q = p => s[Math.round((s.length - 1) * p)]; out[k] = [q(0.1), q(0.9)]; } });
+    return (engNormal[n] = out);
+  }
+  function renderEngCompare() {
+    const el = $('m-eng'); if (!el) return;
+    const d = periodDaily(); if (!d.length) { el.innerHTML = '<div class="m-pd-b">No data in this period.</div>'; return; }
+    const end = d[d.length - 1].date, n = d.length, cur = engRates(end, n), prev = period === 'all' ? null : engRates(addDaysISO(end, -n), n);
+    if (!cur) { el.innerHTML = '<div class="m-pd-b">No posts in this period.</div>'; return; }
+    const cmp = prev && prev.posts >= 5 && cur.posts >= 5, before = `the ${n} days before`, f = v => v.toFixed(v >= 10 ? 0 : 1);
+    const head = `<div class="m-eng-h"><b>${cur.er.toFixed(1)}%</b><span>engagement rate${cmp ? `, ${prev.er.toFixed(1)}% in ${before}` : ''}</span></div>`;
+    if (!cmp) { el.innerHTML = head + `<div class="m-eng-x">${ENG.map(([k, l]) => `<div>${l}<small>${f(cur[k])}</small></div>`).join('')}</div><div class="m-rpm-n">Per 1,000 views, ${cur.posts} posts. ${period === 'all' ? 'Pick a shorter period to compare it with the one before.' : 'Too few posts to compare with the period before.'}</div>`; return; }
+    const R = engRange(n), rows = ENG.map(([k, l]) => { const ch = prev[k] ? cur[k] / prev[k] - 1 : null, b = R[k]; return { k, l, ch, odd: ch != null && b ? (ch < b[0] ? -1 : ch > b[1] ? 1 : 0) : 0 }; });
+    const odd = rows.filter(x => x.odd), top = Math.min(2.5, Math.max(1.25, ...rows.map(x => x.ch == null ? 1 : 1 + x.ch))) * 1.16, H = 170, y = v => Math.min(v, 2.5) / top * H;
+    const verdict = Object.keys(R).length ? (odd.length ? odd.map(x => `${x.l} unusually ${x.odd > 0 ? 'high' : 'low'}`).join(', ').replace(/, (\w+) /g, (m, w) => ', ' + w.toLowerCase() + ' ') : 'All within your normal swings') : '';
+    el.innerHTML = head + (verdict ? `<div class="m-eng-v${odd.length ? ' on' : ''}">${verdict}</div>` : '') +
+      `<div class="m-eng-p" style="height:${H}px"><span class="m-eng-l" style="bottom:${y(1).toFixed(1)}px"></span>${rows.map(x => { const h = x.ch == null ? 0 : y(1 + x.ch), lab = Math.abs(h - y(1)) < 15 && h < y(1) ? y(1) + 5 : h + 5;
+        return `<div><i class="${x.odd > 0 ? 'g' : x.odd < 0 ? 'r' : 'b'}" style="height:${h.toFixed(1)}px"></i><em style="bottom:${lab.toFixed(1)}px">${x.ch == null ? '–' : signPct(x.ch * 100)}</em></div>`; }).join('')}</div>
+      <div class="m-eng-x">${rows.map(x => `<div>${x.l}<small>${f(cur[x.k])}</small></div>`).join('')}</div>
+      <div class="m-rpm-n">Under each name: rate per 1,000 views. Dashed line: ${before}. ${cur.posts} posts vs ${prev.posts}.</div>`;
   }
 
   // Signals: plain, computed comparisons over fixed, labelled windows.
   function signals() {
     const out = [];
     const last7 = ALL_DAILY.slice(-7), prior28 = ALL_DAILY.slice(-35, -7);
-    // 1. Views momentum
+    const f1k = rows => { const v = total(rows.map(r => r.views)); return v ? total(rows.map(r => r.followerChange)) / v * 1000 : null; };
+    if (!IS_YT) {
+      // 1–2. TikTok: views and followers per 1K views speak up only when the week is unusual for this account.
+      const v = weekChange(rows => mean(rows.map(r => r.views))), c = weekChange(f1k), up = x => x.ch > 0, pc = x => signPct(x.ch * 100);
+      if (v && v.unusual) out.push({ go: 'growth', icon: up(v) ? '↑' : '↓', bg: up(v) ? 'var(--green-d)' : 'var(--coral-d)', fg: up(v) ? 'var(--green)' : 'var(--coral)',
+        title: `Views are unusually ${up(v) ? 'high' : 'low'} this week (${pc(v)})`, body: `Last 7 days averaged ${K(v.a)}/day vs ${K(v.b)}/day over the 4 weeks before. That's outside your normal week-to-week swing.` });
+      if (c && c.unusual) out.push({ go: 'growth', icon: '＋', bg: 'var(--purple-d)', fg: 'var(--purple)',
+        title: `Viewers are following unusually ${up(c) ? 'often' : 'rarely'} (${pc(c)})`, body: `${c.a.toFixed(2)} followers per 1K views this week vs ${c.b.toFixed(2)} over the 4 weeks before. That's outside your normal week-to-week swing.` });
+      if (v && c && !v.unusual && !c.unusual) out.push({ go: 'growth', icon: '✓', bg: 'var(--surface2)', fg: 'var(--muted)',
+        title: 'A normal week so far', body: `Views ${pc(v)} (${K(v.a)}/day) and followers per 1K views ${pc(c)} (${c.a.toFixed(2)}) vs the 4 weeks before. Both are normal swings for you.` });
+    }
+    // 1. Views momentum (YouTube)
     const a = mean(last7.map(r => r.views)), b = mean(prior28.map(r => r.views));
-    if (a != null && b) {
+    if (IS_YT && a != null && b) {
       const p = (a - b) / b * 100, flat = Math.abs(p) < 5;
       out.push({ go: 'growth', icon: flat ? '→' : (p > 0 ? '↑' : '↓'), bg: flat ? 'var(--surface2)' : (p > 0 ? 'var(--green-d)' : 'var(--coral-d)'), fg: flat ? 'var(--muted)' : (p > 0 ? 'var(--green)' : 'var(--coral)'),
         title: flat ? 'Views are holding steady this week' : `Views are ${p > 0 ? 'up' : 'down'} ${Math.abs(Math.round(p))}% this week`,
         body: `Last 7 days averaged ${K(a)}/day vs ${K(b)}/day over the 4 weeks before.` });
     }
     // 2. Follower conversion
-    const f1k = rows => { const v = total(rows.map(r => r.views)); return v ? total(rows.map(r => r.followerChange)) / v * 1000 : null; };
     const c7 = f1k(last7), c28 = f1k(prior28);
-    if (c7 != null && c28) {
+    if (IS_YT && c7 != null && c28) {
       const p = (c7 - c28) / Math.abs(c28) * 100, flat = Math.abs(p) < 5;
       out.push({ go: 'growth', icon: '＋', bg: 'var(--purple-d)', fg: 'var(--purple)',
         title: `${c7.toFixed(2)} ${W.fol1} per 1K views${flat ? '' : ` (${signPct(p)})`}`,
@@ -3036,23 +3319,35 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
           body: `Last 90 days: the top third of ${W.posts} by ${W.retWord} (≥${hi[0].avgRetention.toFixed(0)}%) had a median of ${K(mh)} views; the bottom third (≤${lo[lo.length - 1].avgRetention.toFixed(0)}%) had ${K(ml)}.` });
       }
     }
-    // 5. Length sweet spot
+    // 5. Best length. TikTok: only when lengths differ by more than chance; names the highest median and the lowest.
+    if (!IS_YT) {
+      const r = bestLength(), gs = r.groups.filter(x => x.n >= PD.min).sort((x, y) => y.med - x.med), g = r.chance != null && r.chance < PD.pLen ? gs[0] : null, lo = gs[gs.length - 1];
+      if (g) out.push({ go: 'content', icon: '⏱', bg: 'var(--teal-d)', fg: 'var(--teal)', title: `${g.name} has been your best length lately`,
+        body: `Median ${K(g.med)} views across ${g.n} posts (last 90 days) vs ${K(lo.med)} for ${lo.name}${g.rw != null ? `, and ${moneyR(g.rw)} median rewards per video` : ''}.${g.lo < 60 ? ' Under 60 s earns no Creator Rewards.' : ''}` });
+    }
     const buckets = [[0, 60, 'Under 60 s'], [60, 90, '60–89 s'], [90, 120, '90–119 s'], [120, 180, '2–3 min'], [180, 1e9, '3 min+']]
       .map(([lo, hi, name]) => { const ps = recent.filter(p => p.duration != null && p.duration >= lo && p.duration < hi); return { name, lo, n: ps.length, med: median(ps.map(p => p.views)), rw: median(ps.map(p => p.rewards)) }; })
       .filter(bk => bk.n >= 4 && bk.med != null);
-    if (buckets.length >= 2) {
+    if (IS_YT && buckets.length >= 2) {
       const best = buckets.slice().sort((x, y) => y.med - x.med)[0], all = median(recent.map(p => p.views));
       out.push({ go: 'content', icon: '⏱', bg: 'var(--teal-d)', fg: 'var(--teal)',
         title: `${best.name} is your best length right now`,
         body: `Median ${K(best.med)} views across ${best.n} ${W.posts} (last 90 days) vs ${K(all)} for all ${W.posts}${best.rw != null ? `, and ${moneyR(best.rw)} median ${W.money.toLowerCase()} per ${IS_YT ? 'Short' : 'video'}` : ''}.${!IS_YT && best.lo < 60 ? ' Note: only videos 60 s+ earn Creator Rewards.' : ''}` });
     }
     // 6. Best posting day
+    if (!IS_YT) {   // TikTok: only when one day stands out by more than chance (see postDay)
+      const r = postDay();
+      if (r.clear) out.push({ go: 'content', sort: 'date', icon: '◷', bg: 'var(--surface2)', fg: 'var(--text)',
+        title: `${DAYS[r.best]} posts are doing best`,
+        body: `Median ${K(r.days[r.best].med)} views across ${r.days[r.best].n} ${DAYS[r.best]} posts vs ${K(r.all)} for all posts (last 90 days). A lead this strong would turn up by chance less than 1% of the time.` });
+      return out;
+    }
     const byDay = {}; recent.forEach(p => { const k = new Date(p.date + 'T00:00:00Z').getUTCDay(); (byDay[k] = byDay[k] || []).push(p.views); });
     const days = Object.keys(byDay).map(k => ({ k: +k, n: byDay[k].length, med: median(byDay[k]) })).filter(x => x.n >= 4);
     if (days.length >= 4) {
       const best = days.sort((x, y) => y.med - x.med)[0], all = median(recent.map(p => p.views));
       if (all && best.med / all >= 1.1)
-        out.push({ go: IS_YT ? 'content' : 'insights', pane: IS_YT ? undefined : 'timing', icon: '◷', bg: 'var(--surface2)', fg: 'var(--text)',
+        out.push({ go: 'content', icon: '◷', bg: 'var(--surface2)', fg: 'var(--text)',
           title: `${DAYS[best.k]} ${W.posts} are doing best`,
           body: `Median ${K(best.med)} views across ${best.n} ${DAYS[best.k]} ${W.posts} vs ${K(all)} for all ${W.posts} (last 90 days, by post date).` });
     }
@@ -3068,6 +3363,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     { k: 'avgWatchTime', l: IS_YT ? 'Avg view duration' : 'Avg watch time', f: v => v.toFixed(1) + ' s' },
     { k: 'fypPct', l: 'For You feed', f: v => (v * 100).toFixed(1) + '%' },
     { k: 'engagedShare', l: 'Engaged views', f: v => (v * 100).toFixed(1) + '%' },
+    { k: 'qualShare', l: 'Qualified share', f: v => (v * 100).toFixed(1) + '%' },
     { k: 'engagementRate', l: 'Engagement rate', f: v => (v * 100).toFixed(2) + '%' },
     { k: 'saveRate', l: 'Save rate', f: v => (v * 100).toFixed(2) + '%' },
     { k: 'likes', l: 'Likes', f: v => K(v) },
@@ -3094,13 +3390,15 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       p.engagedShare != null ? tag('engagedShare', (p.engagedShare * 100).toFixed(0) + '% engaged') : '',
       p.followersGained != null ? tag('followersGained', '+' + K(p.followersGained) + ' ' + W.folShort) : '',
       p.rewards != null ? tag('rewards', moneyR(p.rewards)) : (p.rProvisional ? '<span class="m-tag">$ pending</span>' : ''),
+      // Neutral on purpose: bigger videos usually have a lower share, so it isn't graded green/red.
+      p.qualShare != null ? `<span class="m-tag">${(p.qualShare * 100).toFixed(0)}% qual</span>` : '',
     ].join('');
     return `<div class="m-post" data-post="${esc(p.videoId)}">
       ${thumb(p, 'm-thumb')}
       <div class="m-post-main">
         <div class="m-post-top"><div class="m-post-t">${esc(titleOf(p))}</div><div class="m-post-v"><b>${K(p.views)}</b><span>views</span></div></div>
         <div class="m-post-d">${when(p)}</div>
-        <div class="m-post-tags">${tags}</div>
+        <div class="m-post-tags${p.qualShare != null ? ' m-tags5' : ''}">${tags}</div>
       </div></div>`;
   }
 
@@ -3162,13 +3460,14 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const bwRow = best ? `<div class="m-bw-row">${bw2(best, 'best')}${worst && worst !== best ? bw2(worst, 'worst') : ''}</div>` : '';
 
     // ── Performance profile: where the post ranks on each metric (median = middle line) ──
-    const PROFILE = ['views', 'followersGained', 'f1k', 'avgRetention', 'avgWatchTime', 'fypPct', 'engagedShare', 'engagementRate', 'saveRate'];
+    const PROFILE = ['views', 'followersGained', 'f1k', 'avgRetention', 'avgWatchTime', 'fypPct', 'engagedShare', 'engagementRate', 'saveRate', 'qualShare'];
+    const NEUTRAL = ['qualShare'];   // compared, not graded; also left out of Strongest / Weakest (CORE)
     const prof = PROFILE.map(k => stat(M_(k))).filter(ok);
     const profile = prof.length ? `<div class="m-sheet-sec">Performance profile <span>vs ${useSet ? 'posts in period' : 'last 90 days'}</span></div>
       <div class="m-prof">${prof.map(x => `<div class="m-prof-row">
           <div class="m-prof-l">${x.m.l}</div>
-          <div class="m-prof-track"><i class="m-prof-fill ${tone(x.r)}" style="width:${Math.max(2, Math.round(x.r * 100))}%"></i><b class="m-prof-med"></b></div>
-          <div class="m-prof-v">${x.m.f(x.v)}<span>${topPct(x.r)}</span></div></div>`).join('')}
+          <div class="m-prof-track"><i class="m-prof-fill ${NEUTRAL.includes(x.m.k) ? 'n' : tone(x.r)}" style="width:${Math.max(2, Math.round(x.r * 100))}%"></i><b class="m-prof-med"></b></div>
+          <div class="m-prof-v">${x.m.f(x.v)}<span>${NEUTRAL.includes(x.m.k) ? 'median ' + x.m.f(x.med) : topPct(x.r)}</span></div></div>`).join('')}
         <div class="m-prof-axis"><div></div><div class="m-prof-axis-c"><span>Lowest</span><span class="mid">Median</span><span>Highest</span></div><div></div></div></div>` : '';
 
     // ── Engagement: counts as tiles with a multiple of the median ──
@@ -3191,11 +3490,16 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       ? `<div class="m-mini3">${rw.map(x => `<div class="m-mini"><div class="m-mini-l">${x.m.l}</div><div class="m-mini-v">${x.m.f(x.v)}</div><div class="m-mini-c ${tone(x.r)}">median ${x.m.f(x.med)}</div></div>`).join('')}</div>`
       : `<div class="m-sig-b">${p.rPre ? `Posted before revenue began on ${dShort(REV_START)}, so its revenue covers only part of its views and isn't shown.` : p.rProvisional ? (IS_YT ? 'Revenue for this Short is still provisional.' : 'Rewards for this video are still provisional.') : IS_YT ? 'No revenue data for this Short yet.' : (p.duration != null && p.duration < 60 ? 'Under 60 s: not eligible for Creator Rewards.' : 'Not in the Creator Rewards data.')}</div>`);
 
+    const qsRow = IS_YT ? '' : p.qualShare != null
+      ? '<div class="m-qs-gap"></div>' + split(p.qualShare, 'Qualified views', 'Other views', 'var(--teal)', 'var(--faint)')
+        + `<div class="m-qs-n">Estimated from rewards and RPM. Uses the Rewards page's own view count, which differs from the ${K(p.views)} views shown above.</div>`
+      : (p.rProvisional && rw.length ? '<div class="m-qs-n">Qualified share: pending until this video\'s rewards settle.</div>' : '');
+
     sheet.innerHTML = `<div class="m-grab"></div>
       <div class="m-sheet-head">${thumb(p, 'm-thumb m-thumb-lg')}<div>
       <h3>${esc(titleOf(p))}</h3>
       <div class="m-sheet-meta">${when(p)}${p.url ? `<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${W.open}</a>` : ''}</div></div></div>
-      ${rankCard}${bwRow}${profile}${engRow}${audRow}${rwRow}`;
+      ${rankCard}${bwRow}${profile}${engRow}${audRow}${rwRow}${qsRow}`;
     sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on');
   }
 
@@ -3205,13 +3509,13 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const g = e.target.closest('[data-go]');
     if (g && scr[g.dataset.go]) {
       if (g.dataset.sort) { M.sort = g.dataset.sort; M.shown = 20; $('m-sort').querySelectorAll('.m-chip').forEach(c => c.classList.toggle('on', c.dataset.k === M.sort)); }
-      go(g.dataset.go, g.dataset.pane ? { pane: g.dataset.pane } : null);
+      go(g.dataset.go, g.dataset.pane ? { pane: g.dataset.pane } : (!IS_YT && g.dataset.go === 'content' ? { pane: 'posts' } : null));
     }
   });
 
   // ── Start ────────────────────────────────────────────────────────────
   const h = location.hash.slice(1);
-  go(scr[h] ? h : 'home');
+  go(scr[h] || h === 'insights' ? h : 'home');
 })();
 </script>
 <!-- %%MOBILE_END%% -->
