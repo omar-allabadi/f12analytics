@@ -458,7 +458,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="F12 Plus">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);var v=document.querySelector('meta[name=viewport]');if(v&&v.content.indexOf('viewport-fit')<0)v.content+=', viewport-fit=cover';var t=document.createElement('meta');t.name='theme-color';t.content='#000000';document.head.appendChild(t);if(localStorage.getItem('f12-theme')==='light'){h.classList.add('m-light');t.content='#ffffff';}window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
+<meta name="theme-color" content="#000000" media="(max-width: 768px), (max-height: 500px) and (pointer: coarse)">
+<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);var v=document.querySelector('meta[name=viewport]');if(v&&v.content.indexOf('viewport-fit')<0)v.content+=', viewport-fit=cover';if(localStorage.getItem('f12-theme')==='light'){h.classList.add('m-light');document.querySelector('meta[name=theme-color]').content='#ffffff';}window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
 <!-- %%MOBILE_HEAD_END%% -->
 </head>
 <body>
@@ -3907,13 +3908,33 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   if (sw) sw.insertAdjacentElement('afterend', themeBtn);
   function setTheme(light, save) {
     document.documentElement.classList.toggle('m-light', light);
-    const tint = document.querySelector('meta[name="theme-color"]'); if (tint) tint.content = light ? '#ffffff' : '#000000';   // the strip with the clock and battery
+    // The strip with the clock and battery. A new tag instead of a changed one: some iPhones only notice that.
+    const tint = document.querySelector('meta[name="theme-color"]'); if (tint) { const t = tint.cloneNode(); t.content = light ? '#ffffff' : '#000000'; tint.replaceWith(t); }
     BaseChart.defaults.borderColor = light ? 'rgba(17,19,24,0.08)' : 'rgba(255,255,255,0.06)';
     themeBtn.innerHTML = light ? MOON : SUN;
     themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
     if (save) { try { localStorage.setItem(THEME_KEY, light ? 'light' : 'dark'); } catch (e) { /* private mode: not remembered */ } }
   }
-  themeBtn.addEventListener('click', () => { setTheme(!isLight(), true); if (M.cur) renderScreen(); });
+  // Opened from the home screen, an iPhone colours the clock strip only while a page loads. So there the page reloads once after
+  // the switch, and comes back to the same place (see Start). Not needed in a browser, or where the page lies under the clock (old shortcuts).
+  const BACK_KEY = 'f12-back-to';
+  const stripIsFixed = () => {
+    if (!(navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches)) return false;
+    const probe = mk('div'); probe.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)'; document.body.appendChild(probe);
+    const under = probe.offsetHeight > 0; probe.remove(); return !under;
+  };
+  themeBtn.addEventListener('click', () => {
+    setTheme(!isLight(), true);
+    if (stripIsFixed()) {
+      try {
+        if (localStorage.getItem(THEME_KEY) !== (isLight() ? 'light' : 'dark')) throw 0;      // not remembered: a reload would undo the switch
+        sessionStorage.setItem(BACK_KEY, JSON.stringify({ at: Date.now(), period, from: customStart, to: customEnd, y: window.scrollY,
+          m: { cur: M.cur, pane: M.pane, sort: M.sort, shown: M.shown, rpmRange: M.rpmRange, geo: M.geo, q: M.q } }));
+        history.scrollRestoration = 'manual'; location.reload(); return;
+      } catch (e) { /* no storage: switch without the reload */ }
+    }
+    if (M.cur) renderScreen();
+  });
   let savedTheme = null; try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
   setTheme(savedTheme === 'light', false);
 
@@ -5059,8 +5080,24 @@ ${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profil
   });
 
   // ── Start ────────────────────────────────────────────────────────────
+  // Back from the reload after a light/dark switch: same screen, period, sorting, search and position as before.
+  let back = null; try { back = JSON.parse(sessionStorage.getItem(BACK_KEY)); sessionStorage.removeItem(BACK_KEY); } catch (e) {}
+  if (back && back.m && scr[back.m.cur] && Date.now() - back.at < 30000) {
+    safe(() => {
+      const sel = $('period-select');
+      if (sel && [...sel.options].some(o => o.value === back.period)) {
+        period = back.period; sel.value = period;
+        if (period === 'custom') { customStart = back.from; customEnd = back.to; $('custom-range').classList.add('visible'); $('date-start').value = back.from || ''; $('date-end').value = back.to || ''; }
+      }
+      const { cur, pane, q, ...rest } = back.m; Object.assign(M, rest);
+      go(cur, cur === 'content' ? { pane } : null);
+      if (q && $('m-q')) { const shown = M.shown; setFind(q); M.shown = shown; renderPostList(); }
+      window.scrollTo({ top: back.y, behavior: 'instant' });
+      window.addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'auto'; }, 0));
+    });
+  }
   const h = location.hash.slice(1);
-  go(scr[h] || h === 'insights' ? h : 'home');
+  if (M.cur !== (back && back.m && back.m.cur) || !scr[M.cur].classList.contains('on')) go(scr[h] || h === 'insights' ? h : 'home');
 })();
 </script>
 <!-- %%MOBILE_END%% -->
