@@ -457,8 +457,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 <!-- %%MOBILE_HEAD_START%% (iPhone home-screen icon + app manifest + early phone/theme check; no effect on desktop) -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="F12 Plus">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);var v=document.querySelector('meta[name=viewport]');if(v&&v.content.indexOf('viewport-fit')<0)v.content+=', viewport-fit=cover';if(localStorage.getItem('f12-theme')==='light')h.classList.add('m-light');window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>(function(){try{if(!window.matchMedia('(max-width: 768px), (max-height: 500px) and (pointer: coarse)').matches)return;var h=document.documentElement;h.classList.add('m');var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);var v=document.querySelector('meta[name=viewport]');if(v&&v.content.indexOf('viewport-fit')<0)v.content+=', viewport-fit=cover';var t=document.createElement('meta');t.name='theme-color';t.content='#000000';document.head.appendChild(t);if(localStorage.getItem('f12-theme')==='light'){h.classList.add('m-light');t.content='#ffffff';}window.addEventListener('load',function(){if(!document.querySelector('.m-bar'))h.classList.remove('m','m-light');});}catch(e){}})();</script>
 <!-- %%MOBILE_HEAD_END%% -->
 </head>
 <body>
@@ -3371,6 +3371,7 @@ html.m .m-sheet {
   -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
 }
 html.m .m-sheet { visibility: hidden; }
+html.m.m-hold-page body { overflow: hidden; }   /* a panel is open: the page behind it stays still */
 html.m .m-sheet.on { transform: none; visibility: visible; }
 html.m .m-grab { width: 38px; height: 4px; border-radius: 2px; background: var(--border2); margin: 2px auto 12px; }
 html.m .m-sheet h3 { font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
@@ -3661,7 +3662,9 @@ html.m.m-light .rw-legend .rw-ln[style*="255,255,255"] { border-color: rgba(17,1
 html.m.m-light .info-bubble { box-shadow: 0 0 0 100vmax rgba(17,19,24,0.35); }
 html.m.m-light .m-sheet-bg { background: rgba(17,19,24,0.35); }
 html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
-/* Home-screen app: the iPhone clock and battery stay white, so keep a dark band behind them. */
+/* Home-screen app. Normally iOS colours the clock and battery strip itself (theme-color, see apply-mobile.js) and the page starts below it,
+   so this band has no height. A shortcut added before 2026-12-19 can keep the old style, where the clock is always white and lies
+   on top of the page: only then does the dark band show, so the clock stays readable. */
 @media (display-mode: standalone) {
   html.m.m-light .header { box-shadow: inset 0 calc(var(--m-safe-t)) 0 #000; }
 }
@@ -3904,6 +3907,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   if (sw) sw.insertAdjacentElement('afterend', themeBtn);
   function setTheme(light, save) {
     document.documentElement.classList.toggle('m-light', light);
+    const tint = document.querySelector('meta[name="theme-color"]'); if (tint) tint.content = light ? '#ffffff' : '#000000';   // the strip with the clock and battery
     BaseChart.defaults.borderColor = light ? 'rgba(17,19,24,0.08)' : 'rgba(255,255,255,0.06)';
     themeBtn.innerHTML = light ? MOON : SUN;
     themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
@@ -4127,7 +4131,30 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   // Post detail sheet
   const sheetBg = mk('div', 'm-sheet-bg'), sheet = mk('div', 'm-sheet');
   document.body.appendChild(sheetBg); document.body.appendChild(sheet);
-  const closeSheet = () => { sheet.classList.remove('on'); sheetBg.classList.remove('on'); };
+  const closeSheet = () => { sheet.classList.remove('on'); sheetBg.classList.remove('on'); holdPage(); };
+  const showSheet = () => { sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on'); holdPage(); };
+  // While a panel or an "i" explanation is open, the page behind it stays still: only the panel itself scrolls.
+  // Hiding the overflow is not enough on every iPhone, so drags that would move the page are stopped too.
+  const openPanel = () => document.querySelector('.info-bubble.visible') || (sheet.classList.contains('on') ? sheet : null);
+  let held = false, tx = 0, ty = 0;
+  const onStart = e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+  const onMove = e => {
+    const p = openPanel(); if (!p || e.touches.length > 1 || !e.cancelable) return;
+    const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    if (p.contains(e.target)) {
+      if (Math.abs(dx) > Math.abs(dy)) return;                       // sideways rows inside the panel
+      const left = p.scrollHeight - p.clientHeight - p.scrollTop;    // what is left to scroll below
+      if (dy > 0 ? p.scrollTop > 0 : left > 1) return;
+    }
+    e.preventDefault();
+  };
+  function holdPage() {
+    const on = !!openPanel(); if (on === held) return; held = on;
+    document.documentElement.classList.toggle('m-hold-page', on);
+    const f = on ? 'addEventListener' : 'removeEventListener';
+    document[f]('touchstart', onStart, { passive: true, capture: true }); document[f]('touchmove', onMove, { passive: false, capture: true });
+  }
+  new MutationObserver(holdPage).observe(document.body, { childList: true });   // "i" explanations are added to and removed from the page
   sheetBg.addEventListener('click', closeSheet);
   (function () { // swipe down to close
     let y0 = null;
@@ -4141,7 +4168,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     onPick = done;
     sheet.innerHTML = `<div class="m-grab"></div><h3>${title}</h3>${top || ''}` + groups.filter(g => g.rows.length).map(g => `${g.t ? `<div class="m-sheet-sec">${g.t}</div>` : ''}<div class="m-list">${g.rows.map(r =>
       `<button data-pick="${esc(r.k)}"${r.k === current ? ' class="on" aria-current="true"' : ''}><span>${r.l}</span>${r.r ? `<em>${r.r}</em>` : ''}</button>`).join('')}</div>`).join('');
-    sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on');
+    showSheet();
   }
   sheet.addEventListener('click', e => { const t = e.target.closest('[data-br]'); if (t) { M.br = t.dataset.br; browse(); return; } const b = e.target.closest('[data-pick]'); if (b && onPick) { closeSheet(); onPick(b.dataset.pick); } });
   const SORTS = [
@@ -4168,7 +4195,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       <div class="m-sheet-sec">Highest share of ${VW} from ${nm}</div>` +
       (rows.length ? rows.map(r => `<div class="m-post m-cp" data-post="${esc(r.p.videoId)}">${thumb(r.p, 'm-thumb m-thumb-sm')}<div class="m-post-main"><div class="m-post-t">${esc(titleOf(r.p))}</div><div class="m-post-d">${dShort(r.p.date)} · ${K(r.p.views)} views</div></div><div class="m-post-v"><b>${P(r.s)}</b><span>${K(r.s * r.v)} ${VW}</span></div></div>`).join('') : `<div class="m-sig-b">No ${W.posts} to show for this period.</div>`) +
       `<div class="m-rpm-n">This is where the ${VW} are, not what the video is about. To find videos about a country, use the search in ${IS_YT ? 'Shorts' : 'Posts'}.${floor ? ` The smallest quarter of ${W.posts} is left out.` : ''}${!IS_YT && c !== 'RC' && seen.length < all.length ? ` TikTok names only each post's top 10 countries: ${nm} ${seen.length === 1 ? 'is named on 1 post' : `is named on ${seen.length}`} of ${all.length}.` : ''}</div>`;
-    sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on');
+    showSheet();
   }
 
   // ── Search ──
@@ -5009,7 +5036,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       <h3>${esc(titleOf(p))}</h3>
       <div class="m-sheet-meta">${when(p)}${p.url ? `<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${W.open}</a>` : ''}</div></div></div>
 ${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profile}${retRow}${audRow}`;
-    sheet.scrollTop = 0; sheetBg.classList.add('on'); sheet.classList.add('on');
+    showSheet();
     const cb = $('m-curve-b');
     if (cb) cb.addEventListener('click', () => {
       const open = cb.getAttribute('aria-expanded') !== 'true'; cb.setAttribute('aria-expanded', open); cb.firstChild.textContent = open ? 'Hide the curve' : 'See the full curve'; $('m-curve').hidden = !open;
