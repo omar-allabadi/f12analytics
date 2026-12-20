@@ -2534,6 +2534,14 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   html.m.m-light .header { box-shadow: inset 0 calc(var(--m-safe-t)) 0 #000; }
 }
 }
+
+/* Live numbers (near-live job, 2026-12-19) */
+html.m .m-live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff3b5c; margin-right: 5px; vertical-align: 1px; animation: m-live-pulse 2s ease-in-out infinite; }
+@keyframes m-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { html.m .m-live-dot { animation: none; } }
+html.m #m-live-label small { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 12px; }
+html.m .m-live-line { margin: 12px 0 2px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 59, 92, 0.09); font-size: 13.5px; line-height: 1.45; }
+html.m .m-live-line small { color: var(--muted); font-size: 12px; }
 </style>
 <script id="f12-mobile-js">
 /* ══════════════════════════════════════════════════════════════════════
@@ -2641,6 +2649,14 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   const country = c => c === 'RC' ? 'Rewards countries' : ({ US: 'United States', GB: 'UK', AE: 'UAE' }[c] || REGION(c) || c);
   const flag = c => /^[A-Z]{2}$/.test(c) && c !== 'RC' ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : '';
   const named = c => (flag(c) ? flag(c) + ' ' : '') + country(c);
+  // Live numbers (live.json, pushed by the Mac's near-live job, tiktok-scraper/live-numbers/): the latest views, likes and
+  // comments of recent posts, read when the page opens, when it comes back on screen and every 5 minutes while open.
+  // Display only: rankings, ratios, charts and every other number keep the 5:00am data, so nothing mixes the two.
+  const LIVE = { at: null, byId: {}, list: [] };
+  const LIVE_URL = typeof window.F12_LIVE_URL === 'string' ? window.F12_LIVE_URL : 'live.json';
+  const clock = t => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const ago = t => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 60 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+  const liveOf = id => LIVE.byId[String(id)] || null;
   // The curve by second. YouTube reports 100 points along the video: read between them.
   function atSec(id, dur_, s) {
     if (!IS_YT) { const r = (audOf(id) || {}).r; return r && s < r.length ? r[s] / 100 : null; }
@@ -2864,6 +2880,8 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     const s = scr.home;
     s.appendChild(mk('div', '', `<div class="m-h1">False 12 Plus</div><div class="m-sub" data-msub></div>`));
     s.appendChild(mk('div', 'm-hero', '')).id = 'm-hero';
+    const ll = s.appendChild(mk('div', 'm-label', '<span><i class="m-live-dot"></i>Live</span><small id="m-live-at"></small>')); ll.id = 'm-live-label'; ll.style.display = 'none';
+    s.appendChild(mk('div', '', '')).id = 'm-live';
     label(s, 'What stands out');
     s.appendChild(mk('div', '', '')).id = 'm-signals';
     label(s, 'Pulse');
@@ -3262,6 +3280,54 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     // Top posts
     const top = postsInPeriod().filter(p => p.views != null).sort((a, b) => b.views - a.views).slice(0, 3);
     $('m-top').innerHTML = top.length ? top.map(p => postRow(p, postsInPeriod())).join('') : `<div class="m-sig-b">No posts in this period.</div>`;
+    safe(renderLive);
+  }
+
+  // ── LIVE (Home): posts from the last 48 hours, newest first, with their latest reading ──
+  function takeLive(d) {
+    const part = IS_YT ? d.youtube : d.tiktok, src = part ? (IS_YT ? part.shorts : part.posts) || [] : [];
+    const byId = {}, list = [];
+    src.forEach(x => {
+      const a = (x.r || [])[0], b = (x.r || [])[1];
+      const o = { id: String(x.id), at: a ? a[0] : null, views: a ? num(a[1]) : null, likes: a ? num(a[2]) : null, comments: a ? num(a[3]) : null,
+        prevAt: b ? b[0] : null, prevViews: b ? num(b[1]) : null, postedAt: x.liveAt || x.publishedAt || null, scheduled: x.status === 140, caption: x.caption || x.title || null };
+      byId[o.id] = o; list.push(o);
+    });
+    LIVE.at = part && part.updated || null; LIVE.byId = byId; LIVE.list = list;
+  }
+  let liveSig = '';
+  function loadLive() {
+    if (!window.fetch || location.protocol === 'file:') return;
+    fetch(LIVE_URL + (LIVE_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : null).then(t => {
+        if (!t || t === liveSig) return;
+        takeLive(JSON.parse(t)); liveSig = t;
+        if (sheet.classList.contains('on')) safe(renderLive); else renderScreen();   // never redraw under an open panel
+      }).catch(() => {});
+  }
+  function renderLive() {
+    const box = $('m-live'), lab = $('m-live-label'); if (!box || !lab) return;
+    const now = Date.now();
+    // Only posts that are live and have been read; scheduled posts appear once they're up (Omar, 2026-12-19).
+    const rows = LIVE.list.filter(x => x.postedAt && x.views != null && !x.scheduled && Date.parse(x.postedAt) <= now && now - Date.parse(x.postedAt) < 48 * 3600e3)
+      .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt)).slice(0, 4);
+    const show = !!LIVE.at && rows.length > 0;
+    lab.style.display = box.style.display = show ? '' : 'none';
+    if (!show) return;
+    const today = new Date().toDateString() === new Date(LIVE.at).toDateString();
+    $('m-live-at').textContent = (now - Date.parse(LIVE.at) > 3 * 3600e3 ? 'last checked ' : 'updated ') + (today ? '' : 'yesterday ') + clock(LIVE.at);
+    box.innerHTML = rows.map(x => {
+      const raw = ALL_POSTS.find(q => String(q.videoId) === x.id), e = raw ? enrich(raw) : null;
+      const title = e ? titleOf(e) : x.caption ? cleanTitle(x.caption) : 'New ' + W.post;
+      const gain = x.prevViews != null && x.views != null ? x.views - x.prevViews : null;
+      const tags = [
+        gain != null ? `<span class="m-tag${gain > 0 ? ' g' : ''}">+${K(gain)} since ${clock(x.prevAt)}</span>` : '',
+        x.likes != null ? `<span class="m-tag">${K(x.likes)} likes</span>` : '', x.comments != null ? `<span class="m-tag">${K(x.comments)} comments</span>` : ''].join('');
+      return `<div class="m-post m-live-post" data-post="${esc(x.id)}" data-live="1">${thumb({ videoId: x.id }, 'm-thumb')}<div class="m-post-main">
+        <div class="m-post-top"><div class="m-post-t">${esc(title)}</div><div class="m-post-v"><b>${K(x.views)}</b><span>views now</span></div></div>
+        <div class="m-post-d">Posted ${ago(x.postedAt)}${x.at ? ' · read ' + clock(x.at) : ''}</div>
+        <div class="m-post-tags">${tags}</div></div></div>`;
+    }).join('');
   }
 
   function spark(canvas, data, color) {
@@ -3734,6 +3800,11 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
   // Thumbnail box: the image covers a placeholder; if the file is missing the image removes itself.
   const thumb = (p, cls) => `<div class="${cls}">${p.videoId ? `<img src="${esc(THUMB_BASE + p.videoId)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>`;
 
+  // Views in a post row: the live count, marked, when the near-live job has a newer one; otherwise the 5:00am count.
+  function liveViews(p) {
+    const L = liveOf(p.videoId);
+    return L && L.views != null && L.views >= (p.views || 0) ? `<b>${K(L.views)}</b><span><i class="m-live-dot"></i>live</span>` : `<b>${K(p.views)}</b><span>views</span>`;
+  }
   function postRow(p, set) {
     const tag = (k, text) => { const r = pctRank(p[k], set.map(x => x[k])); const c = r == null ? '' : (r >= 0.75 ? ' g' : (r <= 0.25 ? ' r' : '')); return `<span class="m-tag${c}">${text}</span>`; };
     const here = M.cur === 'content', sv = here && /^at\d+$/.test(M.sort) ? p[M.sort] : null;
@@ -3752,7 +3823,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
     return `<div class="m-post" data-post="${esc(p.videoId)}">
       ${thumb(p, 'm-thumb')}
       <div class="m-post-main">
-        <div class="m-post-top"><div class="m-post-t">${esc(titleOf(p))}</div><div class="m-post-v"><b>${K(p.views)}</b><span>views</span></div></div>
+        <div class="m-post-top"><div class="m-post-t">${esc(titleOf(p))}</div><div class="m-post-v">${liveViews(p)}</div></div>
         <div class="m-post-d">${when(p)}</div>
         <div class="m-post-tags${p.qualShare != null ? ' m-tags5' : ''}">${tags}</div>
       </div></div>`;
@@ -3802,6 +3873,11 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
           y: { beginAtZero: true, grid: { color: grid }, ticks: { maxTicksLimit: 4, font: { size: 10 }, callback: v => v + '%' } } } } });
   }
 
+  function liveLine(p) {
+    const L = liveOf(p.videoId);
+    if (!L || L.views == null) return '';
+    return `<div class="m-live-line"><i class="m-live-dot"></i>Live at ${clock(L.at)}: <b>${K(L.views)}</b> views · ${K(L.likes)} likes · ${K(L.comments)} comments<br><small>Everything else here is from the morning update.</small></div>`;
+  }
   function openPost(id) {
     const set = postsInPeriod();
     let p = set.find(x => String(x.videoId) === String(id));
@@ -3920,7 +3996,7 @@ html.m.m-light .chart-modal-overlay { background: rgba(255,255,255,0.7); }
       <div class="m-sheet-head">${thumb(p, 'm-thumb m-thumb-lg')}<div>
       <h3>${esc(titleOf(p))}</h3>
       <div class="m-sheet-meta">${when(p)}${p.url ? `<br><a href="${esc(p.url)}" target="_blank" rel="noopener">${W.open}</a>` : ''}</div></div></div>
-${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profile}${retRow}${audRow}`;
+${liveLine(p)}${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profile}${retRow}${audRow}`;
     showSheet();
     const cb = $('m-curve-b');
     if (cb) cb.addEventListener('click', () => {
@@ -3935,7 +4011,14 @@ ${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profil
     const gb = e.target.closest('[data-geo]');
     if (gb) { M.geo = gb.dataset.geo; if (gb.closest('#m-pgeo')) $('m-pgeo').innerHTML = M.panelGeo(); else renderAudience(); return; }
     const cr = e.target.closest('[data-country]'); if (cr) { openCountry(cr.dataset.country); return; }
-    const post = e.target.closest('.m-post'); if (post) { openPost(post.dataset.post); return; }
+    const post = e.target.closest('.m-post');
+    if (post) {
+      // A brand-new post that the page doesn't have yet (posted after the morning update): open it on TikTok / YouTube.
+      if (post.dataset.live && !ALL_POSTS.some(q => String(q.videoId) === post.dataset.post)) {
+        window.open(IS_YT ? 'https://www.youtube.com/shorts/' + post.dataset.post : 'https://www.tiktok.com/@f12plus/video/' + post.dataset.post, '_blank', 'noopener'); return;
+      }
+      openPost(post.dataset.post); return;
+    }
     const g = e.target.closest('[data-go]');
     if (g && scr[g.dataset.go]) {
       if (g.dataset.sort) { if (M.q) setFind(null); setSort(g.dataset.sort); }
@@ -3962,6 +4045,11 @@ ${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${bwRow}${profil
   }
   const h = location.hash.slice(1);
   if (M.cur !== (back && back.m && back.m.cur) || !scr[M.cur].classList.contains('on')) go(scr[h] || h === 'insights' ? h : 'home');
+  // The TEST dashboard opened as a local file can't fetch: build-test.js puts the Mac's live.json into the page instead.
+  if (window.F12_LIVE_DATA) safe(() => { takeLive(window.F12_LIVE_DATA); if (M.cur === 'home') renderLive(); });
+  safe(loadLive);
+  setInterval(() => { if (!document.hidden) safe(loadLive); }, 5 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) safe(loadLive); });
 })();
 </script>
 <!-- %%MOBILE_END%% -->
