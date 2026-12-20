@@ -4472,7 +4472,7 @@ html.m .m-live-cell span { font-size: 11.5px; color: var(--muted); }
       gain != null ? `<span class="m-tag${gain > 0 ? ' g' : ''}">+${K(gain)} since ${clock(x.prevAt)}</span>` : '',
       x.likes != null ? `<span class="m-tag">${K(x.likes)} likes</span>` : '', x.comments != null ? `<span class="m-tag">${K(x.comments)} comments</span>` : ''].join('');
     return `<div class="m-post m-live-post" data-post="${esc(x.id)}" data-live="1">${liveThumb(x, 'm-thumb')}<div class="m-post-main">
-      <div class="m-post-top"><div class="m-post-t">${esc(liveTitle(x))}</div><div class="m-post-v"><b>${K(x.views)}</b><span>views now</span></div></div>
+      <div class="m-post-top"><div class="m-post-t">${esc(liveTitle(x))}</div><div class="m-post-v"><b>${K(x.views)}</b><span><i class="m-live-dot"></i>live</span></div></div>
       <div class="m-post-d">Posted ${ago(x.postedAt)}${x.at ? ' · read ' + clock(x.at) : ''}</div>
       <div class="m-post-tags">${tags}</div></div></div>`;
   }
