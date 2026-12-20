@@ -3678,6 +3678,10 @@ html.m .m-live-dot { display: inline-block; width: 7px; height: 7px; border-radi
 html.m #m-live-label small { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 12px; }
 html.m .m-live-line { margin: 12px 0 2px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 59, 92, 0.09); font-size: 13.5px; line-height: 1.45; }
 html.m .m-live-line small { color: var(--muted); font-size: 12px; }
+html.m .m-live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin: 10px 0 8px; }
+html.m .m-live-cell { text-align: center; }
+html.m .m-live-cell b { display: block; font-size: 17px; }
+html.m .m-live-cell span { font-size: 11.5px; color: var(--muted); }
 </style>
 <script id="f12-mobile-js">
 /* ══════════════════════════════════════════════════════════════════════
@@ -4426,7 +4430,9 @@ html.m .m-live-line small { color: var(--muted); font-size: 12px; }
     src.forEach(x => {
       const a = (x.r || [])[0], b = (x.r || [])[1];
       const o = { id: String(x.id), at: a ? a[0] : null, views: a ? num(a[1]) : null, likes: a ? num(a[2]) : null, comments: a ? num(a[3]) : null,
-        prevAt: b ? b[0] : null, prevViews: b ? num(b[1]) : null, postedAt: x.liveAt || x.publishedAt || null, scheduled: x.status === 140, caption: x.caption || x.title || null };
+        shares: a && !IS_YT ? num(a[4]) : null, saves: a && !IS_YT ? num(a[5]) : null,
+        prevAt: b ? b[0] : null, prevViews: b ? num(b[1]) : null, postedAt: x.liveAt || x.publishedAt || null, scheduled: x.status === 140,
+        caption: x.caption || x.title || null, cover: typeof x.cover === 'string' && /^https:\/\//.test(x.cover) ? x.cover : null };
       byId[o.id] = o; list.push(o);
     });
     LIVE.at = part && part.updated || null; LIVE.byId = byId; LIVE.list = list;
@@ -4441,29 +4447,59 @@ html.m .m-live-line small { color: var(--muted); font-size: 12px; }
         if (sheet.classList.contains('on')) safe(renderLive); else renderScreen();   // never redraw under an open panel
       }).catch(() => {});
   }
+  const inPage = id => ALL_POSTS.find(q => String(q.videoId) === String(id)) || null;
+  // Posts with a live reading that are live, under 48 hours old and not older than the morning update's own numbers.
+  function liveRows() {
+    const now = Date.now();
+    // Scheduled posts appear once they're up (Omar, 2026-12-19). A reading older than the morning update (e.g. 1am,
+    // before the 5:00am run) would show fewer views than the page itself: left out.
+    return LIVE.list.filter(x => x.postedAt && x.views != null && !x.scheduled && Date.parse(x.postedAt) <= now && now - Date.parse(x.postedAt) < 48 * 3600e3)
+      .filter(x => { const raw = inPage(x.id); return !raw || raw.views == null || x.views >= raw.views; })
+      .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));
+  }
+  const liveTitle = x => { const raw = inPage(x.id); return raw ? titleOf(enrich(raw)) : x.caption ? cleanTitle(x.caption) : 'New ' + W.post; };
+  const liveLink = id => IS_YT ? 'https://www.youtube.com/shorts/' + id : 'https://www.tiktok.com/@f12plus/video/' + id;
+  // Thumbnail of a post the page doesn't have yet: YouTube's public image (as the desktop page uses), or TikTok's own
+  // cover link, which the live file carries fresh after every visit (TikTok's links expire after a day or two).
+  function liveThumb(x, cls) {
+    if (inPage(x.id)) return thumb({ videoId: x.id }, cls);
+    const src = IS_YT ? 'https://i.ytimg.com/vi/' + encodeURIComponent(x.id) + '/hqdefault.jpg' : x.cover;
+    return `<div class="${cls}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
+  }
+  function liveRow(x) {
+    const gain = x.prevViews != null && x.views != null ? x.views - x.prevViews : null;
+    const tags = [
+      gain != null ? `<span class="m-tag${gain > 0 ? ' g' : ''}">+${K(gain)} since ${clock(x.prevAt)}</span>` : '',
+      x.likes != null ? `<span class="m-tag">${K(x.likes)} likes</span>` : '', x.comments != null ? `<span class="m-tag">${K(x.comments)} comments</span>` : ''].join('');
+    return `<div class="m-post m-live-post" data-post="${esc(x.id)}" data-live="1">${liveThumb(x, 'm-thumb')}<div class="m-post-main">
+      <div class="m-post-top"><div class="m-post-t">${esc(liveTitle(x))}</div><div class="m-post-v"><b>${K(x.views)}</b><span>views now</span></div></div>
+      <div class="m-post-d">Posted ${ago(x.postedAt)}${x.at ? ' · read ' + clock(x.at) : ''}</div>
+      <div class="m-post-tags">${tags}</div></div></div>`;
+  }
   function renderLive() {
     const box = $('m-live'), lab = $('m-live-label'); if (!box || !lab) return;
-    const now = Date.now();
-    // Only posts that are live and have been read; scheduled posts appear once they're up (Omar, 2026-12-19).
-    const rows = LIVE.list.filter(x => x.postedAt && x.views != null && !x.scheduled && Date.parse(x.postedAt) <= now && now - Date.parse(x.postedAt) < 48 * 3600e3)
-      .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt)).slice(0, 4);
-    const show = !!LIVE.at && rows.length > 0;
-    lab.style.display = box.style.display = show ? '' : 'none';
-    if (!show) return;
-    const today = new Date().toDateString() === new Date(LIVE.at).toDateString();
+    const rows = LIVE.at ? liveRows().slice(0, 4) : [];
+    lab.style.display = box.style.display = rows.length ? '' : 'none';
+    if (!rows.length) return;
+    const now = Date.now(), today = new Date().toDateString() === new Date(LIVE.at).toDateString();
     $('m-live-at').textContent = (now - Date.parse(LIVE.at) > 3 * 3600e3 ? 'last checked ' : 'updated ') + (today ? '' : 'yesterday ') + clock(LIVE.at);
-    box.innerHTML = rows.map(x => {
-      const raw = ALL_POSTS.find(q => String(q.videoId) === x.id), e = raw ? enrich(raw) : null;
-      const title = e ? titleOf(e) : x.caption ? cleanTitle(x.caption) : 'New ' + W.post;
-      const gain = x.prevViews != null && x.views != null ? x.views - x.prevViews : null;
-      const tags = [
-        gain != null ? `<span class="m-tag${gain > 0 ? ' g' : ''}">+${K(gain)} since ${clock(x.prevAt)}</span>` : '',
-        x.likes != null ? `<span class="m-tag">${K(x.likes)} likes</span>` : '', x.comments != null ? `<span class="m-tag">${K(x.comments)} comments</span>` : ''].join('');
-      return `<div class="m-post m-live-post" data-post="${esc(x.id)}" data-live="1">${thumb({ videoId: x.id }, 'm-thumb')}<div class="m-post-main">
-        <div class="m-post-top"><div class="m-post-t">${esc(title)}</div><div class="m-post-v"><b>${K(x.views)}</b><span>views now</span></div></div>
-        <div class="m-post-d">Posted ${ago(x.postedAt)}${x.at ? ' · read ' + clock(x.at) : ''}</div>
-        <div class="m-post-tags">${tags}</div></div></div>`;
-    }).join('');
+    box.innerHTML = rows.map(liveRow).join('');
+  }
+  // Posts newer than the morning update, for the top of Content → Posts (newest-first view only).
+  const newSinceMorning = () => LIVE.at ? liveRows().filter(x => !inPage(x.id)) : [];
+  // Panel for a post the page doesn't have yet: its live numbers; the rest arrives with the next morning update.
+  function openLivePost(id) {
+    const x = LIVE.byId[String(id)]; if (!x) return;
+    const cell = (label, v) => v == null ? '' : `<div class="m-live-cell"><b>${K(v)}</b><span>${label}</span></div>`;
+    const gain = x.prevViews != null && x.views != null ? x.views - x.prevViews : null;
+    sheet.innerHTML = `<div class="m-grab"></div>
+      <div class="m-sheet-head">${liveThumb(x, 'm-thumb m-thumb-lg')}<div>
+      <h3>${esc(liveTitle(x))}</h3>
+      <div class="m-sheet-meta">Posted ${ago(x.postedAt)} · ${new Date(x.postedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}<br><a href="${esc(liveLink(x.id))}" target="_blank" rel="noopener">${W.open}</a></div></div></div>
+      <div class="m-live-line"><i class="m-live-dot"></i>Live at ${clock(x.at)}${gain != null ? ` · +${K(gain)} views since ${clock(x.prevAt)}` : ''}
+        <div class="m-live-grid">${cell('views', x.views)}${cell('likes', x.likes)}${cell('comments', x.comments)}${cell('shares', x.shares)}${cell('saves', x.saves)}</div>
+        <small>New since the morning update. Retention, audience${hasRewards ? ', ' + W.money.toLowerCase() : ''} and the rest appear after the next morning update (5:00 AM).</small></div>`;
+    showSheet();
   }
 
   function spark(canvas, data, color) {
@@ -4975,7 +5011,8 @@ html.m .m-live-line small { color: var(--muted); font-size: 12px; }
     });
     $('m-ctl').innerHTML = `<button data-ctl="sort"><small>Sort</small><span>${sortName()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
     $('m-posts-label').querySelector('span').textContent = `${W.posts[0].toUpperCase() + W.posts.slice(1)} · ${set.length}${set.length < full.length ? ' of ' + full.length : ''}`;
-    $('m-posts').innerHTML = sorted.slice(0, M.shown).map(p => postRow(p, full)).join('') || `<div class="m-sig-b">${M.q ? `No ${W.posts} in this period match.` : `No ${W.posts} in this period.`}</div>`;
+    const fresh = k === 'date' && !M.q ? newSinceMorning() : [];   // posted after the morning update: live numbers only
+    $('m-posts').innerHTML = fresh.map(liveRow).join('') + (sorted.slice(0, M.shown).map(p => postRow(p, full)).join('') || (fresh.length ? '' : `<div class="m-sig-b">${M.q ? `No ${W.posts} in this period match.` : `No ${W.posts} in this period.`}</div>`));
     $('m-posts-more').style.display = sorted.length > M.shown ? '' : 'none';
   }
 
@@ -5149,10 +5186,8 @@ ${liveLine(p)}${rankCard}${icoRow}${rwRow}${qsRow}<div class="m-qs-gap"></div>${
     const cr = e.target.closest('[data-country]'); if (cr) { openCountry(cr.dataset.country); return; }
     const post = e.target.closest('.m-post');
     if (post) {
-      // A brand-new post that the page doesn't have yet (posted after the morning update): open it on TikTok / YouTube.
-      if (post.dataset.live && !ALL_POSTS.some(q => String(q.videoId) === post.dataset.post)) {
-        window.open(IS_YT ? 'https://www.youtube.com/shorts/' + post.dataset.post : 'https://www.tiktok.com/@f12plus/video/' + post.dataset.post, '_blank', 'noopener'); return;
-      }
+      // A brand-new post that the page doesn't have yet (posted after the morning update): its live panel.
+      if (post.dataset.live && !inPage(post.dataset.post)) { openLivePost(post.dataset.post); return; }
       openPost(post.dataset.post); return;
     }
     const g = e.target.closest('[data-go]');
