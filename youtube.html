@@ -2984,11 +2984,11 @@ html.m .m-grow-c { height: 150px; position: relative; }
       <div class="chart-wrap" style="height:210px;"><canvas id="ch-f1kw"></canvas></div>`);
   }
 
-  // Between the running total and the daily bars: does growth speed up from month to month? (YouTube; Omar, 2026-12-29)
+  // Between the running total and the daily bars: does growth speed up from month to month? (Omar, 2026-12-29)
   // One bar carries both numbers: the whole bar is the total at the end of the month, its bright part what that month added.
   // A tap takes the faded part away, so the bright parts stand on the ground and can be compared; another tap brings it back.
   function monthlyCard() {
-    if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-submonth'] = { title: W.fol + ' by month', body: `The whole bar is the number of ${W.fol1} at the end of the month. The bright part is what that month added (gained minus lost); the faded part was already there. Tap the chart to see only what each month added, and tap again to go back. Drag to read a month. Always shows every month (the latest 12), whatever period is picked at the top. In that view, the number under each month is the average added per day. Use it to compare months, because the first and the current month are not complete. The outlined part is where the current month would end if its remaining days go like the ones so far. It is simple arithmetic, not a forecast.` };
+    if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-submonth'] = { title: W.fol + ' by month', body: `The whole bar is the number of ${W.fol1} at the end of the month. The bright part is what that month added (gained minus lost); the faded part was already there. Tap the chart to see only what each month added, and tap again to go back. Drag to read a month. Always shows every month (the latest 12), whatever period is picked at the top. In that view, the number under each month is the average added per day. Use it to compare months, because the current month is not complete${IS_YT ? ', and neither is the first' : ''}. The outlined part is roughly where the current month ends if it goes on like this (the average of the month so far and the last 7 days). It is simple arithmetic, not a forecast.` };
     return mk('div', 'chart-card', `<div class="chart-card-title">${W.fol} by month <button class="info-btn" onclick="showInfo('m-submonth',event)" title="What is this?">i</button></div>
       <div class="chart-wrap" style="height:210px;"><canvas id="ch-sub-month"></canvas></div><div class="m-mo-k" id="m-mo-k"></div>`);
   }
@@ -3048,8 +3048,8 @@ html.m .m-grow-c { height: 150px; position: relative; }
     head(s, 'Growth');
     label(s, W.fol); put(s, $('kpi-growth'));
     {
-      // One followers / subscribers chart: running total, per month (YouTube), or per day (YouTube: gained vs lost).
-      const box = mk('div', 'm-flip'), cards = IS_YT ? [cardOf('ch-subs'), monthlyCard(), cardOf('ch-gainlost')] : [cardOf('ch-followers'), cardOf('ch-fc')], names = IS_YT ? ['Total', 'Per month', 'Per day'] : ['Total', 'Per day'];
+      // One followers / subscribers chart: running total, per month, or per day (YouTube: gained vs lost).
+      const box = mk('div', 'm-flip'), cards = [cardOf(IS_YT ? 'ch-subs' : 'ch-followers'), monthlyCard(), cardOf(IS_YT ? 'ch-gainlost' : 'ch-fc')], names = ['Total', 'Per month', 'Per day'];
       cards.forEach((c, i) => { if (!c) return; c.classList.toggle('on', !i);
         const tg = mk('div', 'm-rpm-chips m-flip-t', names.map((x, k) => `<button class="m-rpm-chip${k === i ? ' on' : ''}" data-flip="${k}">${x}</button>`).join(''));
         const title = c.querySelector('.chart-card-title'); if (title) title.insertAdjacentElement('afterend', tg); box.appendChild(c); });
@@ -3891,22 +3891,25 @@ html.m .m-grow-c { height: 150px; position: relative; }
     if (!rows.length) return;
     const by = {}; rows.forEach(r => { const m = r.date.slice(0, 7); (by[m] = by[m] || []).push(r); });
     const size = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), name = (m, o) => new Date(m + '-01T00:00:00Z').toLocaleString('en-US', Object.assign({ timeZone: 'UTC' }, o));
-    // Totals: the daily changes added up. What YouTube's own count says beyond that was there before the first day; a small gap is its rounding.
-    const last = rows[rows.length - 1].followers, gap = last == null ? 0 : last - total(rows.map(r => r.followerChange)), before = Math.abs(gap) <= Math.max(50, (last || 0) * 0.02) ? 0 : gap;
+    // Totals: the daily changes added up. What YouTube's own count says beyond that was there before the first day; a small gap is its rounding (TikTok's count is exact).
+    const last = rows[rows.length - 1].followers, gap = last == null ? 0 : last - total(rows.map(r => r.followerChange)), before = IS_YT && Math.abs(gap) <= Math.max(50, (last || 0) * 0.02) ? 0 : gap;
     let sum = before;
+    // Where the current month ends: its remaining days at the average of two paces, the month so far and the last 7 days. Tried on all past
+    // months (2026-12-29): as close as any other simple way, and not carried away by a burst early in the month. null if it would not grow.
+    const week = mean(rows.slice(-7).map(r => r.followerChange)), ahead = (net, n, all) => { const v = net + (net / n + week) / 2 * (all - n), u = Math.abs(v) >= 1e4 ? 100 : 10; return v > net && net > 0 ? Math.max(net, Math.round(v / u) * u) : null; };
     const all = Object.keys(by).sort().map((m, i, a) => { const d = by[m], net = total(d.map(r => r.followerChange)), had = sum, open = i === a.length - 1 && d[d.length - 1].date.slice(8) < size(m); sum += net;
-      return { m, net, had, total: sum, days: d.length, rate: net / d.length, from: d[0].date.slice(8) !== '01' ? d[0].date : null, till: d[d.length - 1].date, open, end: open && d.length >= 5 && net > 0 ? Math.round(net / d.length * size(m)) : null }; });
+      return { m, net, had, total: sum, days: d.length, rate: net / d.length, from: d[0].date.slice(8) !== '01' ? d[0].date : null, till: d[d.length - 1].date, open, end: open && d.length >= 5 ? ahead(net, d.length, size(m)) : null }; });
     all.forEach((x, i) => { x.prev = all[i - 1]; });
     const ms = all.slice(-12), abs = v => Math.abs(Math.round(v)).toLocaleString('en-US'), num = v => (v < 0 ? '−' : '+') + abs(v), day = v => Math.abs(v) < 10 ? v.toFixed(1) : String(Math.round(v));
     const versus = x => { const b = x.prev; if (!b || b.rate <= 0) return ''; const r = x.rate / b.rate, of = `${name(b.m, { month: 'long' })}'s ${day(b.rate)}`;
-      return r >= 2 ? `${r.toFixed(1)}× ${of}` : Math.abs(r - 1) < 0.005 ? `same as ${of}` : `${Math.round(Math.abs(r - 1) * 100)}% ${r > 1 ? 'above' : 'below'} ${of}`; };
+      return r >= 10 ? `up from ${of}` : r >= 2 ? `${r.toFixed(1)}× ${of}` : Math.abs(r - 1) < 0.025 ? `about the same as ${of}` : `${Math.round(Math.abs(r - 1) * 100)}% ${r > 1 ? 'above' : 'below'} ${of}`; };
     const many = ms.length > 6;      // more than half a year: shorter labels, or they run into each other
     const whole = () => M.moView !== 'net', G = 'rgba(62,207,142,0.8)', C = 'rgba(240,112,96,0.75)';
     // A month that lost subscribers: the total is the faded part, and the lost ones stand on it in red.
     const base = () => ms.map(x => whole() ? Math.min(x.had, x.total) : 0), added = () => ms.map(x => whole() ? Math.abs(x.net) : x.net);
     // Growth numbers (per month, per day) appear in the growth view only, one tap away (Omar). The empty line keeps the chart the same height.
-    const names = () => ms.map(x => [name(x.m, { month: 'short' }), whole() ? '' : day(x.rate) + (many ? '' : '/day')]);
-    const key = () => { const k = $('m-mo-k'); if (k) k.innerHTML = whole() ? `<span><i class="n"></i>Added that month</span><span><i class="h"></i>Already there</span><em>Tap: growth only</em>` : `<span><i class="n"></i>Added that month</span><em>Tap: add the total</em>`; };
+    const names = () => ms.map(x => [name(x.m, { month: many && innerWidth < 370 ? 'narrow' : 'short' }), whole() ? '' : day(x.rate) + (many ? '' : '/day')]);
+    const key = () => { const k = $('m-mo-k'); if (k) k.innerHTML = whole() ? `<span><i class="n"></i>Added that month</span><span><i class="h"></i>Already there</span><em>Tap: growth only</em>` : `<span><i class="n"></i>Added that month</span>${many ? '<span>Below: per day</span>' : ''}<em>Tap: add the total</em>`; };
     key(); $('m-mo-k').onclick = e => { const c = BaseChart.getChart($('ch-sub-month')); if (c && e.target.closest('em')) TAP['ch-sub-month'](c); };
     TAP['ch-sub-month'] = ch => {
       M.moView = whole() ? 'net' : 'all'; key();
@@ -3924,9 +3927,9 @@ html.m .m-grow-c { height: 150px; position: relative; }
       options: { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { top: 16, right: 7 } }, interaction: { mode: 'index', intersect: false },
         plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 1, callbacks: {
           title: it => { const x = ms[it[0].dataIndex]; if (whole()) return x.open ? dShort(x.till) + ', month so far' : 'End of ' + name(x.m, { month: 'long', year: 'numeric' });
-            return x.open ? `${dShort(by[x.m][0].date)}–${+x.till.slice(8)}` + (x.end ? ` · on pace for ${num(x.end)}` : ' · month so far') : name(x.m, { month: 'long', year: 'numeric' }) + (x.from ? ` · from ${dShort(x.from)}` : ''); },
+            return x.open ? `${dShort(by[x.m][0].date)}–${+x.till.slice(8)}` + (x.end ? ` · on pace for about ${num(x.end)}` : ' · month so far') : name(x.m, { month: 'long', year: 'numeric' }) + (x.from ? ` · from ${dShort(x.from)}` : ''); },
           label: c => { const x = ms[c.dataIndex]; return whole() ? `${W.fol1}: ${abs(x.total)}` : `net ${W.fol1}: ${num(x.net)}`; },
-          afterBody: it => { const x = ms[it[0].dataIndex], v = versus(x); return whole() ? (x.end ? `On pace for ${abs(x.had + x.end)} by ${name(x.m, { month: 'short' })} ${size(x.m)}` : '') : `${day(x.rate)} a day${v ? ', ' + v : ''}`; } } } },
+          afterBody: it => { const x = ms[it[0].dataIndex], v = versus(x); return whole() ? (x.end ? `On pace for about ${abs(x.had + x.end >= 1e4 ? Math.round((x.had + x.end) / 100) * 100 : Math.round((x.had + x.end) / 10) * 10)} by ${name(x.m, { month: 'short' })} ${size(x.m)}` : '') : `${day(x.rate)} a day${v ? ', ' + v : ''}`; } } } },
         scales: { x: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0 } }, y: { stacked: true, beginAtZero: true, ticks: { callback: v => (+v).toLocaleString('en-US') } } } },
       plugins: [{ id: 'mMonthValues', afterDatasetsDraw(ch) {
         const c = ch.ctx, a = ch.getDatasetMeta(1).data, b = ch.getDatasetMeta(2).data, w = whole(), ink = isLight() ? LIGHT_INK : '#f0f1f3', put = (t, x, y) => c.fillText(t, x, y); c.save(); c.textAlign = 'center'; c.fillStyle = ink;
