@@ -3431,7 +3431,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     if (w != null) {
       const T = threeSec(), B = T.bands, k = bandOf(w), me = B[k], P = v => Math.round(v * 100) + '%';
       h += `<div class="m-three"><div class="m-three-h"><b class="${['r', 'b', 'g'][k] || ''}">${P(w)}</b> still watching at 3 seconds</div>`
-        + (me ? `<div class="m-three-s">${me.hit} of ${me.n} recent posts in this range reached 100K views.</div>`
+        + (me ? `<div class="m-three-s">${me.hit} of ${me.n} recent posts in this range${me.n >= 10 ? ` (${Math.round(100 * me.hit / me.n)}%)` : ''} reached 100K views.</div>`
           + B.map(b => `<div class="m-three-r${b === me ? ' on' : ''}"><span>${b.l}</span><i><em style="width:${b.n ? (100 * b.hit / b.n).toFixed(1) : 0}%"></em></i><small>${b.hit} of ${b.n}</small></div>`).join('')
           + `<div class="m-qs-n">The turning point is now ${P(T.at)}: from there, a post is more likely than not to reach 100K.${T.before != null ? ` A month ago: ${P(T.before)}.` : ''} Recalculated every morning from the last 90 days. A pattern, not a guarantee.</div>`
           : '<div class="m-qs-n">Not enough recent posts to say what this means for reaching 100K.</div>') + '</div>';
