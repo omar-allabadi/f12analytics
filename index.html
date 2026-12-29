@@ -3706,6 +3706,7 @@ html.m .m-read small + small { min-height: 0; } html.m .m-read.two small + small
   /* The same above the page's own charts. */
 html.m .m-read-c { position: relative; margin: 8px 0 10px; } html.m .m-read-c button { position: absolute; right: 0; top: -7px; min-height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border2); background: var(--surface2); color: var(--blue); font-family: var(--sans); font-size: 12.5px; } html.m .m-read-c button::after { content: ''; position: absolute; inset: -8px -6px; } html.m .m-read-c button[hidden] { display: none; }
 html.m .chart-wrap canvas, html.m .chart-modal-canvas-wrap canvas { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.m .m-mo-k { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; font-size: 11.5px; color: var(--muted); } html.m .m-mo-k i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: rgba(62,207,142,0.8); } html.m .m-mo-k i.h { background: rgba(62,207,142,0.2); } html.m .m-mo-k em { font-style: normal; margin-left: auto; color: var(--blue); } @media (max-width: 360px) { html.m .m-mo-k em { flex-basis: 100%; } }
 html.m .chart-modal-header .m-read-c { flex: 1; min-width: 0; margin: 0 14px 0 22px; } html.m .chart-modal-header .m-read-c button { top: 0; } html.m .chart-modal-header .chart-modal-title { flex: none; } html.m .chart-modal-header .m-read-c b { font-size: 19px; }
 html.m .m-ret #m-curve .m-read { margin-top: 14px; } html.m .m-ret #m-curve .m-ret-c { margin-top: 8px; }
 html.m .m-grow-c canvas, html.m .m-ret-c canvas { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -3929,13 +3930,14 @@ html.m .m-grow-c { height: 150px; position: relative; }
   function scrub(ch, read, opts) {
     const cv = ch.canvas; cv.$scrub = Object.assign({ ch, read }, opts); read();
     if (cv.$listens) return; cv.$listens = true;
-    let finger = null;
+    let finger = null, from = null;
     const show = e => { const s = cv.$scrub, a = s && s.ch.chartArea; if (!a || !s.ch.ctx) return; const r = cv.getBoundingClientRect();
       const m = s.read(Math.max(a.left, Math.min(a.right, e.clientX - r.left)), Math.max(a.top, Math.min(a.bottom, e.clientY - r.top))); if (m) { s.ch.$scrub = m; s.ch.draw(); } };
     const done = () => { finger = null; const s = cv.$scrub; if (!s || !s.ch.$scrub || s.keep) return; s.ch.$scrub = null; s.read(); if (s.ch.ctx) s.ch.draw(); };
-    cv.addEventListener('pointerdown', e => { finger = e.pointerId; try { cv.setPointerCapture(finger); } catch (x) {} show(e); });
+    cv.addEventListener('pointerdown', e => { from = { x: e.clientX, y: e.clientY, t: Date.now() }; finger = e.pointerId; try { cv.setPointerCapture(finger); } catch (x) {} show(e); });
     cv.addEventListener('pointermove', e => { if (e.pointerId === finger || e.pointerType === 'mouse') show(e); });
-    cv.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') finger = null; else done(); });
+    cv.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') finger = null; else done();
+      const s = cv.$scrub, tap = from && Date.now() - from.t < 350 && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 9; from = null; if (tap && s && s.tap) { if (s.ch.$scrub) done(); s.tap(s.ch); } });
     ['pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, done));
   }
   const READOUT = '<b></b><span></span><small></small><small></small>', readout = id => `<div class="m-read" id="${id}">${READOUT}</div>`;
@@ -3950,6 +3952,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     'ch-followers': { say: t => [t.v('Followers'), 'followers', t.title] },
     'ch-fc': { say: t => { const v = t.v('Follower change'); return [/^[-−0]/.test(v) ? v : '+' + v, 'followers', t.title]; } },
     'ch-gainlost': { say: t => [t.v('Gained'), 'subscribers gained', dot(t.title, and('lost', t.v('Lost')))] },
+    'ch-sub-month': { main: 'Net', two: true, say: t => [t.all[0].v, t.all[0].l, t.title, t.after] },
     'ch-views-cumulative': { say: t => [t.v('Cumulative views'), 'views in total', t.title] },
     'ch-cumviews': { say: t => [t.v('Cumulative views'), 'views in total', t.title] },
     'ch-views': { say: t => [t.v('Views'), 'views', dot(t.title, and('average', t.v('Avg')), and('engaged', t.v('Engaged views')))] },
@@ -3965,6 +3968,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     'ch-rw-qshare': { two: true, say: t => [t.v('Median video'), 'median video', dot(t.title, t.raw.find(l => /^\d+ (video|Short)/i.test(l))), and('All views together', t.v('All views together'))] },
     'ch-rw-rpm': { main: 'Video', two: true, dots: true, say: t => { const m = /^(.*?) · RPM (\S+)$/.exec(t.raw[0]) || [0, t.raw[0], '—']; return [m[2], 'RPM', t.title, dot(m[1], low(t.raw[1] || ''))]; } },
   };
+  const TAP = {};      // charts where a short tap switches the view
   const CHART_ID = new WeakMap(), CHART_OPEN = new WeakMap();   // by the chart's data, which its full-screen copy shares
   function prepareScrub(cfg, cv) {
     const ds = cfg.data && cfg.data.datasets; if (!ds || !cv) return null;
@@ -4009,7 +4013,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
       const dots = at(best).filter(k => ch.getDatasetMeta(k).type !== 'bar' && !/\((high|low)\)$/.test(D[k].label || '')).sort((a, b) => (a === main) - (b === main))
         .map(k => ({ y: has(k, best).y, c: [D[k].borderColor, D[k].backgroundColor, '#4f8ef7'].find(c => typeof c === 'string' && !/^(transparent|rgba\([^)]*,\s*0\))$/.test(c)) }));
       return { x: xOf(best), dots };
-    }, { el, keep: !!open });
+    }, { el, keep: !!open, tap: TAP[id] });
   }
   class MChart extends BaseChart { constructor(item, cfg) {
     const c = tune(cfg); let kind = null; try { sleekLines(c, item && item.id); } catch (e) {} try { kind = prepareScrub(c, item); } catch (e) { console.warn('[mobile]', e); }
@@ -4110,6 +4114,15 @@ html.m .m-grow-c { height: 150px; position: relative; }
       <div class="chart-wrap" style="height:210px;"><canvas id="ch-f1kw"></canvas></div>`);
   }
 
+  // Between the running total and the daily bars: does growth speed up from month to month? (YouTube; Omar, 2026-12-29)
+  // One bar carries both numbers: the whole bar is the total at the end of the month, its bright part what that month added.
+  // A tap takes the faded part away, so the bright parts stand on the ground and can be compared; another tap brings it back.
+  function monthlyCard() {
+    if (typeof TOOLTIPS !== 'undefined') TOOLTIPS['m-submonth'] = { title: W.fol + ' by month', body: `The whole bar is the number of ${W.fol1} at the end of the month. The bright part is what that month added (gained minus lost); the faded part was already there. Tap the chart to see only what each month added, and tap again to go back. Drag to read a month. Always shows every month (the latest 12), whatever period is picked at the top. In that view, the number under each month is the average added per day. Use it to compare months, because the first and the current month are not complete. The outlined part is where the current month would end if its remaining days go like the ones so far. It is simple arithmetic, not a forecast.` };
+    return mk('div', 'chart-card', `<div class="chart-card-title">${W.fol} by month <button class="info-btn" onclick="showInfo('m-submonth',event)" title="What is this?">i</button></div>
+      <div class="chart-wrap" style="height:210px;"><canvas id="ch-sub-month"></canvas></div><div class="m-mo-k" id="m-mo-k"></div>`);
+  }
+
   // ── Build screens ────────────────────────────────────────────────────
   const content = document.querySelector('.content');
   const SCREENS = [
@@ -4165,10 +4178,10 @@ html.m .m-grow-c { height: 150px; position: relative; }
     head(s, 'Growth');
     label(s, W.fol); put(s, $('kpi-growth'));
     {
-      // One followers / subscribers chart: running total, or per day (YouTube: gained vs lost).
-      const box = mk('div', 'm-flip'), cards = IS_YT ? [cardOf('ch-subs'), cardOf('ch-gainlost')] : [cardOf('ch-followers'), cardOf('ch-fc')];
+      // One followers / subscribers chart: running total, per month (YouTube), or per day (YouTube: gained vs lost).
+      const box = mk('div', 'm-flip'), cards = IS_YT ? [cardOf('ch-subs'), monthlyCard(), cardOf('ch-gainlost')] : [cardOf('ch-followers'), cardOf('ch-fc')], names = IS_YT ? ['Total', 'Per month', 'Per day'] : ['Total', 'Per day'];
       cards.forEach((c, i) => { if (!c) return; c.classList.toggle('on', !i);
-        const tg = mk('div', 'm-rpm-chips m-flip-t', ['Total', 'Per day'].map((x, k) => `<button class="m-rpm-chip${k === i ? ' on' : ''}" data-flip="${k}">${x}</button>`).join(''));
+        const tg = mk('div', 'm-rpm-chips m-flip-t', names.map((x, k) => `<button class="m-rpm-chip${k === i ? ' on' : ''}" data-flip="${k}">${x}</button>`).join(''));
         const title = c.querySelector('.chart-card-title'); if (title) title.insertAdjacentElement('afterend', tg); box.appendChild(c); });
       box.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; cards.forEach((c, i) => c && c.classList.toggle('on', i === +b.dataset.flip)); resizeIn(box); });
       s.appendChild(box);
@@ -4447,7 +4460,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     document.querySelectorAll('[data-msub]').forEach(n => { n.textContent = periodLabel() + ' · data through ' + dShort(LAST); });
     const id = M.cur;
     if (id === 'home') { activeTab = 'growth'; safe(renderHome); }
-    else if (id === 'growth') { activeTab = 'growth'; safe(renderGrowth); safe(renderReach); safe(() => trimKpis('kpi-reach')); safe(renderF1kWeekly); }
+    else if (id === 'growth') { activeTab = 'growth'; safe(renderGrowth); safe(renderReach); safe(() => trimKpis('kpi-reach')); safe(renderF1kWeekly); safe(renderMonthly); }
     else if (id === 'content') {
       if (M.pane === 'engagement') {
         activeTab = 'engagement'; safe(renderEngagement); safe(renderEngCompare); safe(renderHold);
@@ -4519,7 +4532,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
       }
     }
     $('m-hero').innerHTML =
-      `<div class="m-hero-card" data-go="growth"><div class="m-hero-l">${W.fol}</div><div class="m-hero-v">${end.followers != null ? K(end.followers) : (gained >= 0 ? '+' : '') + K(gained)}</div>
+      `<div class="m-hero-card" data-go="growth"><div class="m-hero-l">${W.fol}</div><div class="m-hero-v">${IS_YT && YT.subs.length && YT.subs[YT.subs.length - 1].subscribers != null ? K(YT.subs[YT.subs.length - 1].subscribers) : end.followers != null ? K(end.followers) : (gained >= 0 ? '+' : '') + K(gained)}</div>
         <div class="m-hero-d ${gained >= 0 ? 'm-up' : 'm-down'}">${gained >= 0 ? '+' : ''}${K(gained)}</div></div>` +
       `<div class="m-hero-card" data-go="growth"><div class="m-hero-l">Views</div><div class="m-hero-v">${K(views)}</div>
         <div class="m-hero-d ${cls(vDelta)}">${vDelta == null ? 'in period' : signPct(vDelta) + ' vs prior'}</div></div>` + earnHtml;
@@ -4999,6 +5012,57 @@ html.m .m-grow-c { height: 150px; position: relative; }
         plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => { const w = wk[it[0].dataIndex]; return `${dShort(w[0].date)} – ${dShort(w[w.length - 1].date)}`; },
           label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(2)}`, afterBody: it => { const w = wk[it[0].dataIndex]; return `${K(total(w.map(x => x.followerChange)))} ${W.fol1} on ${K(total(w.map(x => x.views)))} views`; } } } },
         scales: { x: { ticks: { maxRotation: 0 } }, y: { beginAtZero: true, ticks: { callback: v => (+v).toFixed(1) } } } } });
+  }
+
+  // ── GROWTH: subscribers by calendar month, total and growth in one chart ──
+  function renderMonthly() {
+    if (!$('ch-sub-month')) return;
+    const start = ALL_DAILY.findIndex(r => r.views || r.followerChange), rows = start < 0 ? [] : ALL_DAILY.slice(start);     // from the first day with anything on it
+    if (!rows.length) return;
+    const by = {}; rows.forEach(r => { const m = r.date.slice(0, 7); (by[m] = by[m] || []).push(r); });
+    const size = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), name = (m, o) => new Date(m + '-01T00:00:00Z').toLocaleString('en-US', Object.assign({ timeZone: 'UTC' }, o));
+    // Totals: the daily changes added up. What YouTube's own count says beyond that was there before the first day; a small gap is its rounding.
+    const last = rows[rows.length - 1].followers, gap = last == null ? 0 : last - total(rows.map(r => r.followerChange)), before = Math.abs(gap) <= Math.max(50, (last || 0) * 0.02) ? 0 : gap;
+    let sum = before;
+    const all = Object.keys(by).sort().map((m, i, a) => { const d = by[m], net = total(d.map(r => r.followerChange)), had = sum, open = i === a.length - 1 && d[d.length - 1].date.slice(8) < size(m); sum += net;
+      return { m, net, had, total: sum, days: d.length, rate: net / d.length, from: d[0].date.slice(8) !== '01' ? d[0].date : null, till: d[d.length - 1].date, open, end: open && d.length >= 5 && net > 0 ? Math.round(net / d.length * size(m)) : null }; });
+    all.forEach((x, i) => { x.prev = all[i - 1]; });
+    const ms = all.slice(-12), abs = v => Math.abs(Math.round(v)).toLocaleString('en-US'), num = v => (v < 0 ? '−' : '+') + abs(v), day = v => Math.abs(v) < 10 ? v.toFixed(1) : String(Math.round(v));
+    const versus = x => { const b = x.prev; if (!b || b.rate <= 0) return ''; const r = x.rate / b.rate, of = `${name(b.m, { month: 'long' })}'s ${day(b.rate)}`;
+      return r >= 2 ? `${r.toFixed(1)}× ${of}` : Math.abs(r - 1) < 0.005 ? `same as ${of}` : `${Math.round(Math.abs(r - 1) * 100)}% ${r > 1 ? 'above' : 'below'} ${of}`; };
+    const many = ms.length > 6;      // more than half a year: shorter labels, or they run into each other
+    const whole = () => M.moView !== 'net', G = 'rgba(62,207,142,0.8)', C = 'rgba(240,112,96,0.75)';
+    // A month that lost subscribers: the total is the faded part, and the lost ones stand on it in red.
+    const base = () => ms.map(x => whole() ? Math.min(x.had, x.total) : 0), added = () => ms.map(x => whole() ? Math.abs(x.net) : x.net);
+    // Growth numbers (per month, per day) appear in the growth view only, one tap away (Omar). The empty line keeps the chart the same height.
+    const names = () => ms.map(x => [name(x.m, { month: 'short' }), whole() ? '' : day(x.rate) + (many ? '' : '/day')]);
+    const key = () => { const k = $('m-mo-k'); if (k) k.innerHTML = whole() ? `<span><i class="n"></i>Added that month</span><span><i class="h"></i>Already there</span><em>Tap: growth only</em>` : `<span><i class="n"></i>Added that month</span><em>Tap: add the total</em>`; };
+    key(); $('m-mo-k').onclick = e => { const c = BaseChart.getChart($('ch-sub-month')); if (c && e.target.closest('em')) TAP['ch-sub-month'](c); };
+    TAP['ch-sub-month'] = ch => {
+      M.moView = whole() ? 'net' : 'all'; key();
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      [ch, BaseChart.getChart($('ch-sub-month'))].filter((c, i, a) => c && a.indexOf(c) === i).forEach(c => {
+        const D = c.data.datasets; D[0].data = base(); D[1].data = added(); c.data.labels = names();
+        c.options.animation = still ? false : { duration: 520, easing: 'easeInOutCubic' }; c.update();
+        const s = c.canvas.$scrub; if (s && s.ch === c) s.read(); });
+    };
+    mkChart('ch-sub-month', { type: 'bar',
+      data: { labels: names(), datasets: [
+        { label: 'Before', data: base(), backgroundColor: 'rgba(62,207,142,0.2)', maxBarThickness: 46, stack: 's' },
+        { label: 'Net', data: added(), backgroundColor: ms.map(x => x.net < 0 ? C : G), borderRadius: 3, maxBarThickness: 46, stack: 's' },
+        { label: 'At this pace', data: ms.map(x => x.end ? x.end - x.net : null), backgroundColor: 'rgba(0,0,0,0)', borderColor: 'rgba(62,207,142,0.6)', borderWidth: 1, borderRadius: 3, maxBarThickness: 46, stack: 's' }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { top: 16, right: 7 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 1, callbacks: {
+          title: it => { const x = ms[it[0].dataIndex]; if (whole()) return x.open ? dShort(x.till) + ', month so far' : 'End of ' + name(x.m, { month: 'long', year: 'numeric' });
+            return x.open ? `${dShort(by[x.m][0].date)}–${+x.till.slice(8)}` + (x.end ? ` · on pace for ${num(x.end)}` : ' · month so far') : name(x.m, { month: 'long', year: 'numeric' }) + (x.from ? ` · from ${dShort(x.from)}` : ''); },
+          label: c => { const x = ms[c.dataIndex]; return whole() ? `${W.fol1}: ${abs(x.total)}` : `net ${W.fol1}: ${num(x.net)}`; },
+          afterBody: it => { const x = ms[it[0].dataIndex], v = versus(x); return whole() ? (x.end ? `On pace for ${abs(x.had + x.end)} by ${name(x.m, { month: 'short' })} ${size(x.m)}` : '') : `${day(x.rate)} a day${v ? ', ' + v : ''}`; } } } },
+        scales: { x: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0 } }, y: { stacked: true, beginAtZero: true, ticks: { callback: v => (+v).toLocaleString('en-US') } } } },
+      plugins: [{ id: 'mMonthValues', afterDatasetsDraw(ch) {
+        const c = ch.ctx, a = ch.getDatasetMeta(1).data, b = ch.getDatasetMeta(2).data, w = whole(), ink = isLight() ? LIGHT_INK : '#f0f1f3', put = (t, x, y) => c.fillText(t, x, y); c.save(); c.textAlign = 'center'; c.fillStyle = ink;
+        ms.forEach((x, i) => { const e = a[i], top = Math.min(e.y, e.base), room = x.end ? top - b[i].y : 99, y = (room < 18 ? b[i].y : top) - 5;
+          c.font = `600 ${many ? 9.5 : 11}px 'DM Sans', sans-serif`; put(w ? (many ? (x.total >= 1e4 && x.total < 1e6 ? Math.round(x.total / 1e3) + 'K' : K(x.total)) : abs(x.total)) : many ? K(x.net) : num(x.net), e.x, y); }); c.restore(); } }] });
+    const ch = BaseChart.getChart($('ch-sub-month')); if (ch) { ch.options.scales.x.ticks.maxTicksLimit = 12; ch.update('none'); }
   }
 
   // ── INSIGHTS: engagement vs the period before ───────────────
