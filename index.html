@@ -3615,6 +3615,7 @@ html.m #m-scr-earn .rw-fan-card .chart-wrap { height: 280px !important; }
   html.m .chart-modal { padding: 10px calc(14px + env(safe-area-inset-right, 0px)) calc(var(--m-safe-b) + 8px) calc(14px + env(safe-area-inset-left, 0px)); }
   html.m .chart-modal-header { margin-bottom: 8px; }
   html.m .chart-modal-canvas-wrap { min-height: 0; height: calc(100vh - 70px); }
+  html.m .chart-modal:has(.m-read-c.two) .chart-modal-canvas-wrap { height: calc(100vh - 88px); }
   html.m .m-sheet { max-height: 92vh; }
   /* Short screen: the top bar scrolls away, the bottom bar becomes one slim row. */
   html.m { --m-bar-h: 44px; }
@@ -3695,7 +3696,19 @@ html.m .m-three-r small { font-size: 12px; text-align: right; }
 html.m .m-three-r.on { color: var(--text); font-weight: 600; } html.m .m-three-r.on em { background: var(--blue); }
 html.m .m-mini-c.m-dim { color: var(--muted); } html.m .m-early-gap { height: 12px; }
 html.m .m-grow { margin: 10px 0 6px; padding: 10px 10px 6px; border-radius: 12px; background: var(--surface2); }
-html.m .m-grow-k { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); margin: 0 2px 6px; }
+html.m .m-grow-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 0 2px 8px; }
+html.m .m-grow-k { display: flex; flex-direction: column; gap: 3px; flex: none; font-size: 11.5px; color: var(--muted); padding-top: 3px; }
+  /* The number that follows the finger along a chart (mobile.js, scrub): equal-width digits, fixed height, so nothing jumps. */
+html.m .m-read { min-width: 0; color: var(--text); font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+html.m .m-read b { font-size: 24px; font-weight: 600; line-height: 1.15; } html.m .m-read span { font-size: 13px; color: var(--muted); margin-left: 5px; }
+html.m .m-read small { display: block; font-size: 12px; line-height: 1.4; min-height: 1.4em; color: var(--muted); white-space: nowrap; } html.m .m-read.q b { color: var(--muted); }
+html.m .m-read small + small { min-height: 0; } html.m .m-read.two small + small { min-height: 1.4em; } html.m .m-read small { overflow: hidden; text-overflow: ellipsis; }
+  /* The same above the page's own charts. */
+html.m .m-read-c { position: relative; margin: 8px 0 10px; } html.m .m-read-c button { position: absolute; right: 0; top: -7px; min-height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border2); background: var(--surface2); color: var(--blue); font-family: var(--sans); font-size: 12.5px; } html.m .m-read-c button::after { content: ''; position: absolute; inset: -8px -6px; } html.m .m-read-c button[hidden] { display: none; }
+html.m .chart-wrap canvas, html.m .chart-modal-canvas-wrap canvas { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.m .chart-modal-header .m-read-c { flex: 1; min-width: 0; margin: 0 14px 0 22px; } html.m .chart-modal-header .m-read-c button { top: 0; } html.m .chart-modal-header .chart-modal-title { flex: none; } html.m .chart-modal-header .m-read-c b { font-size: 19px; }
+html.m .m-ret #m-curve .m-read { margin-top: 14px; } html.m .m-ret #m-curve .m-ret-c { margin-top: 8px; }
+html.m .m-grow-c canvas, html.m .m-ret-c canvas { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html.m .m-grow-k i { display: inline-block; width: 16px; border-top: 2px dashed var(--muted); vertical-align: 3px; margin-right: 5px; } html.m .m-grow-k i.me { border-top: 2px solid #4f8ef7; }
 html.m .m-grow-c { height: 150px; position: relative; }
 </style>
@@ -3903,7 +3916,104 @@ html.m .m-grow-c { height: 150px; position: relative; }
       return g;
     };
   }
-  class MChart extends BaseChart { constructor(item, cfg) { const c = tune(cfg); try { sleekLines(c, item && item.id); } catch (e) {} super(item, c); } }
+  // ── Reading a chart by dragging along it, as in a stock app (Omar, 2026-12-28) ──
+  // The number stands in the upper left, above the chart, where no finger covers it, and follows the finger; lifted, it goes back
+  // to the latest value. Replaces the pop-ups on every phone chart. read(x, y): the place on the chart, no arguments when the
+  // finger is gone. It fills in the number and returns what to mark: { x, dots: [{ y, c }] }.
+  const scrubMark = { id: 'mScrub',
+    afterDatasetsDraw: ch => { const s = ch.$scrub, a = ch.chartArea, g = ch.ctx; if (!s) return;
+      g.save(); g.lineWidth = 1; g.strokeStyle = isLight() ? 'rgba(17,19,24,0.4)' : 'rgba(255,255,255,0.4)'; g.beginPath(); g.moveTo(s.x, a.top); g.lineTo(s.x, a.bottom); g.stroke();
+      s.dots.forEach(d => { g.beginPath(); g.arc(s.x, d.y, 5, 0, 7); g.fillStyle = d.c; g.fill(); g.lineWidth = 2; g.strokeStyle = isLight() ? '#fff' : '#000'; g.stroke(); }); g.restore(); },
+    beforeDestroy: ch => { const cv = ch.canvas; if (cv && cv.$scrub && cv.$scrub.ch === ch) { if (cv.$scrub.el) cv.$scrub.el.style.display = 'none'; cv.$scrub = null; } } };
+  // A canvas is used again when its chart is redrawn, so it listens once and always asks for the current chart.
+  function scrub(ch, read, opts) {
+    const cv = ch.canvas; cv.$scrub = Object.assign({ ch, read }, opts); read();
+    if (cv.$listens) return; cv.$listens = true;
+    let finger = null;
+    const show = e => { const s = cv.$scrub, a = s && s.ch.chartArea; if (!a || !s.ch.ctx) return; const r = cv.getBoundingClientRect();
+      const m = s.read(Math.max(a.left, Math.min(a.right, e.clientX - r.left)), Math.max(a.top, Math.min(a.bottom, e.clientY - r.top))); if (m) { s.ch.$scrub = m; s.ch.draw(); } };
+    const done = () => { finger = null; const s = cv.$scrub; if (!s || !s.ch.$scrub || s.keep) return; s.ch.$scrub = null; s.read(); if (s.ch.ctx) s.ch.draw(); };
+    cv.addEventListener('pointerdown', e => { finger = e.pointerId; try { cv.setPointerCapture(finger); } catch (x) {} show(e); });
+    cv.addEventListener('pointermove', e => { if (e.pointerId === finger || e.pointerType === 'mouse') show(e); });
+    cv.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') finger = null; else done(); });
+    ['pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, done));
+  }
+  const READOUT = '<b></b><span></span><small></small><small></small>', readout = id => `<div class="m-read" id="${id}">${READOUT}</div>`;
+  const setRead = (el, big, unit, sub, quiet, sub2) => { el = typeof el === 'string' ? $(el) : el; if (!el) return; el.classList.toggle('q', !!quiet); [big, unit, sub, sub2 || ''].forEach((t, i) => { el.children[i].textContent = t; }); };
+
+  // The page's own charts already say what a place on them means, in their pop-up's texts. Those texts are used here, so the
+  // number, its rounding and its unit are the ones the chart always had. main: the line the big number belongs to (the first one
+  // if not given); say(t): big number, what it is, line below, second line (two: keep room for one).
+  // t: title (the date), v(label) = the text of one value, all = every value, after = the line below them.
+  const low = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, dot = (...a) => a.filter(Boolean).join(' · '), and = (l, v) => v ? `${l} ${v}` : '';
+  const SAY = {
+    'ch-followers': { say: t => [t.v('Followers'), 'followers', t.title] },
+    'ch-fc': { say: t => { const v = t.v('Follower change'); return [/^[-−0]/.test(v) ? v : '+' + v, 'followers', t.title]; } },
+    'ch-gainlost': { say: t => [t.v('Gained'), 'subscribers gained', dot(t.title, and('lost', t.v('Lost')))] },
+    'ch-views-cumulative': { say: t => [t.v('Cumulative views'), 'views in total', t.title] },
+    'ch-cumviews': { say: t => [t.v('Cumulative views'), 'views in total', t.title] },
+    'ch-views': { say: t => [t.v('Views'), 'views', dot(t.title, and('average', t.v('Avg')), and('engaged', t.v('Engaged views')))] },
+    'ch-f1kw': { two: true, say: t => [t.all[0].v, low(t.all[0].l), dot(t.title, and('whole period', t.v('Whole period'))), t.after] },
+    'ch-subs-short': { two: true, say: t => { const [v, d] = t.v('Subscribers gained').split(' · '); return [v, 'subscribers gained', t.title, d ? d[0].toUpperCase() + d.slice(1) : '']; } },
+    'ch-rw-fan': { main: 'Actual', say: t => t.v('Actual') ? [t.v('Actual'), 'earned so far', dot(t.title, t.all.filter(x => !/^(Actual|Projection|Likely)/.test(x.l)).map(x => `${x.l} ${x.v}`).join(' · '))]
+      : [t.v('Projection'), 'projected', dot(t.title, t.v('Likely (low)') && `likely ${t.v('Likely (low)')}–${t.v('Likely (high)')}`), '', true] },
+    'ch-rw-daily': { main: 'Earnings', say: t => [t.v('Earnings') || '—', IS_YT ? 'revenue' : 'earned', dot(t.title, and('7-day average', t.v('7-day average')))] },
+    'ch-rw-monthly': { main: 'Earned', say: t => [t.v('Earned'), 'earned', dot(t.title, low(t.after).replace(':', ''))] },
+    'ch-rw-chanrpm': { two: true, say: t => [t.v('Daily RPM') || '—', 'RPM', dot(t.title, and('7-day', t.v('7-day RPM'))), t.after] },
+    'ch-rw-track': { main: 'Projected total', two: true, say: t => [t.v('Projected total'), 'projected', t.title.replace('Projection with', 'With'), dot(t.v('80% range (low)') && `80% range ${t.v('80% range (low)')}–${t.v('80% range (high)')}`, and('earned', t.v('Earned so far')))] },
+    'ch-rw-floor': { main: '90-day total', two: true, say: t => t.v('90-day total') ? [t.v('90-day total'), 'engaged views', t.title, and('minimum', t.v('10M minimum'))] : [t.v('At this pace') || '—', 'at this pace', t.title, dot(and('no new views', t.v('No new views')), and('minimum', t.v('10M minimum'))), true] },
+    'ch-rw-qshare': { two: true, say: t => [t.v('Median video'), 'median video', dot(t.title, t.raw.find(l => /^\d+ (video|Short)/i.test(l))), and('All views together', t.v('All views together'))] },
+    'ch-rw-rpm': { main: 'Video', two: true, dots: true, say: t => { const m = /^(.*?) · RPM (\S+)$/.exec(t.raw[0]) || [0, t.raw[0], '—']; return [m[2], 'RPM', t.title, dot(m[1], low(t.raw[1] || ''))]; } },
+  };
+  const CHART_ID = new WeakMap(), CHART_OPEN = new WeakMap();   // by the chart's data, which its full-screen copy shares
+  function prepareScrub(cfg, cv) {
+    const ds = cfg.data && cfg.data.datasets; if (!ds || !cv) return null;
+    const id = cv.id === 'chart-modal-canvas' ? CHART_ID.get(ds) : cv.id; if (!id) return null;
+    const o = cfg.options = cfg.options || {}; o.plugins = o.plugins || {};
+    CHART_ID.set(ds, id); if (o.onClick) { CHART_OPEN.set(ds, o.onClick); delete o.onClick; }      // a touch only reads; opening the post has its own button
+    o.plugins.tooltip = Object.assign({}, o.plugins.tooltip, { enabled: false }); o.events = [];
+    if (!o.layout || o.layout.padding == null) o.layout = Object.assign({}, o.layout, { padding: { right: 7 } });      // room for the whole dot at the last point
+    cfg.plugins = (cfg.plugins || []).filter(x => x.id !== 'mScrub').concat(scrubMark);
+    return id;
+  }
+  function pageScrub(ch, id) {
+    const cv = ch.canvas, full = cv.id === 'chart-modal-canvas', wrap = cv.parentNode, D = ch.data.datasets, K_ = SAY[id] || {}, open = CHART_OPEN.get(D), key = 'm-read-' + (full ? 'full' : id);
+    let el = $(key);
+    if (!el) { el = mk('div', 'm-read m-read-c', READOUT + '<button type="button" hidden>Open ↗</button>'); el.id = key;
+      if (full) $('chart-modal-title').insertAdjacentElement('afterend', el); else wrap.parentNode.insertBefore(el, wrap); }
+    el.style.display = ''; el.classList.toggle('two', !!K_.two);
+    const btn = el.lastElementChild; btn.hidden = !open;
+    let main = K_.main ? D.findIndex(d => d.label === K_.main) : 0; if (main < 0) main = 0;
+    const has = (k, i) => { const v = D[k].data[i], e = ch.getDatasetMeta(k).data[i]; return e && !e.skip && ch.isDatasetVisible(k) && v != null && (typeof v !== 'object' || v.y != null) ? e : null; };
+    const at = i => K_.dots ? (has(main, i) ? [main] : []) : D.map((_, k) => k).filter(k => has(k, i));
+    const n = Math.max(...D.map(d => d.data.length)), places = Array.from({ length: n }, (_, i) => i).filter(i => at(i).length);
+    const xOf = i => (has(main, i) || has(at(i)[0], i)).x;
+    const text = i => {
+      const T = ch.tooltip, on = at(i).map(k => ({ datasetIndex: k, index: i })); T.setActiveElements([], { x: 0, y: 0 }); T.setActiveElements(on, { x: 1, y: 1 });
+      const raw = (T.body || []).flatMap(b => b.lines).map(l => String(l).trim()), tidy = v => v.replace(/(\d+\.\d{3,})%/, (_, x) => (+x).toFixed(2) + '%');
+      const all = raw.filter(l => l.includes(': ')).map(l => ({ l: l.slice(0, l.indexOf(': ')), v: tidy(l.slice(l.indexOf(': ') + 2)) }));
+      const title = String((T.title || [])[0] || '').replace(/^(\d\d)-(\d\d)$/, m => dShort('2024-' + m)).replace(`, ${new Date().getFullYear()}`, '');
+      return { title, raw, all, v: l => (all.find(x => x.l === l) || {}).v || '', after: [...(T.afterBody || []), ...(T.footer || [])].join(' · ') };
+    };
+    const plain = t => [t.all[0] ? t.all[0].v : t.raw[0] || '', t.all[0] ? low(t.all[0].l.replace(/ %$/, '')) : '', dot(t.title, ...t.all.slice(1).map(x => `${x.l === 'Avg' ? 'average' : low(x.l)} ${x.v}`)), t.after];
+    let shown = null;
+    const say = i => { const r = (K_.say || plain)(text(i)); shown = i; setRead(el, r[0], r[1], r[2], r[4], r[3]); };
+    btn.onclick = () => { if (shown != null) open(null, [{ datasetIndex: main, index: shown }], ch); };
+    if (!places.length) { el.style.display = 'none'; return; }
+    const ours = places.filter(i => has(main, i)), latest = !K_.dots ? (ours.length ? ours[ours.length - 1] : places[places.length - 1]) : ours.reduce((a, i) => (has(main, i).x >= has(main, a).x ? i : a), ours[0]);
+    scrub(ch, (x, y) => {
+      if (x == null) { say(latest); return null; }
+      let best = places[0], d = Infinity;
+      for (const i of places) { const q = K_.dots ? Math.hypot(has(main, i).x - x, has(main, i).y - y) : Math.abs(xOf(i) - x); if (q < d) { d = q; best = i; } }
+      say(best);
+      const dots = at(best).filter(k => ch.getDatasetMeta(k).type !== 'bar' && !/\((high|low)\)$/.test(D[k].label || '')).sort((a, b) => (a === main) - (b === main))
+        .map(k => ({ y: has(k, best).y, c: [D[k].borderColor, D[k].backgroundColor, '#4f8ef7'].find(c => typeof c === 'string' && !/^(transparent|rgba\([^)]*,\s*0\))$/.test(c)) }));
+      return { x: xOf(best), dots };
+    }, { el, keep: !!open });
+  }
+  class MChart extends BaseChart { constructor(item, cfg) {
+    const c = tune(cfg); let kind = null; try { sleekLines(c, item && item.id); } catch (e) {} try { kind = prepareScrub(c, item); } catch (e) { console.warn('[mobile]', e); }
+    super(item, c); if (kind) try { pageScrub(this, kind); } catch (e) { console.warn('[mobile]', e); } } }
   window.Chart = MChart;
   BaseChart.defaults.font.size = 10;
   BaseChart.defaults.font.family = "'DM Sans', sans-serif";
@@ -4220,7 +4330,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
   sheetBg.addEventListener('click', closeSheet);
   (function () { // swipe down to close
     let y0 = null;
-    sheet.addEventListener('touchstart', e => { y0 = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    sheet.addEventListener('touchstart', e => { y0 = sheet.scrollTop <= 0 && !e.target.closest('canvas') ? e.touches[0].clientY : null; }, { passive: true });
     sheet.addEventListener('touchmove', e => { if (y0 != null && e.touches[0].clientY - y0 > 70) { y0 = null; closeSheet(); } }, { passive: true });
   })();
 
@@ -4553,7 +4663,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
       if (s.now) cells.push(cell(s.now.first ? 'Pace so far' : s.now.h > 1.6 ? `Pace, last ${hrs(s.now.h)}` : 'Pace, last hour', K(s.now.v) + '/hour', t ? `${t[1]} ${t[2]}` : 'too early for a trend', t ? t[0] : ''));
       if (r && r.x != null) cells.push(cell(`Views at ${hrs(r.h)}`, usual(r.x).replace(' your usual', ''), 'your usual' + (r.h < SETTLED ? ', still early' : ''), rankTone(r)));
       if (cells.length) h += `<div class="m-mini3" style="grid-template-columns:repeat(${cells.length},1fr)">${cells.join('')}</div>`;
-      if ((s.line || []).length > 1) h += `<div class="m-grow"><div class="m-grow-k"><span><i class="me"></i>This ${W.post}</span>${(s.usual || []).length > 1 ? '<span><i></i>Your usual</span>' : ''}</div><div class="m-grow-c"><canvas id="m-grow-cv"></canvas></div></div>`;
+      if ((s.line || []).length > 1) h += `<div class="m-grow"><div class="m-grow-h">${readout('m-grow-r')}<div class="m-grow-k"><span><i class="me"></i>This ${W.post}</span>${(s.usual || []).length > 1 ? '<span><i></i>Your usual</span>' : ''}</div></div><div class="m-grow-c"><canvas id="m-grow-cv"></canvas></div></div>`;
       if (r) h += `<div class="m-qs-n">Your usual: the middle of the ${r.n - 1} other ${W.posts} tracked at that age.${r.n < 20 ? ' A small group so far, so a rough guide.' : ''}</div>`;
     }
     if (w != null) {
@@ -4566,6 +4676,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     } else if (!IS_YT) h += `<div class="m-qs-n">${x.aud ? 'TikTok doesn\'t show retention for this post yet.' : 'Retention arrives with the next morning update (5:00 AM).'}</div>`;
     return h;
   }
+  const sinceH = h => { const m = Math.round(h * 60); return m < 1 ? 'Just posted' : 'At ' + (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ` ${m % 60} min` : '')); };
   // Views since posting: this post against the usual, with a little of what usually comes next.
   let growChart = null;
   function drawGrow(x) {
@@ -4573,14 +4684,29 @@ html.m .m-grow-c { height: 150px; position: relative; }
     const cv = $('m-grow-cv'), s = x && x.sig; if (!cv || !s) return;
     const end = [2, 4, 6, 12, 24, 48].find(h => h >= s.age * 1.25) || 48, pts = a => (a || []).filter(q => q[0] <= end).map(q => ({ x: q[0], y: q[1] }));
     const ink = isLight() ? 'rgba(17,19,24,0.5)' : 'rgba(255,255,255,0.45)', grid = isLight() ? 'rgba(17,19,24,0.08)' : 'rgba(255,255,255,0.06)', line = pts(s.line);
-    growChart = new BaseChart(cv, { type: 'line', data: { datasets: [
-      { label: 'This ' + W.post, data: line, borderColor: '#4f8ef7', borderWidth: 2, tension: 0.2, fill: true, pointRadius: line.map((_, i) => i === line.length - 1 ? 4 : 0), pointBackgroundColor: '#4f8ef7',
+    growChart = new BaseChart(cv, { type: 'line', plugins: [scrubMark], data: { datasets: [
+      { label: 'This ' + W.post, data: line, borderColor: '#4f8ef7', borderWidth: 2, cubicInterpolationMode: 'monotone', fill: true, pointRadius: line.map((_, i) => i === line.length - 1 ? 4 : 0), pointBackgroundColor: '#4f8ef7',
         backgroundColor: c => { const a = c.chart.chartArea; if (!a) return 'rgba(79,142,247,0.1)'; const g = c.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, 'rgba(79,142,247,0.28)'); g.addColorStop(1, 'rgba(79,142,247,0)'); return g; } },
-      { label: 'Your usual', data: pts(s.usual), borderColor: ink, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, tension: 0.2, fill: false }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false, interaction: { mode: 'nearest', axis: 'x', intersect: false },
-        plugins: { legend: { display: false }, tooltip: { displayColors: false, callbacks: { title: it => 'At ' + hrs(it[0].parsed.x), label: c => `${c.dataset.label}: ${K(c.parsed.y)}` } } },
+      { label: 'Your usual', data: pts(s.usual), borderColor: ink, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, cubicInterpolationMode: 'monotone', fill: false }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false, events: [],
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
         scales: { x: { type: 'linear', min: 0, max: end, grid: { display: false }, ticks: { stepSize: end / 4, maxRotation: 0, font: { size: 10 }, callback: v => v === 0 ? 'Posted' : v < 1 ? Math.round(v * 60) + ' min' : +v.toFixed(1) + ' h' } },
           y: { beginAtZero: true, grid: { color: grid }, ticks: { maxTicksLimit: 4, font: { size: 10 }, callback: v => K(v) } } } } });
+    // The height of a line at a place, read off the drawn curve, so the number, the dot and the line always agree.
+    const ch = growChart, X = ch.scales.x, Y = ch.scales.y, on = (i, px) => { const d = ch.data.datasets[i].data; if (d.length < 2) return null; const h = X.getValueForPixel(px), l = d[d.length - 1];
+      if (h < d[0].x - 1e-6 || h > l.x + 1e-6) return Math.abs(px - X.getPixelForValue(l.x)) < 1 ? Y.getPixelForValue(l.y) : null;
+      const q = [].concat(ch.getDatasetMeta(i).dataset.interpolate({ x: px, y: 0 }, 'x') || [])[0]; return q ? q.y : null; };
+    const val = y => Math.max(0, Math.round(Y.getValueForPixel(y))), last = line[line.length - 1], uAt = a => { const y = on(1, X.getPixelForValue(a)); return y == null ? '' : ` · your usual ${K(val(y))}`; };
+    scrub(ch, px => {
+      if (px == null) { if (last) setRead('m-grow-r', K(last.y), 'views', sinceH(last.x) + uAt(last.x)); return null; }
+      if (last && Math.abs(px - X.getPixelForValue(last.x)) < 5) px = X.getPixelForValue(last.x);           // easy to land on the latest reading
+      const h = X.getValueForPixel(px), me = on(0, px), us = on(1, px), dots = [];
+      if (us != null) dots.push({ y: us, c: isLight() ? '#8a8f99' : '#9aa0ab' });
+      if (me != null) dots.push({ y: me, c: '#4f8ef7' });
+      if (me != null) setRead('m-grow-r', K(last && Math.abs(h - last.x) < 1e-6 ? last.y : val(me)), 'views', sinceH(h) + (us != null ? ` · your usual ${K(val(us))}` : ''));
+      else setRead('m-grow-r', us != null ? K(val(us)) : '—', us != null ? 'views, your usual' : 'views', sinceH(h) + (us != null ? ' · this post isn’t there yet' : ''), true);
+      return { x: px, dots };
+    });
   }
   function liveRow(x) {
     const vsUsual = usualTag(x);
@@ -5157,15 +5283,23 @@ html.m .m-grow-c { height: 150px; position: relative; }
     if (curveChart) { curveChart.destroy(); curveChart = null; }
     const cv = $('m-ret-cv'); if (!cv) return;
     const ink = isLight() ? 'rgba(17,19,24,0.5)' : 'rgba(255,255,255,0.45)', grid = isLight() ? 'rgba(17,19,24,0.08)' : 'rgba(255,255,255,0.06)';
-    curveChart = new BaseChart(cv, { type: 'line',
+    curveChart = new BaseChart(cv, { type: 'line', plugins: [scrubMark],
       data: { labels, datasets: [
         { label: 'This ' + W.post, data: c.map(v => v * 100), borderColor: '#4f8ef7', borderWidth: 2, pointRadius: 0, tension: 0.25, fill: true,
           backgroundColor: x => { const a = x.chart.chartArea; if (!a) return 'rgba(79,142,247,0.1)'; const g = x.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, 'rgba(79,142,247,0.28)'); g.addColorStop(1, 'rgba(79,142,247,0)'); return g; } },
         ...(avg ? [{ label: 'Average', data: avg.map(v => v == null ? null : v * 100), borderColor: ink, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, tension: 0.25, fill: false }] : [])] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { display: false }, tooltip: { displayColors: false, callbacks: { title: it => 'At ' + it[0].label, label: x => `${x.dataset.label}: ${Math.round(x.parsed.y)}%` } } },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, events: [],
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
         scales: { x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0, font: { size: 10 }, callback: (v, i) => marks.includes(i) ? labels[i] : '' } },
           y: { beginAtZero: true, grid: { color: grid }, ticks: { maxTicksLimit: 4, font: { size: 10 }, callback: v => v + '%' } } } } });
+    const ch = curveChart, n = labels.length, P = v => Math.round(v * 100) + '%';
+    scrub(ch, px => {
+      const i = px == null ? n - 1 : Math.max(0, Math.min(n - 1, Math.round(ch.scales.x.getValueForPixel(px)))), a = avg && avg[i] != null ? avg[i] : null;
+      setRead('m-ret-r', P(c[i]), 'still watching', (px == null ? `At the end, ${labels[i]}` : `At ${labels[i]}`) + (a != null ? ` · average ${P(a)}` : ''));
+      if (px == null) return null;
+      const m = k => ch.getDatasetMeta(k).data[i], dots = []; if (a != null) dots.push({ y: m(1).y, c: isLight() ? '#8a8f99' : '#9aa0ab' }); dots.push({ y: m(0).y, c: '#4f8ef7' });
+      return { x: m(0).x, dots };
+    });
   }
 
   function liveLine(p, fresh, isNew) {
@@ -5262,7 +5396,7 @@ html.m .m-grow-c { height: 150px; position: relative; }
     const stay = HOLDS.filter(([, s]) => s !== 30 || lenOf(p) >= 35).map(([l, s]) => { const f = x => holdAt(x, s); return [l, f(p), avgAt(f)]; });
     const retRow = !IS_YT && !hasAud ? '' : `<div class="m-sheet-sec">How long people stay <span>out of 100 ${VW}</span></div>` + (curve.length
       ? `<div class="m-ret">${outOf100(stay)}${avgOf.length >= 3 ? markKey(`average of ${avgOf.length} ${W.posts}, ${esc(scope)}`) : ''}
-          <div id="m-curve" hidden><div class="m-ret-c"><canvas id="m-ret-cv"></canvas></div><div class="m-ret-k"><span><i></i>This ${W.post}</span>${avgCurve ? '<span><i class="a"></i>Average</span>' : ''}${IS_YT ? '<span>Above 100%: replays</span>' : ''}</div></div>
+          <div id="m-curve" hidden>${readout('m-ret-r')}<div class="m-ret-c"><canvas id="m-ret-cv"></canvas></div><div class="m-ret-k"><span><i></i>This ${W.post}</span>${avgCurve ? '<span><i class="a"></i>Average</span>' : ''}${IS_YT ? '<span>Above 100%: replays</span>' : ''}</div></div>
           <button class="m-see" id="m-curve-b" aria-expanded="false"><span>See the full curve</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`
       : `<div class="m-sig-b">${IS_YT ? 'YouTube' : 'TikTok'} hasn't reported this for this ${W.post} yet.</div>`);
 
